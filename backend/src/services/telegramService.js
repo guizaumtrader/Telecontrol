@@ -4619,17 +4619,17 @@ class TelegramService {
         }
       }
 
-      // Filter bots that have tokens and are active
+      // Mostrar todos os bots, mas marcar quais podem ser usados
       const availableBots = dbBots.filter(bot => 
-        bot.token && 
-        bot.isActive !== false &&
-        bot.username
+        bot.username // Apenas exigir que tenha username
       ).map(bot => ({
         id: bot.id,
         username: bot.username,
         firstName: bot.firstName || bot.username,
+        name: bot.firstName || bot.username,
         token: bot.token ? '●●●●●' : null, // Masked token for security
         hasToken: !!bot.token,
+        canBeUsed: !!bot.token && bot.isActive !== false, // Pode ser usado se tem token E está ativo
         isActive: bot.isActive,
         createdAt: bot.createdAt
       }));
@@ -4647,6 +4647,231 @@ class TelegramService {
       console.error('❌ Erro ao obter bots disponíveis:', error);
       
       throw new Error(`Erro ao buscar bots disponíveis: ${error.message}`);
+    }
+  }
+
+  // Add bot as admin to group/channel
+  async addBotAsAdmin(sessionData, groupId, botUsername, adminPermissions = null) {
+    console.log(`🤖 Adicionando bot ${botUsername} como admin no grupo/canal ${groupId}`);
+    
+    const client = await this.getClient(sessionData);
+    
+    try {
+      // Get channel entity with proper access hash
+      const channelEntity = await this.getChannelEntity(client, groupId);
+      
+      if (!channelEntity) {
+        throw new Error(`Não foi possível encontrar o grupo/canal ${groupId}`);
+      }
+
+      // Clean bot username (remove @ if present)
+      const cleanBotUsername = botUsername.replace('@', '');
+
+      // Try to resolve bot entity
+      let botEntity;
+      try {
+        botEntity = await client.getEntity(cleanBotUsername);
+      } catch (error) {
+        console.error(`❌ Erro ao encontrar bot @${cleanBotUsername}:`, error);
+        throw new Error(`Bot @${cleanBotUsername} não encontrado. Verifique se o username está correto.`);
+      }
+
+      // Check if it's actually a bot
+      if (!botEntity.bot) {
+        throw new Error(`@${cleanBotUsername} não é um bot válido`);
+      }
+
+      // Default admin permissions if none provided
+      const permissions = adminPermissions || new Api.ChatAdminRights({
+        changeInfo: true,
+        postMessages: true,
+        editMessages: true,
+        deleteMessages: true,
+        banUsers: true,
+        inviteUsers: true,
+        pinMessages: true,
+        addAdmins: false, // Usually false for safety
+        manageCall: true,
+        other: true
+      });
+
+      // Add bot as admin
+      const result = await client.invoke(
+        new Api.channels.EditAdmin({
+          channel: new Api.InputChannel({
+            channelId: channelEntity.channelId,
+            accessHash: channelEntity.accessHash
+          }),
+          userId: new Api.InputUser({
+            userId: botEntity.id,
+            accessHash: botEntity.accessHash
+          }),
+          adminRights: permissions,
+          rank: '' // Empty rank/title
+        })
+      );
+
+      console.log('✅ Bot adicionado como administrador com sucesso');
+
+      return {
+        success: true,
+        message: `Bot @${cleanBotUsername} adicionado como administrador com sucesso`,
+        botUsername: cleanBotUsername,
+        botId: botEntity.id.toString(),
+        result: result
+      };
+
+    } catch (error) {
+      console.error(`❌ Erro ao adicionar bot ${botUsername} como admin:`, error);
+      
+      // Mensagens de erro mais específicas
+      let errorMessage = 'Falha ao adicionar bot como administrador';
+      
+      if (error.message) {
+        if (error.message.includes('CHAT_ADMIN_REQUIRED')) {
+          errorMessage = 'Você precisa ser administrador do grupo/canal para adicionar outros administradores';
+        } else if (error.message.includes('USER_ALREADY_PARTICIPANT')) {
+          errorMessage = 'O bot já é membro/administrador do grupo/canal';
+        } else if (error.message.includes('RIGHT_FORBIDDEN')) {
+          errorMessage = 'Você não tem permissão para adicionar administradores neste grupo/canal';
+        } else if (error.message.includes('BOT_GROUPS_BLOCKED')) {
+          errorMessage = 'Este bot não pode ser adicionado a grupos/canais';
+        } else if (error.message.includes('USER_NOT_MUTUAL_CONTACT')) {
+          errorMessage = 'Primeiro você precisa iniciar uma conversa com o bot';
+        } else if (error.message.includes('PEER_ID_INVALID')) {
+          errorMessage = 'Bot não encontrado ou username inválido';
+        } else if (error.message.includes('não encontrado') || error.message.includes('não é um bot')) {
+          errorMessage = error.message;
+        } else {
+          errorMessage = error.message;
+        }
+      }
+      
+      throw new Error(errorMessage);
+    } finally {
+      await client.disconnect();
+    }
+  }
+
+  // Remove bot admin or remove bot from group/channel
+  async removeBotAdmin(sessionData, groupId, botUsername, removeFromGroup = false) {
+    console.log(`🤖 ${removeFromGroup ? 'Removendo' : 'Despromovendo'} bot ${botUsername} do grupo/canal ${groupId}`);
+    
+    const client = await this.getClient(sessionData);
+    
+    try {
+      // Get channel entity with proper access hash
+      const channelEntity = await this.getChannelEntity(client, groupId);
+      
+      if (!channelEntity) {
+        throw new Error(`Não foi possível encontrar o grupo/canal ${groupId}`);
+      }
+
+      // Clean bot username (remove @ if present)
+      const cleanBotUsername = botUsername.replace('@', '');
+
+      // Try to resolve bot entity
+      let botEntity;
+      try {
+        botEntity = await client.getEntity(cleanBotUsername);
+      } catch (error) {
+        console.error(`❌ Erro ao encontrar bot @${cleanBotUsername}:`, error);
+        throw new Error(`Bot @${cleanBotUsername} não encontrado`);
+      }
+
+      if (removeFromGroup) {
+        // Remove bot from group/channel completely
+        const kickResult = await client.invoke(
+          new Api.channels.EditBanned({
+            channel: new Api.InputChannel({
+              channelId: channelEntity.channelId,
+              accessHash: channelEntity.accessHash
+            }),
+            participant: new Api.InputPeerUser({
+              userId: botEntity.id,
+              accessHash: botEntity.accessHash
+            }),
+            bannedRights: new Api.ChatBannedRights({
+              untilDate: 0, // Permanent
+              viewMessages: true,
+              sendMessages: true,
+              sendMedia: true,
+              sendStickers: true,
+              sendGifs: true,
+              sendGames: true,
+              sendInline: true,
+              embedLinks: true
+            })
+          })
+        );
+
+        console.log('✅ Bot removido do grupo/canal');
+        return {
+          success: true,
+          message: `Bot @${cleanBotUsername} removido do grupo/canal`,
+          action: 'removed',
+          result: kickResult
+        };
+      } else {
+        // Just remove admin rights (demote to regular member)
+        const demoteResult = await client.invoke(
+          new Api.channels.EditAdmin({
+            channel: new Api.InputChannel({
+              channelId: channelEntity.channelId,
+              accessHash: channelEntity.accessHash
+            }),
+            userId: new Api.InputUser({
+              userId: botEntity.id,
+              accessHash: botEntity.accessHash
+            }),
+            adminRights: new Api.ChatAdminRights({
+              changeInfo: false,
+              postMessages: false,
+              editMessages: false,
+              deleteMessages: false,
+              banUsers: false,
+              inviteUsers: false,
+              pinMessages: false,
+              addAdmins: false,
+              manageCall: false,
+              other: false
+            }),
+            rank: ''
+          })
+        );
+
+        console.log('✅ Permissões de administrador do bot removidas');
+        return {
+          success: true,
+          message: `Bot @${cleanBotUsername} despromovido a membro comum`,
+          action: 'demoted',
+          result: demoteResult
+        };
+      }
+
+    } catch (error) {
+      console.error(`❌ Erro ao gerenciar bot ${botUsername}:`, error);
+      
+      // Mensagens de erro mais específicas
+      let errorMessage = 'Falha ao gerenciar bot';
+      
+      if (error.message) {
+        if (error.message.includes('CHAT_ADMIN_REQUIRED')) {
+          errorMessage = 'Você precisa ser administrador do grupo/canal para gerenciar outros administradores';
+        } else if (error.message.includes('USER_NOT_PARTICIPANT')) {
+          errorMessage = 'Este bot não é membro do grupo/canal';
+        } else if (error.message.includes('RIGHT_FORBIDDEN')) {
+          errorMessage = 'Você não tem permissão para gerenciar este bot';
+        } else if (error.message.includes('não encontrado')) {
+          errorMessage = error.message;
+        } else {
+          errorMessage = error.message;
+        }
+      }
+      
+      throw new Error(errorMessage);
+    } finally {
+      await client.disconnect();
     }
   }
 }

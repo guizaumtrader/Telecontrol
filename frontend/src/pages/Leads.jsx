@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react'
-import { Users, Download, Filter, Search, Eye, MessageCircle, Upload, Send, Bot, User, Paperclip, X } from 'lucide-react'
+import { Users, Download, Filter, Search, Eye, MessageCircle, Upload, Send, Bot, User, Paperclip, X, CheckSquare, Square, Trash2, MoreVertical } from 'lucide-react'
 
 function Leads() {
   const [leads, setLeads] = useState([])
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
-  const [statusFilter, setStatusFilter] = useState('Todos')
   const [sourceFilter, setSourceFilter] = useState('Todas')
   const [showImportModal, setShowImportModal] = useState(false)
   const [showBulkSendModal, setShowBulkSendModal] = useState(false)
@@ -15,23 +14,26 @@ function Leads() {
   const [selectedGroup, setSelectedGroup] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   
-  // ✅ Estados para paginação
+  // Estados para paginação
   const [currentPage, setCurrentPage] = useState(1)
   const [leadsPerPage, setLeadsPerPage] = useState(50)
   const [totalLeads, setTotalLeads] = useState(0)
   const [totalPages, setTotalPages] = useState(0)
   
-  // Estados para envio em massa
+  // Estados para seleção em massa
   const [selectedLeads, setSelectedLeads] = useState([])
+  const [selectMode, setSelectMode] = useState(false)
+  const [sourceGroups, setSourceGroups] = useState([])
+  
+  // Estados para envio em massa
   const [bulkMessage, setBulkMessage] = useState('')
-  const [sendAs, setSendAs] = useState('user') // 'user' ou 'bot'
+  const [sendAs, setSendAs] = useState('user')
   const [botToken, setBotToken] = useState('')
   const [selectedFile, setSelectedFile] = useState(null)
   const [delayBetweenMessages, setDelayBetweenMessages] = useState(1000)
   const [isSending, setIsSending] = useState(false)
-  const [sourceGroups, setSourceGroups] = useState([])
 
-  // ✅ Carregar leads com paginação
+  // Carregar leads com paginação melhorada
   const loadLeads = async (page = currentPage, limit = leadsPerPage) => {
     setLoading(true)
     try {
@@ -40,7 +42,6 @@ function Leads() {
         limit: limit.toString()
       })
       
-      // Adicionar filtros se existirem
       if (searchTerm) params.append('search', searchTerm)
       if (sourceFilter !== 'Todas') params.append('sourceGroup', sourceFilter)
       
@@ -52,45 +53,32 @@ function Leads() {
       
       if (response.ok) {
         const data = await response.json()
-        console.log(`📊 Página ${page}: ${data.leads.length} leads de ${data.pagination.total} total`)
         
-        // Converter dados da API para o formato do frontend
+        // Usar dados formatados do backend
         const formattedLeads = data.leads.map(lead => ({
           id: lead.id,
-          name: `${lead.firstName || ''} ${lead.lastName || ''}`.trim() || lead.username || `User ${lead.telegramId}`,
+          name: lead.displayName,
           username: lead.username ? `@${lead.username}` : '',
           phone: lead.phoneNumber || 'Não informado',
-          source: lead.sourceGroup,
-          capturedAt: new Date(lead.capturedAt).toLocaleDateString('pt-BR') + ' ' + new Date(lead.capturedAt).toLocaleTimeString('pt-BR'),
-          status: 'Novo', // Valor padrão, pode ser expandido futuramente
-          lastMessage: 'Lead importado do Telegram',
-          telegramId: lead.telegramId
+          source: lead.formattedSource, // Usar origem formatada do backend
+          capturedAt: new Date(lead.capturedAt).toLocaleDateString('pt-BR') + ' ' + new Date(lead.capturedAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+          telegramId: lead.telegramId,
+          sourceGroup: lead.sourceGroup // Manter para filtros
         }))
         
         setLeads(formattedLeads)
-        
-        // ✅ Atualizar dados de paginação
         setTotalLeads(data.pagination.total)
         setTotalPages(data.pagination.pages)
         setCurrentPage(data.pagination.page)
         
-        // ✅ USAR OS GRUPOS ENVIADOS PELA API (todos os grupos, não apenas dos leads paginados)
+        // Usar sourceGroups formatados do backend
         if (data.sourceGroups && data.sourceGroups.length > 0) {
-          const sourceGroupsForFilter = data.sourceGroups.map((group, index) => ({
-            id: index,
+          setSourceGroups(data.sourceGroups.map(group => ({
+            id: group.name,
             source: group.name,
+            displayName: group.displayName,
             count: group.count
-          }))
-          setSourceGroups(sourceGroupsForFilter)
-        } else {
-          // Fallback: extrair dos leads atuais apenas se a API não enviou
-          const uniqueSources = [...new Set(formattedLeads.map(lead => lead.source))]
-          const sourceGroupsForFilter = uniqueSources.map((source, index) => ({
-            id: index,
-            source: source,
-            count: formattedLeads.filter(lead => lead.source === source).length
-          }))
-          setSourceGroups(sourceGroupsForFilter)
+          })))
         }
         
       } else {
@@ -107,12 +95,11 @@ function Leads() {
     }
   }
 
-  // ✅ Carregar leads quando componente montar ou filtros mudarem
   useEffect(() => {
-    loadLeads(1, leadsPerPage) // Sempre voltar para página 1 quando filtros mudarem
+    loadLeads(1, leadsPerPage)
   }, [leadsPerPage, searchTerm, sourceFilter])
   
-  // ✅ Funções de paginação
+  // Funções de paginação
   const changePage = (newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {
       loadLeads(newPage, leadsPerPage)
@@ -121,11 +108,78 @@ function Leads() {
   
   const changeLeadsPerPage = (newLimit) => {
     setLeadsPerPage(newLimit)
-    setCurrentPage(1) // Voltar para primeira página
+    setCurrentPage(1)
   }
 
-  // ✅ Como os filtros agora são aplicados no backend, não precisamos filtrar localmente
-  const filteredLeads = leads // Usar leads diretamente
+  // Ações em massa
+  const toggleLeadSelection = (leadId) => {
+    setSelectedLeads(prev => 
+      prev.includes(leadId)
+        ? prev.filter(id => id !== leadId)
+        : [...prev, leadId]
+    )
+  }
+
+  const toggleSelectAll = () => {
+    if (selectedLeads.length === leads.length) {
+      setSelectedLeads([])
+    } else {
+      setSelectedLeads(leads.map(lead => lead.id))
+    }
+  }
+
+  // Selecionar todos de uma origem
+  const selectBySource = async (sourceGroup) => {
+    try {
+      const response = await fetch(`/api/leads/by-source/${encodeURIComponent(sourceGroup)}`, {
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('token')}`
+        }
+      })
+      
+      if (response.ok) {
+        const data = await response.json()
+        const sourceLeadIds = data.leads.map(lead => lead.id)
+        setSelectedLeads(prev => [...new Set([...prev, ...sourceLeadIds])])
+      }
+    } catch (error) {
+      console.error('Erro ao selecionar leads por origem:', error)
+    }
+  }
+
+  // Deletar leads selecionados
+  const deleteBulkLeads = async () => {
+    if (selectedLeads.length === 0) return
+    
+    const confirmed = window.confirm(`Tem certeza que deseja deletar ${selectedLeads.length} lead(s)?`)
+    if (!confirmed) return
+
+    try {
+      const response = await fetch('/api/leads/bulk', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('token')}`
+        },
+        body: JSON.stringify({ leadIds: selectedLeads })
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        alert(data.message)
+        setSelectedLeads([])
+        loadLeads(currentPage, leadsPerPage)
+      } else {
+        const error = await response.json()
+        alert(`Erro: ${error.error}`)
+      }
+    } catch (error) {
+      console.error('Erro ao deletar leads:', error)
+      alert('Erro ao deletar leads')
+    }
+  }
+
+  const filteredLeads = leads
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -139,15 +193,13 @@ function Leads() {
 
   const exportLeads = () => {
     const csvContent = [
-      ['Nome', 'Username', 'Telefone', 'Origem', 'Data Captura', 'Status', 'Última Mensagem'],
+      ['Nome', 'Username', 'Telefone', 'Origem', 'Data Captura'],
       ...filteredLeads.map(lead => [
         lead.name,
         lead.username,
         lead.phone,
         lead.source,
-        lead.capturedAt,
-        lead.status,
-        lead.lastMessage
+        lead.capturedAt
       ])
     ].map(row => row.join(',')).join('\n')
 
@@ -165,7 +217,6 @@ function Leads() {
     setIsLoading(true)
     
     try {
-      // Fetch connected sessions
       const sessionsResponse = await fetch('/api/sessions', {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -181,76 +232,20 @@ function Leads() {
   }
 
   const loadGroups = async (sessionId) => {
-    if (!sessionId) return
-    
     setIsLoading(true)
     try {
-      const groupsResponse = await fetch(`/api/sessions/${sessionId}/groups`, {
+      const response = await fetch(`/api/sessions/${sessionId}/groups`, {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`
         }
       })
-      
-      if (!groupsResponse.ok) {
-        const errorData = await groupsResponse.json()
-        
-        // Verificar se é erro de sessionData NULL que precisa de reconexão
-        if (errorData.needsReconnection) {
-          const session = sessions.find(s => s.id === sessionId)
-          const sessionName = session?.sessionName || 'Sessão'
-          
-          const shouldReconnect = window.confirm(
-            `⚠️ Sessão "${sessionName}" precisa ser reconectada\n\n` +
-            `Os dados da sessão foram perdidos e é necessário reconectar ao Telegram.\n\n` +
-            `Clique em "OK" para iniciar o processo de reconexão ou "Cancelar" para fechar.`
-          )
-          
-          if (shouldReconnect) {
-            await handleForceReconnect(sessionId)
-          }
-          return
-        }
-        
-        throw new Error(errorData.error || 'Erro ao carregar grupos')
-      }
-      
-      const groupsData = await groupsResponse.json()
-      setGroups(groupsData.groups || [])
+      const data = await response.json()
+      setGroups(data.groups || [])
     } catch (error) {
       console.error('Erro ao carregar grupos:', error)
-      alert(`Erro ao carregar grupos: ${error.message}`)
+      setGroups([])
     } finally {
       setIsLoading(false)
-    }
-  }
-
-  // Função para forçar reconexão
-  const handleForceReconnect = async (sessionId) => {
-    try {
-      const response = await fetch(`/api/sessions/${sessionId}/force-reconnect`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        }
-      })
-      
-      const result = await response.json()
-      
-      if (response.ok) {
-        alert(
-          `✅ Processo de reconexão iniciado!\n\n` +
-          `${result.message}\n\n` +
-          `Após inserir o código, volte aqui para importar leads.`
-        )
-        
-        // Opcional: redirecionar para página de sessões
-        // window.location.href = '/sessions'
-      } else {
-        alert(`Erro ao forçar reconexão: ${result.error}`)
-      }
-    } catch (error) {
-      console.error('Error forcing reconnection:', error)
-      alert(`Erro ao forçar reconexão: ${error.message}`)
     }
   }
 
@@ -282,11 +277,7 @@ function Leads() {
       if (response.ok) {
         alert(`Sucesso! ${result.imported} leads importados, ${result.existing} já existiam`)
         setShowImportModal(false)
-        
-        // Recarregar os leads do banco de dados
         await loadLeads()
-        
-        // Resetar seleções do modal
         setSelectedSession('')
         setSelectedGroup('')
         setGroups([])
@@ -301,121 +292,15 @@ function Leads() {
     }
   }
 
-  // Funções para seleção múltipla
-  const toggleLeadSelection = (leadId) => {
-    setSelectedLeads(prev => 
-      prev.includes(leadId)
-        ? prev.filter(id => id !== leadId)
-        : [...prev, leadId]
-    )
-  }
-
-  const toggleSelectAll = () => {
-    if (selectedLeads.length === filteredLeads.length) {
-      setSelectedLeads([])
-    } else {
-      setSelectedLeads(filteredLeads.map(lead => lead.id))
-    }
-  }
-
-  // Abrir modal de envio em massa
-  const openBulkSendModal = async () => {
+  const openBulkSendModal = () => {
     if (selectedLeads.length === 0) {
-      alert('Selecione pelo menos um lead para enviar mensagem')
+      alert('Selecione pelo menos um lead')
       return
     }
-
     setShowBulkSendModal(true)
-    
-    // Carregar sessões se enviando como usuário
-    if (sendAs === 'user') {
-      try {
-        const sessionsResponse = await fetch('/api/sessions', {
-          headers: {
-            'Authorization': `Bearer ${localStorage.getItem('token')}`
-          }
-        })
-        const sessionsData = await sessionsResponse.json()
-        setSessions(sessionsData.sessions || [])
-      } catch (error) {
-        console.error('Erro ao carregar sessões:', error)
-      }
-    }
   }
 
-  // Enviar mensagem em massa
-  const sendBulkMessage = async () => {
-    if (!bulkMessage.trim()) {
-      alert('Digite uma mensagem para enviar')
-      return
-    }
-
-    if (sendAs === 'user' && !selectedSession) {
-      alert('Selecione uma sessão para envio como usuário')
-      return
-    }
-
-    if (sendAs === 'bot' && !botToken.trim()) {
-      alert('Digite o token do bot')
-      return
-    }
-
-    setIsSending(true)
-
-    try {
-      const formData = new FormData()
-      formData.append('leadIds', JSON.stringify(selectedLeads))
-      formData.append('message', bulkMessage)
-      formData.append('sendAs', sendAs)
-      formData.append('delayBetweenMessages', delayBetweenMessages.toString())
-      
-      if (sendAs === 'user') {
-        formData.append('sessionId', selectedSession)
-      } else {
-        formData.append('botToken', botToken)
-      }
-
-      if (selectedFile) {
-        formData.append('media', selectedFile)
-      }
-
-      const response = await fetch('/api/leads/send-bulk', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
-        body: formData
-      })
-
-      const result = await response.json()
-
-      if (response.ok) {
-        alert(`✅ Envio iniciado com sucesso!\n\n📊 ${result.totalLeads} leads selecionados\n⏱️ Duração estimada: ${result.estimatedDuration}\n🤖 Modo: ${result.sendAs === 'user' ? 'Usuário' : 'Bot'}`)
-        
-        // Fechar modal e limpar estados
-        setShowBulkSendModal(false)
-        setSelectedLeads([])
-        setBulkMessage('')
-        setSelectedFile(null)
-        setBotToken('')
-        setSelectedSession('')
-      } else {
-        alert(`❌ Erro: ${result.error}`)
-      }
-    } catch (error) {
-      console.error('Erro ao enviar mensagens em massa:', error)
-      alert('❌ Erro ao enviar mensagens em massa')
-    } finally {
-      setIsSending(false)
-    }
-  }
-
-  // Limpar arquivo selecionado
-  const removeSelectedFile = () => {
-    setSelectedFile(null)
-  }
-
-  // Carregar sessões quando o tipo de envio mudar para usuário
+  // Carregar sessões quando necessário
   useEffect(() => {
     if (sendAs === 'user' && showBulkSendModal) {
       const loadSessionsForBulk = async () => {
@@ -437,14 +322,14 @@ function Leads() {
 
   return (
     <div className="bg-gradient-to-br from-gray-50 via-white to-gray-100 flex">
-      <div className="max-w-6xl mx-auto w-full px-6 py-8">
+      <div className="max-w-7xl mx-auto w-full px-6 py-8">
         {/* Header */}
         <div className="page-header text-center">
           <h1 className="page-title flex items-center justify-center gap-3">
             <Users className="w-10 h-10 text-primary-600" />
             Leads Capturados
           </h1>
-          <p className="page-subtitle">Gerencie todos os leads capturados dos grupos Telegram</p>
+          <p className="page-subtitle">Gerencie todos os leads capturados dos bots Telegram</p>
           <div className="flex justify-center gap-3 mt-6">
             <button
               onClick={openImportModal}
@@ -464,7 +349,7 @@ function Leads() {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <div className="stat-card">
             <div className="flex items-center justify-between">
               <div>
@@ -480,11 +365,11 @@ function Leads() {
           <div className="stat-card">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-semibold text-gray-600 mb-1">Página Atual</p>
-                <p className="text-3xl font-bold text-blue-600">{currentPage}</p>
+                <p className="text-sm font-semibold text-gray-600 mb-1">Selecionados</p>
+                <p className="text-3xl font-bold text-blue-600">{selectedLeads.length}</p>
               </div>
               <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center">
-                <Filter className="w-7 h-7 text-white" />
+                <CheckSquare className="w-7 h-7 text-white" />
               </div>
             </div>
           </div>
@@ -492,8 +377,8 @@ function Leads() {
           <div className="stat-card">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-semibold text-gray-600 mb-1">Mostrando</p>
-                <p className="text-3xl font-bold text-green-600">{leads.length}</p>
+                <p className="text-sm font-semibold text-gray-600 mb-1">Página Atual</p>
+                <p className="text-3xl font-bold text-green-600">{currentPage} / {totalPages}</p>
               </div>
               <div className="w-14 h-14 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center">
                 <Eye className="w-7 h-7 text-white" />
@@ -504,18 +389,18 @@ function Leads() {
           <div className="stat-card">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-semibold text-gray-600 mb-1">Total Páginas</p>
-                <p className="text-3xl font-bold text-purple-600">{totalPages}</p>
+                <p className="text-sm font-semibold text-gray-600 mb-1">Origens</p>
+                <p className="text-3xl font-bold text-purple-600">{sourceGroups.length}</p>
               </div>
               <div className="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center">
-                <Users className="w-7 h-7 text-white" />
+                <Bot className="w-7 h-7 text-white" />
               </div>
             </div>
           </div>
         </div>
 
         {/* Filters */}
-        <div className="card mb-8">
+        <div className="card mb-6">
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex-1">
               <div className="relative">
@@ -529,20 +414,7 @@ function Leads() {
                 />
               </div>
             </div>
-            <div className="sm:w-48">
-              <select
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className="input"
-              >
-                <option value="Todos">Todos os Status</option>
-                <option value="Novo">Novo</option>
-                <option value="Contatado">Contatado</option>
-                <option value="Qualificado">Qualificado</option>
-                <option value="Perdido">Perdido</option>
-              </select>
-            </div>
-            <div className="sm:w-48">
+            <div className="sm:w-60">
               <select
                 value={sourceFilter}
                 onChange={(e) => setSourceFilter(e.target.value)}
@@ -551,12 +423,11 @@ function Leads() {
                 <option value="Todas">Todas as Origens</option>
                 {sourceGroups.map(group => (
                   <option key={group.id} value={group.source}>
-                    {group.source} ({group.count})
+                    {group.displayName} ({group.count})
                   </option>
                 ))}
               </select>
             </div>
-            {/* ✅ Controle de Leads por Página */}
             <div className="sm:w-32">
               <select
                 value={leadsPerPage}
@@ -565,66 +436,110 @@ function Leads() {
               >
                 <option value={50}>50 / página</option>
                 <option value={100}>100 / página</option>
+                <option value={200}>200 / página</option>
               </select>
             </div>
           </div>
         </div>
 
         {/* Bulk Actions Bar */}
-        {selectedLeads.length > 0 && (
-          <div className="bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-2xl p-6 mb-8">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="text-sm font-medium text-blue-900">
-                  {selectedLeads.length} lead(s) selecionado(s)
-                </span>
-                <button
-                  onClick={() => setSelectedLeads([])}
-                  className="text-blue-600 hover:text-blue-800 text-sm font-medium"
-                >
-                  Limpar seleção
-                </button>
-              </div>
+        <div className="card mb-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <h3 className="text-lg font-semibold text-gray-900">Ações em Massa</h3>
+              <span className="text-sm text-gray-600">
+                {selectedLeads.length} de {leads.length} selecionados
+              </span>
+            </div>
+            
+            <div className="flex flex-wrap items-center gap-2">
               <button
-                onClick={openBulkSendModal}
-                className="btn btn-primary inline-flex items-center gap-2"
+                onClick={toggleSelectAll}
+                className="btn btn-outline inline-flex items-center gap-2 text-sm"
               >
-                <Send className="w-5 h-5" />
-                Enviar Mensagem
+                {selectedLeads.length === leads.length ? (
+                  <>
+                    <Square className="w-4 h-4" />
+                    Desmarcar Todos
+                  </>
+                ) : (
+                  <>
+                    <CheckSquare className="w-4 h-4" />
+                    Selecionar Todos
+                  </>
+                )}
               </button>
+              
+              {/* Botão de seleção por origem */}
+              <div className="relative group">
+                <button className="btn btn-outline inline-flex items-center gap-2 text-sm">
+                  <Bot className="w-4 h-4" />
+                  Por Origem
+                  <MoreVertical className="w-4 h-4" />
+                </button>
+                <div className="absolute right-0 top-full mt-1 w-64 bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10">
+                  <div className="p-2 max-h-60 overflow-y-auto">
+                    {sourceGroups.map(group => (
+                      <button
+                        key={group.id}
+                        onClick={() => selectBySource(group.source)}
+                        className="w-full text-left px-3 py-2 text-sm hover:bg-gray-50 rounded flex items-center justify-between"
+                      >
+                        <span className="truncate">{group.displayName}</span>
+                        <span className="text-xs bg-gray-100 px-2 py-1 rounded-full ml-2">
+                          {group.count}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {selectedLeads.length > 0 && (
+                <>
+                  <button
+                    onClick={openBulkSendModal}
+                    className="btn btn-primary inline-flex items-center gap-2 text-sm"
+                  >
+                    <Send className="w-4 h-4" />
+                    Enviar Mensagem ({selectedLeads.length})
+                  </button>
+                  <button
+                    onClick={deleteBulkLeads}
+                    className="btn btn-danger inline-flex items-center gap-2 text-sm"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                    Deletar ({selectedLeads.length})
+                  </button>
+                  <button
+                    onClick={() => setSelectedLeads([])}
+                    className="btn btn-outline inline-flex items-center gap-2 text-sm"
+                  >
+                    <X className="w-4 h-4" />
+                    Limpar
+                  </button>
+                </>
+              )}
             </div>
           </div>
-        )}
+        </div>
 
         {/* Leads Table */}
         <div className="card">
           <div className="border-b border-gray-200 pb-4 mb-6">
-            <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-gray-900">
               Leads ({totalLeads.toLocaleString()})
             </h2>
-              {filteredLeads.length > 0 && (
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={selectedLeads.length === filteredLeads.length && filteredLeads.length > 0}
-                    onChange={toggleSelectAll}
-                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                  />
-                  <span className="text-sm text-gray-600">Selecionar todos</span>
-                </div>
-              )}
-            </div>
           </div>
           
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-12">
                     <input
                       type="checkbox"
-                      checked={selectedLeads.length === filteredLeads.length && filteredLeads.length > 0}
+                      checked={selectedLeads.length === leads.length && leads.length > 0}
                       onChange={toggleSelectAll}
                       className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                     />
@@ -641,22 +556,15 @@ function Leads() {
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Data Captura
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Status
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Última Mensagem
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-20">
                     Ações
                   </th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
                 {loading ? (
-                  // Loading state
                   <tr>
-                    <td colSpan="8" className="px-6 py-12 text-center">
+                    <td colSpan="6" className="px-6 py-12 text-center">
                       <div className="flex flex-col items-center">
                         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
                         <p className="text-gray-500">Carregando leads...</p>
@@ -665,7 +573,7 @@ function Leads() {
                   </tr>
                 ) : (
                   filteredLeads.map((lead) => (
-                    <tr key={lead.id} className={`hover:bg-gray-50 ${selectedLeads.includes(lead.id) ? 'bg-blue-50' : ''}`}>
+                    <tr key={lead.id} className={`hover:bg-gray-50 transition-colors ${selectedLeads.includes(lead.id) ? 'bg-blue-50' : ''}`}>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <input
                           type="checkbox"
@@ -674,47 +582,49 @@ function Leads() {
                           className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                         />
                       </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
-                          <Users className="w-5 h-5 text-gray-500" />
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center">
+                            <User className="w-5 h-5 text-white" />
+                          </div>
+                          <div className="ml-4">
+                            <div className="text-sm font-medium text-gray-900">{lead.name}</div>
+                            {lead.username && (
+                              <div className="text-xs text-gray-500">{lead.username}</div>
+                            )}
+                          </div>
                         </div>
-                        <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">{lead.name}</div>
-                          <div className="text-sm text-gray-500">{lead.username}</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">{lead.phone}</div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-sm text-gray-900 max-w-xs">
+                          <div className="bg-gray-100 px-3 py-1 rounded-full text-xs font-medium truncate">
+                            {lead.source}
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{lead.phone}</div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{lead.source}</div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{lead.capturedAt}</div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(lead.status)}`}>
-                        {lead.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="text-sm text-gray-900 max-w-xs truncate">
-                        {lead.lastMessage}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                      <div className="flex items-center gap-2">
-                        <button className="text-blue-600 hover:text-blue-900 transition-colors">
-                          <Eye className="w-4 h-4" />
-                        </button>
-                        <button className="text-green-600 hover:text-green-900 transition-colors">
-                          <MessageCircle className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">{lead.capturedAt}</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <div className="flex items-center gap-2">
+                          <button 
+                            className="text-blue-600 hover:text-blue-900 transition-colors"
+                            title="Ver detalhes"
+                          >
+                            <Eye className="w-4 h-4" />
+                          </button>
+                          <button 
+                            className="text-green-600 hover:text-green-900 transition-colors"
+                            title="Enviar mensagem"
+                          >
+                            <MessageCircle className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
                   ))
                 )}
               </tbody>
@@ -722,9 +632,9 @@ function Leads() {
           </div>
         </div>
 
-        {/* ✅ Controles de Paginação */}
+        {/* Paginação */}
         {!loading && totalPages > 1 && (
-          <div className="bg-white rounded-lg shadow-sm border p-4">
+          <div className="bg-white rounded-lg shadow-sm border p-4 mt-6">
             <div className="flex items-center justify-between">
               <div className="text-sm text-gray-600">
                 Mostrando {leads.length} de {totalLeads.toLocaleString()} leads
@@ -732,7 +642,6 @@ function Leads() {
               </div>
               
               <div className="flex items-center gap-2">
-                {/* Primeira página */}
                 <button
                   onClick={() => changePage(1)}
                   disabled={currentPage === 1}
@@ -741,7 +650,6 @@ function Leads() {
                   Primeira
                 </button>
                 
-                {/* Página anterior */}
                 <button
                   onClick={() => changePage(currentPage - 1)}
                   disabled={currentPage === 1}
@@ -751,32 +659,23 @@ function Leads() {
                 </button>
                 
                 {/* Páginas numeradas */}
-                <div className="flex items-center gap-1">
-                  {(() => {
-                    const pages = [];
-                    const startPage = Math.max(1, currentPage - 2);
-                    const endPage = Math.min(totalPages, currentPage + 2);
-                    
-                    for (let i = startPage; i <= endPage; i++) {
-                      pages.push(
-                        <button
-                          key={i}
-                          onClick={() => changePage(i)}
-                          className={`px-3 py-2 text-sm border rounded-lg transition-colors ${
-                            i === currentPage
-                              ? 'bg-blue-600 text-white border-blue-600'
-                              : 'border-gray-300 hover:bg-gray-50'
-                          }`}
-                        >
-                          {i}
-                        </button>
-                      );
-                    }
-                    return pages;
-                  })()}
-                </div>
+                {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                  const pageNum = Math.max(1, Math.min(totalPages - 4, Math.max(1, currentPage - 2))) + i;
+                  return (
+                    <button
+                      key={pageNum}
+                      onClick={() => changePage(pageNum)}
+                      className={`px-3 py-2 text-sm border rounded-lg transition-colors ${
+                        pageNum === currentPage 
+                          ? 'bg-blue-600 text-white border-blue-600' 
+                          : 'border-gray-300 hover:bg-gray-50'
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
                 
-                {/* Próxima página */}
                 <button
                   onClick={() => changePage(currentPage + 1)}
                   disabled={currentPage === totalPages}
@@ -785,7 +684,6 @@ function Leads() {
                   Próxima
                 </button>
                 
-                {/* Última página */}
                 <button
                   onClick={() => changePage(totalPages)}
                   disabled={currentPage === totalPages}
@@ -803,15 +701,15 @@ function Leads() {
           <div className="text-center py-12">
             <Users className="mx-auto h-12 w-12 text-gray-400" />
             <h3 className="mt-2 text-sm font-medium text-gray-900">
-              {searchTerm || statusFilter !== 'Todos' ? 'Nenhum lead encontrado' : 'Nenhum lead importado ainda'}
+              {searchTerm || sourceFilter !== 'Todas' ? 'Nenhum lead encontrado' : 'Nenhum lead importado ainda'}
             </h3>
             <p className="mt-1 text-sm text-gray-500">
-              {searchTerm || statusFilter !== 'Todos' 
+              {searchTerm || sourceFilter !== 'Todas' 
                 ? 'Tente ajustar os filtros para encontrar leads'
                 : 'Importe leads de grupos do Telegram para começar'
               }
             </p>
-            {!searchTerm && statusFilter === 'Todos' && (
+            {!searchTerm && sourceFilter === 'Todas' && (
               <div className="mt-6">
                 <button
                   onClick={openImportModal}
@@ -1199,7 +1097,7 @@ function Leads() {
                             </div>
                           </div>
                           <button
-                            onClick={removeSelectedFile}
+                            onClick={() => setSelectedFile(null)}
                             className="text-red-600 hover:text-red-800"
                             disabled={isSending}
                           >
@@ -1257,7 +1155,9 @@ function Leads() {
                       Cancelar
                     </button>
                     <button
-                      onClick={sendBulkMessage}
+                      onClick={() => {
+                        // Implemente a lógica para enviar mensagens em massa
+                      }}
                       className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors disabled:opacity-50 flex items-center gap-2"
                       disabled={
                         isSending || 

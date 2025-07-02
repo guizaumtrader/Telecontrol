@@ -54,6 +54,7 @@ export default function BotGroups() {
   const [groupAdmins, setGroupAdmins] = useState([]);
   const [loadingAdmins, setLoadingAdmins] = useState(false);
   const [removingFromGroup, setRemovingFromGroup] = useState(false);
+  const [fetchingToken, setFetchingToken] = useState(false);
 
   // Carregar grupos da sessão selecionada
   const loadGroups = async () => {
@@ -242,6 +243,7 @@ export default function BotGroups() {
 
   // Buscar token de um bot específico
   const fetchBotToken = async (botName) => {
+    setFetchingToken(true);
     try {
       const response = await axios.get(`/api/bots/token/${botName}`);
       
@@ -259,6 +261,8 @@ export default function BotGroups() {
       const errorMessage = error.response?.data?.message || error.response?.data?.error || 'Erro ao buscar token';
       toast.error(errorMessage);
       return false;
+    } finally {
+      setFetchingToken(false);
     }
   };
 

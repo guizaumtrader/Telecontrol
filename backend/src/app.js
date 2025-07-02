@@ -22,6 +22,7 @@ const webhookRoutes = require('./routes/webhooks');
 const groupRoutes = require('./routes/groups');
 const subscriptionRoutes = require('./routes/subscriptions');
 const botRoutes = require('./routes/bot.routes');
+const botWebhookRoutes = require('./routes/bot-webhook.routes');
 
 // Inicializar serviços
 const cloneService = require('./services/cloneService');
@@ -146,6 +147,7 @@ app.use('/api/webhooks', webhookRoutes);
 app.use('/api/groups', groupRoutes);
 app.use('/api/subscriptions', subscriptionRoutes);
 app.use('/api/bots', botRoutes);
+app.use('/api/bot-webhook', botWebhookRoutes);
 app.use('/api/invite', require('./routes/invite.routes'));
 
 // ===============================
