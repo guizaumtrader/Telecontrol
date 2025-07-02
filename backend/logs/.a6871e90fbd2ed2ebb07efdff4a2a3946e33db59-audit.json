@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 7
+    },
+    "auditLog": "C:\\Users\\pedro\\Downloads\\Easy-Telegram-master\\Easy-Telegram-master\\backend\\logs\\.a6871e90fbd2ed2ebb07efdff4a2a3946e33db59-audit.json",
+    "files": [
+        {
+            "date": 1751320218787,
+            "name": "C:\\Users\\pedro\\Downloads\\Easy-Telegram-master\\Easy-Telegram-master\\backend\\logs\\telegram-2025-06-30.log",
+            "hash": "7c702394df5e0831867e4424c82557cd1f6af6faada41efcefad536539c8fa3f"
+        }
+    ],
+    "hashType": "sha256"
+}

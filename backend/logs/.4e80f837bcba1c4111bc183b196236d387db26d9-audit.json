@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 90
+    },
+    "auditLog": "C:\\SGC\\Projetos\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\.4e80f837bcba1c4111bc183b196236d387db26d9-audit.json",
+    "files": [
+        {
+            "date": 1751402355780,
+            "name": "C:\\SGC\\Projetos\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-07-01.log",
+            "hash": "bf914667b9471051e1530811108f4631e86467234bb7da3ddf8278c6d8e54ef7"
+        },
+        {
+            "date": 1751425373325,
+            "name": "C:\\SGC\\Projetos\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-07-02.log",
+            "hash": "3a933cfa03551e9f8a05f79a32ff9989dc3ed05031b5812da950d76884b40f4a"
+        }
+    ],
+    "hashType": "sha256"
+}

@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 90
+    },
+    "auditLog": "C:\\Users\\Pedro\\Downloads\\BOT-REPLICAR-MSG-TELEGRAM-att-30-06\\BOT-REPLICAR-MSG-TELEGRAM-att-30-06\\backend\\logs\\.4b8d079ae3ace542332214c34fb0bc9441ae7c47-audit.json",
+    "files": [
+        {
+            "date": 1751333292532,
+            "name": "C:\\Users\\Pedro\\Downloads\\BOT-REPLICAR-MSG-TELEGRAM-att-30-06\\BOT-REPLICAR-MSG-TELEGRAM-att-30-06\\backend\\logs\\security-2025-06-30.log",
+            "hash": "f16a65bc93ecdadf21d7fa325b23b5c80add2d5c1e92a9a067feee171367bfa1"
+        },
+        {
+            "date": 1751341606213,
+            "name": "C:\\Users\\Pedro\\Downloads\\BOT-REPLICAR-MSG-TELEGRAM-att-30-06\\BOT-REPLICAR-MSG-TELEGRAM-att-30-06\\backend\\logs\\security-2025-07-01.log",
+            "hash": "4d405dd39de8c71cab00393905b86ded336e2dcaa1843a6aed9074096fd5036d"
+        }
+    ],
+    "hashType": "sha256"
+}

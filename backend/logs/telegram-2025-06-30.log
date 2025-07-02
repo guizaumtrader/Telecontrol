@@ -1,0 +1,99 @@
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-06-30 18:50:20"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-06-30 18:50:20"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-06-30 18:50:20"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-06-30 18:50:20"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-06-30 18:50:20"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-06-30 18:50:20"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-06-30 18:50:20"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-06-30 18:50:20"}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-06-30 18:50:25"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:50:34 +0000] \"GET /api/auth/me HTTP/1.1\" 401 27 \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:50:34"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:50:34 +0000] \"GET /api/auth/me HTTP/1.1\" 401 27 \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:50:34"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:50:36 +0000] \"POST /api/auth/login HTTP/1.1\" 200 322 \"http://localhost:5173/login\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:50:36"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:50:37 +0000] \"GET /api/stats/dashboard HTTP/1.1\" 200 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:50:37"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:50:37 +0000] \"GET /api/stats/dashboard HTTP/1.1\" 304 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:50:37"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:50:42 +0000] \"GET /api/sessions HTTP/1.1\" 304 - \"http://localhost:5173/sessions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:50:42"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:50:42 +0000] \"GET /api/sessions HTTP/1.1\" 304 - \"http://localhost:5173/sessions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:50:42"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:50:48 +0000] \"GET /api/groups HTTP/1.1\" 500 412 \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:50:48"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:50:48 +0000] \"GET /api/groups HTTP/1.1\" 500 412 \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:50:48"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:52:02 +0000] \"GET /api/groups HTTP/1.1\" 500 412 \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:52:02"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:52:02 +0000] \"GET /api/groups HTTP/1.1\" 500 412 \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:52:02"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:53:31 +0000] \"POST /api/groups HTTP/1.1\" 500 440 \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:53:31"}
+{"level":"warn","message":"⚠️ Porta 3000 ocupada, usando porta 3001","timestamp":"2025-06-30 18:57:48"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3001","timestamp":"2025-06-30 18:57:49"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3001","timestamp":"2025-06-30 18:57:49"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-06-30 18:57:49"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3001/api/health/detailed","timestamp":"2025-06-30 18:57:49"}
+{"level":"info","message":"📈 Metrics: http://localhost:3001/metrics","timestamp":"2025-06-30 18:57:49"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-06-30 18:57:49"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-06-30 18:57:49"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-06-30 18:57:49"}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-06-30 18:57:54"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:58:53 +0000] \"POST /api/groups HTTP/1.1\" 201 222 \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:58:53"}
+{"level":"info","message":"::1 - - [30/Jun/2025:21:58:53 +0000] \"GET /api/groups HTTP/1.1\" 200 224 \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-06-30 18:58:53"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-06-30 22:33:04"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-06-30 22:33:04"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-06-30 22:33:04"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-06-30 22:33:04"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-06-30 22:33:04"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-06-30 22:33:04"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-06-30 22:33:04"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-06-30 22:33:04"}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-06-30 22:33:10"}
+{"level":"info","message":"::1 - - [01/Jul/2025:01:34:48 +0000] \"POST /api/auth/login HTTP/1.1\" 200 322 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-06-30 22:34:48"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-06-30 22:37:39"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-06-30 22:37:39"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-06-30 22:37:39"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-06-30 22:37:39"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-06-30 22:37:39"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-06-30 22:37:39"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-06-30 22:37:39"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-06-30 22:37:39"}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-06-30 22:37:44"}
+{"level":"info","message":"::1 - - [01/Jul/2025:01:38:00 +0000] \"POST /api/auth/login HTTP/1.1\" 500 36 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-06-30 22:38:00"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-06-30 22:46:23"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-06-30 22:46:23"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-06-30 22:46:23"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-06-30 22:46:23"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-06-30 22:46:23"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-06-30 22:46:23"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-06-30 22:46:23"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-06-30 22:46:23"}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-06-30 22:46:28"}
+{"level":"info","message":"::1 - - [01/Jul/2025:01:46:40 +0000] \"POST /api/auth/login HTTP/1.1\" 500 36 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-06-30 22:46:40"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-06-30 23:01:07"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-06-30 23:01:07"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-06-30 23:01:07"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-06-30 23:01:07"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-06-30 23:01:07"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-06-30 23:01:07"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-06-30 23:01:07"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-06-30 23:01:07"}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-06-30 23:01:12"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-06-30 23:25:45"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-06-30 23:25:45"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-06-30 23:25:45"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-06-30 23:25:45"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-06-30 23:25:45"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-06-30 23:25:45"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-06-30 23:25:45"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-06-30 23:25:45"}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-06-30 23:25:50"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-06-30 23:32:04"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-06-30 23:32:04"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-06-30 23:32:04"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-06-30 23:32:04"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-06-30 23:32:04"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-06-30 23:32:04"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-06-30 23:32:04"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-06-30 23:32:04"}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-06-30 23:32:09"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-06-30 23:46:57"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-06-30 23:46:57"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-06-30 23:46:57"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-06-30 23:46:57"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-06-30 23:46:57"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-06-30 23:46:57"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-06-30 23:46:57"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-06-30 23:46:57"}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-06-30 23:47:02"}

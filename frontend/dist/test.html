@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Easy Telegram</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #0088cc 0%, #005595 100%);
+            color: white;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .btn {
+            background: white;
+            color: #0088cc;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        .btn:hover {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Easy-Telegram</h1>
+        <p>Frontend está funcionando!</p>
+        <p>Se você está vendo esta página, o servidor Vite está rodando corretamente.</p>
+        <button class="btn" onclick="testAPI()">Testar API</button>
+        <div id="result" style="margin-top: 1rem;"></div>
+    </div>
+
+    <script>
+        console.log('Test page loaded successfully');
+        
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testando API...';
+            
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+                resultDiv.innerHTML = `✅ API funcionando: ${data.message}`;
+                console.log('API response:', data);
+            } catch (error) {
+                resultDiv.innerHTML = `❌ Erro na API: ${error.message}`;
+                console.error('API error:', error);
+            }
+        }
+    </script>
+</body>
+</html> 

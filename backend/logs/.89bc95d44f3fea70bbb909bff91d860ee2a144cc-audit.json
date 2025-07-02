@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\Users\\pedro\\Downloads\\Easy-Telegram-master\\Easy-Telegram-master\\backend\\logs\\.89bc95d44f3fea70bbb909bff91d860ee2a144cc-audit.json",
+    "files": [
+        {
+            "date": 1750172809691,
+            "name": "C:\\Users\\pedro\\Downloads\\Easy-Telegram-master\\Easy-Telegram-master\\backend\\logs\\app-2025-06-17.log",
+            "hash": "44e3485df4df266615782a98e06dffc3ce6bac4a46a099758fcbc04c343d5c50"
+        },
+        {
+            "date": 1751320218775,
+            "name": "C:\\Users\\pedro\\Downloads\\Easy-Telegram-master\\Easy-Telegram-master\\backend\\logs\\app-2025-06-30.log",
+            "hash": "a78d753f5d1c44055a23b47a262cac927e0d5d24bac711a1dbcdf497ec83def1"
+        }
+    ],
+    "hashType": "sha256"
+}
