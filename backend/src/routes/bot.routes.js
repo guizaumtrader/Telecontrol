@@ -646,26 +646,110 @@ router.put('/:id/toggle-active', async (req, res) => {
       })
     }
 
+    const newActiveStatus = !bot.isActive;
+
+    // Se estiver ativando o bot e ele não tem token, tentar capturar automaticamente
+    let tokenCaptured = false;
+    let tokenError = null;
+
+    if (newActiveStatus && !bot.hasToken) {
+      console.log(`🔑 Bot ${bot.name} sendo ativado sem token. Tentando capturar automaticamente...`);
+      
+      try {
+        // Buscar sessão ativa do usuário
+        const activeSession = await prisma.telegramSession.findFirst({
+          where: {
+            userId: userId,
+            isConnected: true
+          },
+          orderBy: {
+            lastActivity: 'desc'
+          }
+        });
+
+        if (activeSession) {
+          // Descriptografar dados da sessão
+          const sessionData = {
+            sessionString: telegramService.decryptSessionData(activeSession.sessionData),
+            sessionName: activeSession.sessionName,
+            phoneNumber: activeSession.phoneNumber
+          };
+
+          // Tentar obter token do @BotFather
+          console.log(`📨 Buscando token do bot ${bot.name} no @BotFather...`);
+          const tokenResult = await telegramService.getBotTokenFromBotFather(sessionData, bot.name);
+          
+          if (tokenResult.success && tokenResult.token) {
+            // Atualizar bot com token obtido
+            await prisma.bot.update({
+              where: { id: bot.id },
+              data: {
+                token: tokenResult.token,
+                hasToken: true,
+                status: 'ONLINE',
+                lastActivity: new Date(),
+                errorMessage: null
+              }
+            });
+            
+            tokenCaptured = true;
+            console.log(`✅ Token capturado automaticamente para ${bot.name}`);
+          } else {
+            tokenError = tokenResult.message || 'Não foi possível obter token automaticamente';
+            console.log(`⚠️ Falha ao capturar token: ${tokenError}`);
+          }
+        } else {
+          tokenError = 'Nenhuma sessão ativa encontrada para capturar token';
+          console.log(`⚠️ ${tokenError}`);
+        }
+      } catch (error) {
+        tokenError = `Erro ao capturar token: ${error.message}`;
+        console.error(`❌ ${tokenError}`, error);
+      }
+    }
+
     // Alternar o status isActive
+    const updateData = {
+      isActive: newActiveStatus,
+      updatedAt: new Date()
+    };
+
     const updatedBot = await prisma.bot.update({
       where: { id: id },
-      data: {
-        isActive: !bot.isActive,
-        updatedAt: new Date()
-      }
-    })
+      data: updateData
+    });
 
-    console.log(`✅ Bot ${updatedBot.username} ${updatedBot.isActive ? 'ativado' : 'desativado'} na plataforma`)
+    console.log(`✅ Bot ${updatedBot.username} ${updatedBot.isActive ? 'ativado' : 'desativado'} na plataforma`);
 
-    res.json({
+    // Montar resposta com informações sobre captura de token
+    const response = {
       success: true,
       message: `Bot ${updatedBot.isActive ? 'ativado' : 'desativado'} na plataforma com sucesso`,
       data: {
         id: updatedBot.id,
         username: updatedBot.username,
-        isActive: updatedBot.isActive
+        isActive: updatedBot.isActive,
+        hasToken: tokenCaptured ? true : updatedBot.hasToken
       }
-    })
+    };
+
+    // Adicionar informações sobre captura de token se relevante
+    if (newActiveStatus && !bot.hasToken) {
+      response.tokenCapture = {
+        attempted: true,
+        success: tokenCaptured,
+        error: tokenError
+      };
+
+      if (tokenCaptured) {
+        response.message += ' e token capturado automaticamente';
+        response.data.hasToken = true;
+      } else {
+        response.message += `, mas não foi possível capturar token automaticamente: ${tokenError}`;
+      }
+    }
+
+    res.json(response);
   } catch (error) {
     console.error('Erro ao alternar ativação do bot:', error)
     res.status(500).json({

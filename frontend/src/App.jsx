@@ -2,6 +2,7 @@ import React from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
+import { SessionProvider } from './contexts/SessionContext'
 import Layout from './components/Layout'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
@@ -22,7 +23,11 @@ function ProtectedRoute({ children }) {
     )
   }
   
-  return user ? children : <Navigate to="/login" />
+  return user ? (
+    <SessionProvider>
+      {children}
+    </SessionProvider>
+  ) : <Navigate to="/login" />
 }
 
 function AppRoutes() {

@@ -4251,6 +4251,404 @@ class TelegramService {
       }
     }
   }
+
+  // Remove any admin (bot or user) from a group/channel with enhanced error handling
+  async removeAdmin(sessionData, groupId, adminId, removeFromGroup = false) {
+    console.log(`🗑️ ${removeFromGroup ? 'Removendo' : 'Despromovendo'} administrador ${adminId} do grupo/canal ${groupId}`);
+    
+    const client = await this.getClient(sessionData);
+    
+    try {
+      // Get channel entity with proper access hash
+      const channelEntity = await this.getChannelEntity(client, groupId);
+      
+      if (!channelEntity) {
+        throw new Error(`Não foi possível encontrar o grupo/canal ${groupId}`);
+      }
+
+      // Try multiple strategies to find the user/bot entity
+      let userEntity = null;
+      let searchStrategies = [];
+      
+      if (adminId.toString().startsWith('@')) {
+        // Username provided
+        searchStrategies = [
+          () => client.getEntity(adminId),
+          () => client.getEntity(adminId.slice(1)), // Remove @ if present
+        ];
+      } else {
+        // User ID provided - try multiple approaches
+        const userId = this.toBigInt(adminId);
+        searchStrategies = [
+          // Try direct getEntity with BigInt ID
+          () => client.getEntity(userId),
+          // Try with PeerUser
+          () => client.getEntity(new Api.PeerUser({ userId: userId })),
+          // Try to find in current group admins first
+          async () => {
+            console.log('🔍 Procurando usuário na lista atual de administradores...');
+            const admins = await client.invoke(
+              new Api.channels.GetParticipants({
+                channel: new Api.InputChannel({
+                  channelId: channelEntity.channelId,
+                  accessHash: channelEntity.accessHash
+                }),
+                filter: new Api.ChannelParticipantsAdmins(),
+                offset: 0,
+                limit: 100,
+                hash: this.toBigInt(0)
+              })
+            );
+            
+            // Find user in admins list
+            const foundUser = admins.users.find(user => 
+              user.id.toString() === adminId.toString()
+            );
+            
+            if (foundUser) {
+              console.log(`✅ Usuário encontrado na lista de administradores: ${foundUser.firstName || foundUser.username || foundUser.id}`);
+              return foundUser;
+            }
+            throw new Error('Usuário não encontrado na lista de administradores');
+          },
+          // Try to find in all participants
+          async () => {
+            console.log('🔍 Procurando usuário na lista de todos os participantes...');
+            try {
+              const participants = await client.invoke(
+                new Api.channels.GetParticipants({
+                  channel: new Api.InputChannel({
+                    channelId: channelEntity.channelId,
+                    accessHash: channelEntity.accessHash
+                  }),
+                  filter: new Api.ChannelParticipantsSearch({ q: '' }),
+                  offset: 0,
+                  limit: 200,
+                  hash: this.toBigInt(0)
+                })
+              );
+              
+              // Find user in participants list
+              const foundUser = participants.users.find(user => 
+                user.id.toString() === adminId.toString()
+              );
+              
+              if (foundUser) {
+                console.log(`✅ Usuário encontrado na lista de participantes: ${foundUser.firstName || foundUser.username || foundUser.id}`);
+                return foundUser;
+              }
+              throw new Error('Usuário não encontrado na lista de participantes');
+            } catch (error) {
+              console.log(`⚠️ Erro ao buscar na lista de participantes: ${error.message}`);
+              throw error;
+            }
+          }
+        ];
+      }
+
+      // Try each strategy until one succeeds
+      let lastError = null;
+      for (let i = 0; i < searchStrategies.length; i++) {
+        try {
+          console.log(`🔍 Tentativa ${i + 1} de ${searchStrategies.length} para encontrar usuário ${adminId}...`);
+          userEntity = await searchStrategies[i]();
+          if (userEntity) {
+            console.log(`✅ Usuário encontrado com sucesso: ${userEntity.firstName || userEntity.username || userEntity.id}`);
+            break;
+          }
+        } catch (error) {
+          console.log(`⚠️ Tentativa ${i + 1} falhou: ${error.message}`);
+          lastError = error;
+          continue;
+        }
+      }
+
+      if (!userEntity) {
+        console.error(`❌ Não foi possível encontrar o usuário/bot ${adminId} após ${searchStrategies.length} tentativas`);
+        
+        // Verificar se o usuário ainda está na lista de administradores
+        try {
+          const currentAdmins = await this.getGroupAdmins(sessionData, groupId);
+          const adminExists = currentAdmins.some(admin => admin.id.toString() === adminId.toString());
+          
+          if (!adminExists) {
+            return {
+              success: true,
+              message: `O usuário ${adminId} não é mais administrador ou já foi removido do grupo`,
+              action: 'already_removed'
+            };
+          }
+        } catch (checkError) {
+          console.error('❌ Erro ao verificar lista atual de administradores:', checkError);
+        }
+        
+        throw new Error(`Usuário/bot ${adminId} não encontrado. Possíveis motivos: usuário saiu do grupo, conta foi deletada ou não tem acesso. Último erro: ${lastError?.message || 'Desconhecido'}`);
+      }
+
+      // Create input peer for the user
+      const inputUser = new Api.InputPeerUser({
+        userId: userEntity.id,
+        accessHash: userEntity.accessHash || this.toBigInt(0)
+      });
+
+      if (removeFromGroup) {
+        // Remove admin completely from group/channel using ban
+        console.log('📤 Removendo administrador do grupo/canal...');
+        
+        const removeResult = await client.invoke(
+          new Api.InvokeWithoutUpdates({
+            query: new Api.channels.EditBanned({
+              channel: new Api.InputChannel({
+                channelId: channelEntity.channelId,
+                accessHash: channelEntity.accessHash
+              }),
+              participant: inputUser,
+              bannedRights: new Api.ChatBannedRights({
+                viewMessages: true,
+                sendMessages: true,
+                sendMedia: true,
+                sendStickers: true,
+                sendGifs: true,
+                sendGames: true,
+                sendInline: true,
+                embedLinks: true,
+                untilDate: 0 // Permanent ban
+              })
+            })
+          })
+        );
+
+        console.log('✅ Administrador removido do grupo/canal com sucesso');
+        return {
+          success: true,
+          message: `Administrador ${userEntity.firstName || userEntity.username || adminId} removido do grupo/canal`,
+          action: 'removed',
+          result: removeResult
+        };
+
+      } else {
+        // Just remove admin permissions (demote to regular member)
+        console.log('📤 Removendo permissões de administrador...');
+        
+        const demoteResult = await client.invoke(
+          new Api.InvokeWithoutUpdates({
+            query: new Api.channels.EditAdmin({
+              channel: new Api.InputChannel({
+                channelId: channelEntity.channelId,
+                accessHash: channelEntity.accessHash
+              }),
+              userId: inputUser,
+              adminRights: new Api.ChatAdminRights({
+                changeInfo: false,
+                postMessages: false,
+                editMessages: false,
+                deleteMessages: false,
+                banUsers: false,
+                inviteUsers: false,
+                pinMessages: false,
+                addAdmins: false,
+                anonymous: false,
+                manageCall: false,
+                other: false
+              }),
+              rank: ''
+            })
+          })
+        );
+
+        console.log('✅ Permissões de administrador removidas');
+        return {
+          success: true,
+          message: `${userEntity.firstName || userEntity.username || adminId} despromovido a membro comum`,
+          action: 'demoted',
+          result: demoteResult
+        };
+      }
+
+    } catch (error) {
+      console.error(`❌ Erro ao gerenciar administrador no grupo ${groupId}:`, error);
+      
+      // Mensagens de erro mais específicas
+      let errorMessage = 'Falha ao gerenciar administrador';
+      
+      if (error.message) {
+        if (error.message.includes('CHAT_ADMIN_REQUIRED')) {
+          errorMessage = 'Você precisa ser administrador do grupo/canal para remover outros administradores';
+        } else if (error.message.includes('USER_NOT_PARTICIPANT')) {
+          errorMessage = 'Este usuário não é mais membro do grupo/canal';
+        } else if (error.message.includes('RIGHT_FORBIDDEN')) {
+          errorMessage = 'Você não tem permissão para remover este administrador';
+        } else if (error.message.includes('USER_CREATOR')) {
+          errorMessage = 'Não é possível remover o criador do grupo/canal';
+        } else if (error.message.includes('USER_ID_INVALID')) {
+          errorMessage = 'ID do usuário inválido ou usuário não encontrado';
+        } else if (error.message.includes('já foi removido') || error.message.includes('already_removed')) {
+          return {
+            success: true,
+            message: error.message,
+            action: 'already_removed'
+          };
+        } else {
+          errorMessage = error.message;
+        }
+      }
+      
+      throw new Error(errorMessage);
+    } finally {
+      await client.disconnect();
+    }
+  }
+
+  // Get group/channel administrators with enhanced filtering
+  async getGroupAdmins(sessionData, groupId) {
+    console.log(`👥 Obtendo administradores do grupo/canal ${groupId}`);
+    
+    const client = await this.getClient(sessionData);
+    
+    try {
+      // Get channel entity with proper access hash
+      const channelEntity = await this.getChannelEntity(client, groupId);
+      
+      if (!channelEntity) {
+        throw new Error(`Não foi possível encontrar o grupo/canal ${groupId}`);
+      }
+
+      // Get administrators
+      const admins = await client.invoke(
+        new Api.channels.GetParticipants({
+          channel: new Api.InputChannel({
+            channelId: channelEntity.channelId,
+            accessHash: channelEntity.accessHash
+          }),
+          filter: new Api.ChannelParticipantsAdmins(),
+          offset: 0,
+          limit: 100,
+          hash: this.toBigInt(0)
+        })
+      );
+
+      const adminList = [];
+      const botList = [];
+      const userList = [];
+
+      for (const user of admins.users) {
+        // Find participant info for this user
+        const participant = admins.participants.find(p => 
+          p.userId.toString() === user.id.toString()
+        );
+
+        const adminInfo = {
+          id: user.id.toString(),
+          firstName: user.firstName || '',
+          lastName: user.lastName || '',
+          username: user.username || null,
+          isBot: user.bot || false,
+          isCreator: participant?.className === 'ChannelParticipantCreator',
+          isAdmin: participant?.className === 'ChannelParticipantAdmin' || participant?.className === 'ChannelParticipantCreator',
+          adminRights: participant?.adminRights || null,
+          customTitle: participant?.rank || null,
+          canBeEdited: participant?.canEdit || false,
+          invitedBy: participant?.inviterId || null
+        };
+
+        adminList.push(adminInfo);
+
+        if (adminInfo.isBot) {
+          botList.push(adminInfo);
+        } else {
+          userList.push(adminInfo);
+        }
+      }
+
+      console.log(`✅ Encontrados ${adminList.length} administradores (${userList.length} usuários, ${botList.length} bots)`);
+
+      return {
+        admins: adminList,
+        users: userList,
+        bots: botList,
+        total: adminList.length
+      };
+
+    } catch (error) {
+      console.error(`❌ Erro ao obter administradores do grupo ${groupId}:`, error);
+      
+      let errorMessage = 'Falha ao obter administradores';
+      if (error.message.includes('CHAT_ADMIN_REQUIRED')) {
+        errorMessage = 'Você precisa ser administrador do grupo/canal para ver a lista de administradores';
+      } else if (error.message.includes('CHANNEL_INVALID')) {
+        errorMessage = 'Grupo/canal não encontrado ou sem acesso';
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+      
+      throw new Error(errorMessage);
+    } finally {
+      await client.disconnect();
+    }
+  }
+
+  // Get available bots for a specific user/session
+  async getAvailableBotsForGroup(sessionData, userId) {
+    console.log(`🤖 Obtendo bots disponíveis para o usuário ${userId}`);
+    
+    try {
+      // Get bots from database first
+      const dbBots = await this.getBotsFromDatabase(userId);
+      
+      if (!dbBots || dbBots.length === 0) {
+        console.log('📝 Nenhum bot encontrado no banco, buscando do BotFather...');
+        
+        // Try to get bots from BotFather if none in database
+        try {
+          const botFatherBots = await this.getBotsFromBotFather(sessionData, userId);
+          return {
+            success: true,
+            bots: botFatherBots || [],
+            source: 'botfather',
+            total: botFatherBots?.length || 0
+          };
+        } catch (botFatherError) {
+          console.warn('⚠️ Erro ao buscar bots do BotFather:', botFatherError.message);
+          return {
+            success: true,
+            bots: [],
+            source: 'none',
+            total: 0,
+            message: 'Nenhum bot encontrado. Crie bots usando o @BotFather primeiro.'
+          };
+        }
+      }
+
+      // Filter bots that have tokens and are active
+      const availableBots = dbBots.filter(bot => 
+        bot.token && 
+        bot.isActive !== false &&
+        bot.username
+      ).map(bot => ({
+        id: bot.id,
+        username: bot.username,
+        firstName: bot.firstName || bot.username,
+        token: bot.token ? '●●●●●' : null, // Masked token for security
+        hasToken: !!bot.token,
+        isActive: bot.isActive,
+        createdAt: bot.createdAt
+      }));
+
+      console.log(`✅ Encontrados ${availableBots.length} bots disponíveis no banco de dados`);
+
+      return {
+        success: true,
+        bots: availableBots,
+        source: 'database',
+        total: availableBots.length
+      };
+
+    } catch (error) {
+      console.error('❌ Erro ao obter bots disponíveis:', error);
+      
+      throw new Error(`Erro ao buscar bots disponíveis: ${error.message}`);
+    }
+  }
 }
 
 module.exports = new TelegramService();

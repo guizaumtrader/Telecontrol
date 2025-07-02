@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useSessionContext } from '../contexts/SessionContext';
 import { 
   LayoutDashboard, 
   MessageCircle, 
@@ -14,15 +15,29 @@ import {
   ChevronDown,
   ChevronRight,
   MousePointer,
-  CreditCard
+  CreditCard,
+  Database,
+  Check,
+  AlertCircle,
+  RefreshCw
 } from 'lucide-react';
 
 function Sidebar() {
   const location = useLocation();
   const { logout, user } = useAuth();
+  const { 
+    selectedSession, 
+    availableSessions, 
+    loading: sessionsLoading,
+    selectSession,
+    loadSessions 
+  } = useSessionContext();
   
   // Estado para controlar qual menu está expandido
   const [expandedMenu, setExpandedMenu] = useState(null);
+  
+  // Estado para dropdown de sessões
+  const [showSessionDropdown, setShowSessionDropdown] = useState(false);
   
   // Expandir menu Bot automaticamente se estivermos em uma rota /bot
   useEffect(() => {
@@ -30,6 +45,15 @@ function Sidebar() {
       setExpandedMenu('bot');
     }
   }, [location.pathname]);
+
+  // Fechar dropdown quando clicar fora
+  useEffect(() => {
+    const handleClickOutside = () => setShowSessionDropdown(false);
+    if (showSessionDropdown) {
+      document.addEventListener('click', handleClickOutside);
+      return () => document.removeEventListener('click', handleClickOutside);
+    }
+  }, [showSessionDropdown]);
   
   const links = [
     { to: '/', icon: <LayoutDashboard size={20} />, label: 'Dashboard' },
@@ -40,7 +64,7 @@ function Sidebar() {
       hasSubItems: true,
       menuKey: 'bot',
       subItems: [
-        { to: '/bot/connect', icon: <Bot size={16} />, label: 'Conectar' },
+        { to: '/bot/connect', icon: <Bot size={16} />, label: 'Bots' },
         { to: '/bot/leads', icon: <Users size={16} />, label: 'Leads' },
         { to: '/bot/welcome', icon: <MessageSquare size={16} />, label: 'Bem-vindo' },
         { to: '/bot/buttons', icon: <MousePointer size={16} />, label: 'Botões' },
@@ -63,6 +87,30 @@ function Sidebar() {
     }
   };
 
+  const getStatusColor = (session) => {
+    if (!session) return 'text-gray-500';
+    
+    if (session.isConnected && session.isActiveStatus !== false) {
+      return 'text-green-500';
+    } else if (session.isConnected) {
+      return 'text-yellow-500';
+    } else {
+      return 'text-red-500';
+    }
+  };
+
+  const getStatusText = (session) => {
+    if (!session) return 'Sem dados';
+    
+    if (session.isConnected && session.isActiveStatus !== false) {
+      return 'Conectado';
+    } else if (session.isConnected) {
+      return 'Inativo';
+    } else {
+      return 'Desconectado';
+    }
+  };
+
   return (
     <div className="w-64 h-screen bg-telegram-gradient text-white flex flex-col shadow-2xl">
       {/* Logo */}
@@ -76,9 +124,124 @@ function Sidebar() {
         </div>
       </div>
 
+      {/* Seleção de Instância */}
+      <div className="p-4 border-b border-white/10 flex-shrink-0">
+        <div className="relative">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowSessionDropdown(!showSessionDropdown);
+            }}
+            className="w-full bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-200 text-left"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3 min-w-0 flex-1">
+                <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Database size={16} className="text-white" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  {sessionsLoading ? (
+                    <div className="animate-pulse">
+                      <div className="h-3 bg-white/20 rounded mb-1"></div>
+                      <div className="h-2 bg-white/10 rounded w-2/3"></div>
+                    </div>
+                  ) : selectedSession ? (
+                    <>
+                      <p className="text-sm font-medium text-white truncate">
+                        {selectedSession.sessionName}
+                      </p>
+                      <div className="flex items-center space-x-1">
+                        <div className={`w-2 h-2 rounded-full ${getStatusColor(selectedSession).replace('text-', 'bg-')}`}></div>
+                        <p className="text-xs text-white/70">
+                          {selectedSession.phoneNumber} • {getStatusText(selectedSession)}
+                        </p>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-sm font-medium text-white">Nenhuma instância</p>
+                      <p className="text-xs text-white/70">Selecione uma instância</p>
+                    </>
+                  )}
+                </div>
+              </div>
+              <ChevronDown 
+                size={16} 
+                className={`text-white/70 transition-transform ${showSessionDropdown ? 'rotate-180' : ''}`} 
+              />
+            </div>
+          </button>
+
+          {/* Dropdown */}
+          {showSessionDropdown && (
+            <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden">
+              <div className="p-2">
+                <div className="flex items-center justify-between px-3 py-2 text-sm text-gray-700 border-b border-gray-100">
+                  <span className="font-medium">Selecionar Instância</span>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      loadSessions();
+                    }}
+                    className="p-1 hover:bg-gray-100 rounded transition-colors"
+                    title="Atualizar lista"
+                  >
+                    <RefreshCw size={14} className="text-gray-500" />
+                  </button>
+                </div>
+                
+                <div className="max-h-60 overflow-y-auto">
+                  {availableSessions.length > 0 ? (
+                    availableSessions.map((session) => (
+                      <button
+                        key={session.id}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          selectSession(session);
+                          setShowSessionDropdown(false);
+                        }}
+                        className={`w-full px-3 py-3 text-left hover:bg-gray-50 transition-colors flex items-center justify-between group ${
+                          selectedSession?.id === session.id ? 'bg-blue-50' : ''
+                        }`}
+                      >
+                        <div className="flex items-center space-x-3 min-w-0 flex-1">
+                          <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <Database size={14} className="text-gray-600" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-medium text-gray-900 truncate">
+                              {session.sessionName}
+                            </p>
+                            <div className="flex items-center space-x-1">
+                              <div className={`w-2 h-2 rounded-full ${getStatusColor(session).replace('text-', 'bg-')}`}></div>
+                              <p className="text-xs text-gray-500">
+                                {session.phoneNumber} • {getStatusText(session)}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                        {selectedSession?.id === session.id && (
+                          <Check size={16} className="text-blue-600 flex-shrink-0" />
+                        )}
+                      </button>
+                    ))
+                  ) : (
+                    <div className="px-3 py-6 text-center">
+                      <AlertCircle size={32} className="text-gray-300 mx-auto mb-2" />
+                      <p className="text-sm text-gray-500 mb-1">Nenhuma sessão encontrada</p>
+                      <p className="text-xs text-gray-400">Configure uma sessão primeiro</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Menu Principal - Área com scroll */}
       <div className="flex-1 overflow-y-auto sidebar-scroll">
-        <div className="mt-8 px-3">
+        <div className="mt-6 px-3">
           <h2 className="px-3 text-xs font-bold text-white/60 uppercase tracking-wider mb-4">
             Controle Principal
           </h2>

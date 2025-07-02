@@ -281,26 +281,33 @@ router.get('/sync-from-telegram/:sessionId', async (req, res) => {
       }
 
       if (existingGroup) {
-        // Atualizar grupo existente se houve mudanças
+        // Atualizar grupo existente se houve mudanças (INCLUINDO sessionId)
         const hasChanges = 
           existingGroup.name !== groupData.name ||
           existingGroup.type !== groupData.type ||
-          existingGroup.participantCount !== groupData.participantCount
+          existingGroup.participantCount !== groupData.participantCount ||
+          existingGroup.sessionId !== sessionId  // CORREÇÃO: Verificar sessionId também
 
         if (hasChanges) {
           await prisma.group.update({
             where: { id: existingGroup.id },
-            data: groupData
+            data: {
+              ...groupData,
+              sessionId  // CORREÇÃO: Incluir sessionId na atualização
+            }
           })
           updated++
-          console.log(`🔄 Grupo atualizado: ${groupData.name}`)
+          console.log(`🔄 Grupo atualizado: ${groupData.name} (sessionId: ${sessionId})`)
+        } else {
+          console.log(`ℹ️ Grupo já está atualizado: ${groupData.name}`)
         }
       } else {
         // Criar novo grupo
         await prisma.group.create({
           data: {
             ...groupData,
-            userId: req.user.id
+            userId: req.user.id,
+            sessionId
           }
         })
         created++
@@ -344,6 +351,466 @@ router.get('/sync-from-telegram/:sessionId', async (req, res) => {
     res.status(500).json({ 
       error: 'Erro ao sincronizar grupos do Telegram',
       details: error.message
+    })
+  }
+})
+
+// POST /api/groups/:groupId/bots/add - Adicionar bot como administrador em um grupo/canal
+router.post('/:groupId/bots/add', async (req, res) => {
+  try {
+    const { groupId } = req.params
+    const { botUsername, sessionId, adminPermissions } = req.body
+
+    // Validações
+    if (!botUsername || !botUsername.trim()) {
+      return res.status(400).json({ error: 'Username do bot é obrigatório' })
+    }
+
+    if (!sessionId || !sessionId.trim()) {
+      return res.status(400).json({ error: 'ID da sessão é obrigatório' })
+    }
+
+    // Verificar se o grupo existe e pertence ao usuário
+    const group = await prisma.group.findFirst({
+      where: {
+        id: groupId,
+        userId: req.user.id
+      }
+    })
+
+    if (!group) {
+      return res.status(404).json({ error: 'Grupo não encontrado' })
+    }
+
+    // Verificar se a sessão existe e está conectada
+    const session = await prisma.telegramSession.findFirst({
+      where: {
+        id: sessionId,
+        userId: req.user.id,
+        isConnected: true
+      }
+    })
+
+    if (!session) {
+      return res.status(404).json({ error: 'Sessão não encontrada ou desconectada' })
+    }
+
+    // Descriptografar dados da sessão
+    const sessionData = {
+      sessionString: telegramService.decryptSessionData(session.sessionData),
+      sessionName: session.sessionName,
+      phoneNumber: session.phoneNumber
+    }
+
+    // Adicionar bot como administrador
+    const result = await telegramService.addBotAsAdmin(
+      sessionData, 
+      group.groupId, 
+      botUsername.startsWith('@') ? botUsername : `@${botUsername}`,
+      adminPermissions
+    )
+
+    // Registrar atividade
+    await prisma.activity.create({
+      data: {
+        userId: req.user.id,
+        type: 'BOT_ADDED_AS_ADMIN',
+        description: `Bot @${botUsername} adicionado como administrador no grupo "${group.name}"`
+      }
+    }).catch(() => {}) // Falha silenciosa se tabela não existir
+
+    res.json({
+      success: true,
+      message: result.message,
+      data: {
+        groupName: group.name,
+        groupId: group.groupId,
+        botUsername: result.botUsername,
+        sessionName: session.sessionName
+      }
+    })
+
+  } catch (error) {
+    console.error('❌ Erro ao adicionar bot como admin:', error)
+    res.status(500).json({ 
+      error: 'Erro ao adicionar bot como administrador',
+      message: error.message 
+    })
+  }
+})
+
+// DELETE /api/groups/:groupId/bots/:botUsername - Remover bot do grupo/canal
+router.delete('/:groupId/bots/:botUsername', async (req, res) => {
+  try {
+    const { groupId, botUsername } = req.params
+    const { sessionId, removeFromGroup = false } = req.body
+
+    // Validações
+    if (!sessionId || !sessionId.trim()) {
+      return res.status(400).json({ error: 'ID da sessão é obrigatório' })
+    }
+
+    // Verificar se o grupo existe e pertence ao usuário
+    const group = await prisma.group.findFirst({
+      where: {
+        id: groupId,
+        userId: req.user.id
+      }
+    })
+
+    if (!group) {
+      return res.status(404).json({ error: 'Grupo não encontrado' })
+    }
+
+    // Verificar se a sessão existe e está conectada
+    const session = await prisma.telegramSession.findFirst({
+      where: {
+        id: sessionId,
+        userId: req.user.id,
+        isConnected: true
+      }
+    })
+
+    if (!session) {
+      return res.status(404).json({ error: 'Sessão não encontrada ou desconectada' })
+    }
+
+    // Descriptografar dados da sessão
+    const sessionData = {
+      sessionString: telegramService.decryptSessionData(session.sessionData),
+      sessionName: session.sessionName,
+      phoneNumber: session.phoneNumber
+    }
+
+    // Remover bot ou despromover
+    const result = await telegramService.removeBotAdmin(
+      sessionData, 
+      group.groupId, 
+      botUsername.startsWith('@') ? botUsername : `@${botUsername}`,
+      removeFromGroup
+    )
+
+    // Registrar atividade
+    const actionType = removeFromGroup ? 'BOT_REMOVED_FROM_GROUP' : 'BOT_DEMOTED'
+    const actionDescription = removeFromGroup 
+      ? `Bot @${botUsername} removido do grupo "${group.name}"`
+      : `Bot @${botUsername} despromovido no grupo "${group.name}"`
+
+    await prisma.activity.create({
+      data: {
+        userId: req.user.id,
+        type: actionType,
+        description: actionDescription
+      }
+    }).catch(() => {}) // Falha silenciosa se tabela não existir
+
+    res.json({
+      success: true,
+      message: result.message,
+      data: {
+        groupName: group.name,
+        groupId: group.groupId,
+        botUsername: botUsername,
+        action: result.action,
+        sessionName: session.sessionName
+      }
+    })
+
+  } catch (error) {
+    console.error('❌ Erro ao gerenciar bot:', error)
+    res.status(500).json({ 
+      error: 'Erro ao gerenciar bot',
+      message: error.message 
+    })
+  }
+})
+
+// GET /api/groups/:groupId/admins - Listar administradores do grupo/canal
+router.get('/:groupId/admins', async (req, res) => {
+  try {
+    const { groupId } = req.params
+    const { sessionId } = req.query
+
+    // Validações
+    if (!sessionId || !sessionId.trim()) {
+      return res.status(400).json({ error: 'ID da sessão é obrigatório' })
+    }
+
+    // Verificar se o grupo existe e pertence ao usuário
+    const group = await prisma.group.findFirst({
+      where: {
+        id: groupId,
+        userId: req.user.id
+      }
+    })
+
+    if (!group) {
+      return res.status(404).json({ error: 'Grupo não encontrado' })
+    }
+
+    // Verificar se a sessão existe e está conectada
+    const session = await prisma.telegramSession.findFirst({
+      where: {
+        id: sessionId,
+        userId: req.user.id,
+        isConnected: true
+      }
+    })
+
+    if (!session) {
+      return res.status(404).json({ error: 'Sessão não encontrada ou desconectada' })
+    }
+
+    // Descriptografar dados da sessão
+    const sessionData = {
+      sessionString: telegramService.decryptSessionData(session.sessionData),
+      sessionName: session.sessionName,
+      phoneNumber: session.phoneNumber
+    }
+
+    // Obter lista de administradores
+    const result = await telegramService.getGroupAdmins(sessionData, group.groupId)
+
+    res.json({
+      success: true,
+      data: {
+        groupName: group.name,
+        groupId: group.groupId,
+        admins: result.admins,
+        total: result.total,
+        bots: result.bots,
+        users: result.users,
+        sessionName: session.sessionName
+      }
+    })
+
+  } catch (error) {
+    console.error('❌ Erro ao obter administradores:', error)
+    res.status(500).json({ 
+      error: 'Erro ao obter administradores',
+      message: error.message 
+    })
+  }
+})
+
+// DELETE /api/groups/:groupId/admins/:adminId - Remover administrador do grupo/canal
+router.delete('/:groupId/admins/:adminId', async (req, res) => {
+  try {
+    const { groupId, adminId } = req.params
+    const { sessionId, removeFromGroup = false } = req.body
+
+    // Validações
+    if (!sessionId || !sessionId.trim()) {
+      return res.status(400).json({ error: 'ID da sessão é obrigatório' })
+    }
+
+    // Verificar se o grupo existe e pertence ao usuário
+    const group = await prisma.group.findFirst({
+      where: {
+        id: groupId,
+        userId: req.user.id
+      }
+    })
+
+    if (!group) {
+      return res.status(404).json({ error: 'Grupo não encontrado' })
+    }
+
+    // Verificar se a sessão existe e está conectada
+    const session = await prisma.telegramSession.findFirst({
+      where: {
+        id: sessionId,
+        userId: req.user.id,
+        isConnected: true
+      }
+    })
+
+    if (!session) {
+      return res.status(404).json({ error: 'Sessão não encontrada ou desconectada' })
+    }
+
+    // Descriptografar dados da sessão
+    const sessionData = {
+      sessionString: telegramService.decryptSessionData(session.sessionData),
+      sessionName: session.sessionName,
+      phoneNumber: session.phoneNumber
+    }
+
+    // Remover administrador
+    const result = await telegramService.removeAdmin(
+      sessionData, 
+      group.groupId, 
+      adminId,
+      removeFromGroup
+    )
+
+    // Registrar atividade
+    const actionType = removeFromGroup ? 'ADMIN_REMOVED_FROM_GROUP' : 'ADMIN_DEMOTED'
+    const actionDescription = removeFromGroup 
+      ? `Administrador removido do grupo "${group.name}"`
+      : `Administrador despromovido no grupo "${group.name}"`
+
+    await prisma.activity.create({
+      data: {
+        userId: req.user.id,
+        type: actionType,
+        description: actionDescription
+      }
+    }).catch(() => {}) // Falha silenciosa se tabela não existir
+
+    res.json({
+      success: true,
+      message: result.message,
+      data: {
+        groupName: group.name,
+        groupId: group.groupId,
+        adminId: adminId,
+        action: result.action,
+        sessionName: session.sessionName
+      }
+    })
+
+  } catch (error) {
+    console.error('❌ Erro ao remover administrador:', error)
+    res.status(500).json({ 
+      error: 'Erro ao remover administrador',
+      message: error.message 
+    })
+  }
+})
+
+// GET /api/groups/available-bots - Listar bots disponíveis do usuário
+router.get('/available-bots', async (req, res) => {
+  try {
+    const { sessionId } = req.query
+
+    // Validações
+    if (!sessionId || !sessionId.trim()) {
+      return res.status(400).json({ error: 'ID da sessão é obrigatório' })
+    }
+
+    // Verificar se a sessão existe e está conectada
+    const session = await prisma.telegramSession.findFirst({
+      where: {
+        id: sessionId,
+        userId: req.user.id,
+        isConnected: true
+      }
+    })
+
+    if (!session) {
+      return res.status(404).json({ error: 'Sessão não encontrada ou desconectada' })
+    }
+
+    // Descriptografar dados da sessão
+    const sessionData = {
+      sessionString: telegramService.decryptSessionData(session.sessionData),
+      sessionName: session.sessionName,
+      phoneNumber: session.phoneNumber
+    }
+
+    // Obter bots disponíveis
+    const result = await telegramService.getAvailableBotsForGroup(sessionData, req.user.id)
+
+    res.json({
+      success: true,
+      data: {
+        bots: result.bots,
+        total: result.total,
+        sessionName: session.sessionName
+      }
+    })
+
+  } catch (error) {
+    console.error('❌ Erro ao obter bots disponíveis:', error)
+    res.status(500).json({ 
+      error: 'Erro ao obter bots disponíveis',
+      message: error.message 
+    })
+  }
+})
+
+// POST /api/groups/:groupId/members/add - Adicionar membro ao grupo/canal
+router.post('/:groupId/members/add', async (req, res) => {
+  try {
+    const { groupId } = req.params
+    const { usernameOrPhone, sessionId } = req.body
+
+    // Validações
+    if (!usernameOrPhone || !usernameOrPhone.trim()) {
+      return res.status(400).json({ error: 'Username ou telefone é obrigatório' })
+    }
+
+    if (!sessionId || !sessionId.trim()) {
+      return res.status(400).json({ error: 'ID da sessão é obrigatório' })
+    }
+
+    // Verificar se o grupo existe e pertence ao usuário
+    const group = await prisma.group.findFirst({
+      where: {
+        id: groupId,
+        userId: req.user.id
+      }
+    })
+
+    if (!group) {
+      return res.status(404).json({ error: 'Grupo não encontrado' })
+    }
+
+    // Verificar se a sessão existe e está conectada
+    const session = await prisma.telegramSession.findFirst({
+      where: {
+        id: sessionId,
+        userId: req.user.id,
+        isConnected: true
+      }
+    })
+
+    if (!session) {
+      return res.status(404).json({ error: 'Sessão não encontrada ou desconectada' })
+    }
+
+    // Descriptografar dados da sessão
+    const sessionData = {
+      sessionString: telegramService.decryptSessionData(session.sessionData),
+      sessionName: session.sessionName,
+      phoneNumber: session.phoneNumber
+    }
+
+    // Adicionar membro ao grupo/canal
+    const result = await telegramService.addMemberToGroup(
+      sessionData,
+      group.groupId,
+      usernameOrPhone.trim()
+    )
+
+    // Registrar atividade
+    const groupType = group.type === 'CHANNEL' ? 'canal' : 'grupo'
+    await prisma.activity.create({
+      data: {
+        userId: req.user.id,
+        type: 'MEMBER_ADDED_TO_GROUP',
+        description: `Membro ${usernameOrPhone} adicionado ao ${groupType} "${group.name}"`
+      }
+    }).catch(() => {}) // Falha silenciosa se tabela não existir
+
+    res.json({
+      success: true,
+      message: result.message,
+      data: {
+        groupName: group.name,
+        groupId: group.groupId,
+        memberAdded: usernameOrPhone.trim(),
+        groupType: groupType,
+        sessionName: session.sessionName
+      }
+    })
+
+  } catch (error) {
+    console.error('❌ Erro ao adicionar membro:', error)
+    res.status(500).json({ 
+      error: 'Erro ao adicionar membro',
+      message: error.message 
     })
   }
 })

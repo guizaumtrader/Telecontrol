@@ -1,769 +1,800 @@
-import React, { useState, useEffect } from 'react'
-import { Users, Plus, Edit, Trash2, Hash, CheckCircle, AlertCircle, X, Save, RefreshCw, Download } from 'lucide-react'
-import { toast } from 'react-hot-toast'
+import React, { useState, useEffect } from 'react';
+import { useSessionContext } from '../../contexts/SessionContext';
+import axios from 'axios';
+import { toast } from 'react-hot-toast';
+import { 
+  Users, 
+  RefreshCw, 
+  Settings,
+  MessageCircle,
+  Shield,
+  AlertCircle,
+  CheckCircle,
+  XCircle,
+  Database,
+  Loader,
+  Plus,
+  Download,
+  UserPlus,
+  Bot,
+  Crown,
+  Eye,
+  Edit3,
+  Trash2,
+  ExternalLink,
+  UserMinus
+} from 'lucide-react';
+import { useAuth } from '../../contexts/AuthContext';
 
-function BotGroups() {
-  const [groups, setGroups] = useState([])
-  const [sessions, setSessions] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [syncingGroups, setSyncingGroups] = useState(false)
-  const [showModal, setShowModal] = useState(false)
-  const [showSyncModal, setShowSyncModal] = useState(false)
-  const [selectedSessionId, setSelectedSessionId] = useState('')
-  const [editingGroup, setEditingGroup] = useState(null)
-  const [formData, setFormData] = useState({
-    name: '',
-    groupId: '',
-    type: 'GROUP'
-  })
+export default function BotGroups() {
+  const { 
+    selectedSession, 
+    isSessionSelected, 
+    isSelectedSessionConnected,
+    isSelectedSessionActive,
+    loadSessions: refreshSessions
+  } = useSessionContext();
+  
+  const { user } = useAuth();
+  
+  const [groups, setGroups] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [syncing, setSyncing] = useState(false);
+  const [showAddBotModal, setShowAddBotModal] = useState(false);
+  const [showAddMemberModal, setShowAddMemberModal] = useState(false);
+  const [showGroupDetailsModal, setShowGroupDetailsModal] = useState(false);
+  const [selectedGroup, setSelectedGroup] = useState(null);
+  const [botUsername, setBotUsername] = useState('');
+  const [memberUsernameOrPhone, setMemberUsernameOrPhone] = useState('');
+  const [addingBot, setAddingBot] = useState(false);
+  const [addingMember, setAddingMember] = useState(false);
+  const [removingAdmin, setRemovingAdmin] = useState(null);
+  const [availableBots, setAvailableBots] = useState([]);
+  const [loadingBots, setLoadingBots] = useState(false);
+  const [groupAdmins, setGroupAdmins] = useState([]);
+  const [loadingAdmins, setLoadingAdmins] = useState(false);
+  const [removingFromGroup, setRemovingFromGroup] = useState(false);
 
-  console.log('🔍 BotGroups renderizando...', { groups, loading, showModal })
-
-  // Carregar grupos e sessões ao montar o componente
-  useEffect(() => {
-    console.log('🔍 BotGroups useEffect executando...')
-    loadGroups()
-    loadSessions()
-  }, [])
-
+  // Carregar grupos da sessão selecionada
   const loadGroups = async () => {
-    try {
-      console.log('🔍 Carregando grupos...')
-      setLoading(true)
-      const response = await fetch('/api/groups', {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        }
-      })
-
-      console.log('🔍 Response status:', response.status)
-
-      if (!response.ok) {
-        throw new Error('Erro ao carregar grupos')
-      }
-
-      const data = await response.json()
-      console.log('🔍 Dados recebidos:', data)
-      setGroups(data)
-    } catch (error) {
-      console.error('❌ Erro ao carregar grupos:', error)
-      toast.error('Erro ao carregar grupos')
-      setGroups([]) // Garantir que groups seja um array
-    } finally {
-      setLoading(false)
-      console.log('🔍 Loading finalizado')
+    if (!selectedSession?.id) {
+      setGroups([]);
+      return;
     }
-  }
 
-  const loadSessions = async () => {
+    setLoading(true);
     try {
-      const response = await fetch('/api/sessions', {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        }
-      })
-
-      if (!response.ok) {
-        throw new Error('Erro ao carregar sessões')
-      }
-
-      const data = await response.json()
-      console.log('🔍 Dados das sessões recebidos:', data)
+      const response = await axios.get('/api/groups');
+      const allGroups = response.data || [];
       
-      // Verificar se data.sessions existe e é um array
-      const sessionsArray = Array.isArray(data.sessions) ? data.sessions : Array.isArray(data) ? data : []
-      setSessions(sessionsArray.filter(session => session.isConnected))
+      // Filtro exclusivo: só exibe grupos/canais criados por esta sessão
+      const sessionGroups = allGroups.filter(group => group.sessionId === selectedSession.id);
+      
+      setGroups(sessionGroups);
+      if (sessionGroups.length > 0) {
+        toast.success(`${sessionGroups.length} grupos carregados`);
+      }
     } catch (error) {
-      console.error('❌ Erro ao carregar sessões:', error)
-      setSessions([])
+      console.error('Erro ao carregar grupos:', error);
+      toast.error('Erro ao carregar grupos');
+      setGroups([]);
+    } finally {
+      setLoading(false);
     }
-  }
+  };
 
+  // Carregar bots disponíveis para a sessão
+  const loadAvailableBots = async () => {
+    if (!selectedSession?.id) {
+      setAvailableBots([]);
+      return;
+    }
+
+    setLoadingBots(true);
+    try {
+      const response = await axios.get(`/api/groups/available-bots?sessionId=${selectedSession.id}`);
+      
+      if (response.data.success) {
+        setAvailableBots(response.data.data.bots || []);
+      } else {
+        setAvailableBots([]);
+      }
+    } catch (error) {
+      console.error('Erro ao carregar bots disponíveis:', error);
+      setAvailableBots([]);
+    } finally {
+      setLoadingBots(false);
+    }
+  };
+
+  // Sincronizar grupos do Telegram
   const handleSyncGroups = async () => {
-    if (!selectedSessionId) {
-      toast.error('Selecione uma sessão conectada')
-      return
+    if (!selectedSession?.id) {
+      toast.error('Selecione uma instância primeiro');
+      return;
     }
 
+    if (!isSelectedSessionConnected) {
+      toast.error('A instância selecionada não está conectada');
+      return;
+    }
+
+    setSyncing(true);
     try {
-      setSyncingGroups(true)
-      console.log('🔄 Sincronizando grupos da sessão:', selectedSessionId)
+      const response = await axios.get(`/api/groups/sync-from-telegram/${selectedSession.id}`);
       
-      const response = await fetch(`/api/groups/sync-from-telegram/${selectedSessionId}`, {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        }
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Erro ao sincronizar grupos')
+      if (!response.data.success) {
+        toast.error(response.data.error || 'Erro na sincronização');
+        setSyncing(false);
+        return;
       }
 
-      toast.success(`Sincronização concluída! ${data.stats.created} criados, ${data.stats.updated} atualizados`)
-      setShowSyncModal(false)
-      loadGroups() // Recarregar lista de grupos
+      const stats = response.data.stats;
+      
+      if (stats.found === 0) {
+        toast.error('Seu bot não é admin em nenhum grupo/canal. Adicione o bot como admin em algum grupo/canal e tente novamente.');
+        setSyncing(false);
+        return;
+      }
+
+      // Recarregar grupos
+      await loadGroups();
+      
+      // Mostrar estatísticas da sincronização
+      const message = `✅ Sincronização concluída: ${stats.found} encontrados, ${stats.created} criados, ${stats.updated} atualizados`;
+      toast.success(message);
     } catch (error) {
-      console.error('❌ Erro ao sincronizar grupos:', error)
-      toast.error(error.message)
+      console.error('Erro ao sincronizar grupos:', error);
+      const errorMessage = error.response?.data?.error || 'Erro ao sincronizar grupos';
+      toast.error(errorMessage);
     } finally {
-      setSyncingGroups(false)
+      setSyncing(false);
     }
-  }
+  };
 
-  const handleCreateGroup = () => {
-    setEditingGroup(null)
-    setFormData({
-      name: '',
-      groupId: '',
-      type: 'GROUP'
-    })
-    setShowModal(true)
-  }
-
-  const handleEditGroup = (group) => {
-    setEditingGroup(group)
-    setFormData({
-      name: group.name,
-      groupId: group.groupId,
-      type: group.type
-    })
-    setShowModal(true)
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-
-    if (!formData.name.trim() || !formData.groupId.trim()) {
-      toast.error('Nome e ID do grupo são obrigatórios')
-      return
+  // Adicionar bot como administrador
+  const handleAddBot = async () => {
+    if (!selectedGroup || !botUsername.trim()) {
+      toast.error('Preencha o username do bot');
+      return;
     }
 
+    // Verificar se o bot selecionado tem token (se foi escolhido da lista)
+    const selectedBot = availableBots.find(bot => bot.username === botUsername.replace('@', ''));
+    if (selectedBot && !selectedBot.canBeUsed) {
+      toast.error('Este bot não possui token válido. Configure o token na aba "Conectar" primeiro.');
+      return;
+    }
+
+    setAddingBot(true);
     try {
-      const url = editingGroup 
-        ? `/api/groups/${editingGroup.id}`
-        : '/api/groups'
+      const response = await axios.post(`/api/groups/${selectedGroup.id}/bots/add`, {
+        botUsername: botUsername.trim(),
+        sessionId: selectedSession.id,
+        adminPermissions: null // Permissões totais (padrão)
+      });
+
+      if (response.data.success) {
+        toast.success(`Bot @${botUsername} adicionado como admin com sucesso!`);
+        setBotUsername('');
+        setShowAddBotModal(false);
+        setSelectedGroup(null);
+        // Atualizar lista de grupos
+        await loadGroups();
+      }
+    } catch (error) {
+      console.error('Erro ao adicionar bot:', error);
+      const errorMessage = error.response?.data?.message || error.response?.data?.error || 'Erro ao adicionar bot';
+      toast.error(errorMessage);
+    } finally {
+      setAddingBot(false);
+    }
+  };
+
+  // Adicionar membro ao grupo/canal
+  const handleAddMember = async () => {
+    if (!selectedGroup || !memberUsernameOrPhone.trim()) {
+      toast.error('Preencha o username ou telefone do membro');
+      return;
+    }
+
+    setAddingMember(true);
+    try {
+      const response = await axios.post(`/api/groups/${selectedGroup.id}/members/add`, {
+        usernameOrPhone: memberUsernameOrPhone.trim(),
+        sessionId: selectedSession.id
+      });
+
+      if (response.data.success) {
+        toast.success(`Membro adicionado ao ${selectedGroup.type === 'CHANNEL' ? 'canal' : 'grupo'} com sucesso!`);
+        setMemberUsernameOrPhone('');
+        setShowAddMemberModal(false);
+        setSelectedGroup(null);
+        // Atualizar lista de grupos
+        await loadGroups();
+      }
+    } catch (error) {
+      console.error('Erro ao adicionar membro:', error);
+      const errorMessage = error.response?.data?.message || error.response?.data?.error || 'Erro ao adicionar membro';
+      toast.error(errorMessage);
+    } finally {
+      setAddingMember(false);
+    }
+  };
+
+  // Carregar administradores do grupo
+  const loadGroupAdmins = async (group) => {
+    setLoadingAdmins(true);
+    try {
+      const response = await axios.get(`/api/groups/${group.id}/admins?sessionId=${selectedSession.id}`);
       
-      const method = editingGroup ? 'PUT' : 'POST'
-
-      const response = await fetch(url, {
-        method,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
-        body: JSON.stringify(formData)
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Erro ao salvar grupo')
+      if (response.data.success) {
+        setGroupAdmins(response.data.data.admins || []);
       }
-
-      toast.success(editingGroup ? 'Grupo atualizado com sucesso!' : 'Grupo criado com sucesso!')
-      setShowModal(false)
-      loadGroups()
     } catch (error) {
-      console.error('Erro ao salvar grupo:', error)
-      toast.error(error.message)
+      console.error('Erro ao carregar admins:', error);
+      toast.error('Erro ao carregar administradores');
+      setGroupAdmins([]);
+    } finally {
+      setLoadingAdmins(false);
     }
-  }
+  };
 
-  const handleDeleteGroup = async (group) => {
-    if (!confirm(`Tem certeza que deseja deletar o grupo "${group.name}"?`)) {
-      return
-    }
-
+  // Buscar token de um bot específico
+  const fetchBotToken = async (botName) => {
     try {
-      const response = await fetch(`/api/groups/${group.id}`, {
-        method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        }
-      })
-
-      if (!response.ok) {
-        const data = await response.json()
-        throw new Error(data.error || 'Erro ao deletar grupo')
+      const response = await axios.get(`/api/bots/token/${botName}`);
+      
+      if (response.data.success && response.data.data.token) {
+        toast.success(`Token obtido para ${botName}! Agora você pode usar este bot.`);
+        // Recarregar lista de bots disponíveis
+        await loadAvailableBots();
+        return true;
+      } else {
+        toast.error(response.data.data.message || 'Não foi possível obter o token');
+        return false;
       }
-
-      toast.success('Grupo deletado com sucesso!')
-      loadGroups()
     } catch (error) {
-      console.error('Erro ao deletar grupo:', error)
-      toast.error(error.message)
+      console.error('Erro ao buscar token:', error);
+      const errorMessage = error.response?.data?.message || error.response?.data?.error || 'Erro ao buscar token';
+      toast.error(errorMessage);
+      return false;
     }
-  }
+  };
 
-  const formatGroupType = (type) => {
-    const typeMap = {
-      'GROUP': 'Grupo',
-      'group': 'Grupo',
-      'CHANNEL': 'Canal',
-      'channel': 'Canal',
-      'supergroup': 'Supergrupo',
-      'chat': 'Chat'
+  // Abrir modal de detalhes do grupo
+  const openGroupDetails = async (group) => {
+    setSelectedGroup(group);
+    setShowGroupDetailsModal(true);
+    await loadGroupAdmins(group);
+  };
+
+  // Carregar dados quando a sessão selecionada mudar
+  useEffect(() => {
+    if (selectedSession?.id && isSelectedSessionConnected) {
+      loadGroups();
+      loadAvailableBots();
+    } else {
+      setGroups([]);
+      setAvailableBots([]);
     }
-    return typeMap[type] || 'Desconhecido'
-  }
+  }, [selectedSession?.id, isSelectedSessionConnected]);
 
-  const getGroupTypeColor = (type) => {
-    const colorMap = {
-      'GROUP': 'bg-blue-100 text-blue-800',
-      'group': 'bg-blue-100 text-blue-800',
-      'CHANNEL': 'bg-purple-100 text-purple-800',
-      'channel': 'bg-purple-100 text-purple-800',
-      'supergroup': 'bg-green-100 text-green-800',
-      'chat': 'bg-gray-100 text-gray-800'
+  const removeAdmin = async (group, adminId, adminName, removeFromGroup = false) => {
+    if (!selectedSession?.id) {
+      toast.error('Selecione uma instância primeiro');
+      return;
     }
-    return colorMap[type] || 'bg-gray-100 text-gray-800'
-  }
 
-  console.log('🔍 Renderizando com loading:', loading)
+    // Confirmação
+    const action = removeFromGroup ? 'remover do grupo/canal' : 'despromover';
+    const confirmMessage = `Tem certeza que deseja ${action} o administrador "${adminName}"?`;
+    
+    if (!confirm(confirmMessage)) {
+      return;
+    }
 
-  if (loading) {
+    setRemovingAdmin(adminId);
+    
+    try {
+      const response = await axios.delete(`/api/groups/${group.id}/admins/${adminId}`, {
+        data: {
+          sessionId: selectedSession.id,
+          removeFromGroup: removeFromGroup
+        }
+      });
+
+      if (response.data.success) {
+        toast.success(response.data.message);
+        // Recarregar lista de administradores
+        await loadGroupAdmins(group);
+      } else {
+        throw new Error(response.data.error || response.data.message);
+      }
+    } catch (error) {
+      console.error('Erro ao remover administrador:', error);
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message;
+      toast.error(`Erro ao remover administrador: ${errorMessage}`);
+    } finally {
+      setRemovingAdmin(null);
+    }
+  };
+
+  // Renderizar validações
+  if (!isSessionSelected) {
     return (
-      <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #f9fafb 0%, #ffffff 50%, #f9fafb 100%)', display: 'flex' }}>
-        <div style={{ maxWidth: '1152px', margin: '0 auto', width: '100%', padding: '2rem 1.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '16rem' }}>
-            <div style={{ 
-              animation: 'spin 1s linear infinite', 
-              borderRadius: '50%', 
-              height: '8rem', 
-              width: '8rem', 
-              borderBottom: '2px solid #2563eb' 
-            }}>
-              Carregando...
+      <div className="flex flex-col items-center justify-center h-64 text-center">
+        <Database size={48} className="text-gray-400 mb-4" />
+        <h3 className="text-lg font-medium text-gray-900 mb-2">Nenhuma Instância Selecionada</h3>
+        <p className="text-gray-500 mb-4">
+          Por favor, selecione uma instância do Telegram na sidebar para gerenciar grupos e canais.
+        </p>
+        <button 
+          onClick={refreshSessions}
+          className="btn btn-primary inline-flex items-center gap-2"
+        >
+          <RefreshCw size={16} />
+          Atualizar Instâncias
+        </button>
+      </div>
+    );
+  }
+
+  if (!isSelectedSessionConnected) {
+    return (
+      <div className="flex flex-col items-center justify-center h-64 text-center">
+        <XCircle size={48} className="text-red-400 mb-4" />
+        <h3 className="text-lg font-medium text-gray-900 mb-2">Instância Desconectada</h3>
+        <p className="text-gray-500 mb-2">
+          A instância "{selectedSession?.sessionName}" não está conectada ao Telegram.
+        </p>
+        <p className="text-sm text-gray-400 mb-4">
+          Vá para a página de Sessões para reconectar esta instância.
+        </p>
+        <button 
+          onClick={() => window.location.href = '/sessions'}
+          className="btn btn-primary"
+        >
+          Ir para Sessões
+        </button>
+      </div>
+    );
+  }
+
+  if (!isSelectedSessionActive) {
+    return (
+      <div className="flex flex-col items-center justify-center h-64 text-center">
+        <AlertCircle size={48} className="text-yellow-400 mb-4" />
+        <h3 className="text-lg font-medium text-gray-900 mb-2">Instância Pausada</h3>
+        <p className="text-gray-500 mb-2">
+          A instância "{selectedSession?.sessionName}" está pausada.
+        </p>
+        <p className="text-sm text-gray-400 mb-4">
+          Ative a instância na página de Sessões para gerenciar grupos.
+        </p>
+        <button 
+          onClick={() => window.location.href = '/sessions'}
+          className="btn btn-primary"
+        >
+          Ativar Instância
+        </button>
+      </div>
+    );
+  }
+
+    return (
+    <div className="max-w-7xl mx-auto p-6">
+      {/* Header */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+              <Users className="text-white" size={24} />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900">Gerenciar Grupos e Canais</h1>
+              <p className="text-gray-500">
+                Instância: <span className="font-medium text-gray-700">{selectedSession.sessionName}</span>
+                <span className="mx-2">•</span>
+                <span className="text-green-600 font-medium">Conectado e Ativo</span>
+              </p>
+          </div>
+        </div>
+          <div className="flex items-center gap-3">
+            <button 
+              onClick={() => setSyncing(true)}
+              disabled={loading}
+              className="btn btn-secondary inline-flex items-center gap-2"
+            >
+              <Download size={16} />
+              Sincronizar
+            </button>
+            <button 
+              onClick={loadGroups}
+              disabled={loading}
+              className="btn btn-secondary inline-flex items-center gap-2"
+            >
+              <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
+              Atualizar
+            </button>
+      </div>
+        </div>
+      </div>
+
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-gray-600">Total de Grupos</p>
+              <p className="text-2xl font-bold text-gray-900">{groups.length}</p>
+            </div>
+            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+              <Users size={24} className="text-blue-600" />
             </div>
           </div>
         </div>
-      </div>
-    )
-  }
-
-  console.log('🔍 Renderizando conteúdo principal')
-
-  return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #f9fafb 0%, #ffffff 50%, #f9fafb 100%)', padding: '2rem' }}>
-      <div style={{ maxWidth: '1152px', margin: '0 auto', width: '100%' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          {/* Header */}
-          <div style={{ marginBottom: '2rem' }}>
-            <h1 style={{ fontSize: '1.875rem', fontWeight: 'bold', color: '#111827', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <Users style={{ width: '2.5rem', height: '2.5rem', color: '#2563eb' }} />
-              Grupos/Canais
-            </h1>
-            <p style={{ color: '#6b7280', fontSize: '1.125rem' }}>Gerencie seus grupos e canais do Telegram</p>
+        
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-gray-600">Canais</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {groups.filter(g => g.type === 'CHANNEL').length}
+              </p>
+            </div>
+            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+              <MessageCircle size={24} className="text-purple-600" />
+            </div>
+          </div>
           </div>
 
-          {/* Info Card */}
-          <div style={{ background: '#eff6ff', border: '1px solid #dbeafe', borderRadius: '0.75rem', padding: '1rem' }}>
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-              <div style={{ width: '2rem', height: '2rem', background: '#3b82f6', borderRadius: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <Users style={{ width: '1rem', height: '1rem', color: 'white' }} />
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-gray-600">Supergrupos</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {groups.filter(g => g.type === 'GROUP').length}
+              </p>
               </div>
+            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+              <Users size={24} className="text-green-600" />
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="flex items-center justify-between">
               <div>
-                <h4 style={{ fontWeight: '600', color: '#1e3a8a', marginBottom: '0.25rem' }}>Grupos e Canais</h4>
-                <p style={{ color: '#1d4ed8', fontSize: '0.875rem' }}>
-                  Adicione e gerencie seus grupos e canais do Telegram para usar em campanhas e clonagem.
-                </p>
+              <p className="text-sm font-medium text-gray-600">Com Bots</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {groups.filter(g => g.hasBot).length}
+              </p>
+            </div>
+            <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+              <Bot size={24} className="text-orange-600" />
+            </div>
               </div>
             </div>
           </div>
 
-          {/* Action Button */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <div style={{ background: 'white', borderRadius: '0.75rem', padding: '1rem', boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)', border: '1px solid #f3f4f6', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', minWidth: '5rem' }}>
-                <span style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#111827' }}>{Array.isArray(groups) ? groups.length : 0}</span>
-                <span style={{ fontSize: '0.875rem', color: '#6b7280' }}>Total</span>
+      {/* Loading state */}
+      {loading && (
+        <div className="flex items-center justify-center py-12">
+          <div className="flex items-center gap-3 text-gray-500">
+            <Loader size={20} className="animate-spin" />
+            <span>Carregando grupos...</span>
               </div>
-              <div style={{ background: 'white', borderRadius: '0.75rem', padding: '1rem', boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)', border: '1px solid #f3f4f6', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', minWidth: '5rem' }}>
-                <span style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#2563eb' }}>{Array.isArray(groups) ? groups.filter(g => g.type === 'GROUP').length : 0}</span>
-                <span style={{ fontSize: '0.875rem', color: '#6b7280' }}>Grupos</span>
               </div>
-              <div style={{ background: 'white', borderRadius: '0.75rem', padding: '1rem', boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)', border: '1px solid #f3f4f6', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', minWidth: '5rem' }}>
-                <span style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#7c3aed' }}>{Array.isArray(groups) ? groups.filter(g => g.type === 'CHANNEL').length : 0}</span>
-                <span style={{ fontSize: '0.875rem', color: '#6b7280' }}>Canais</span>
+      )}
+
+      {/* Groups Grid */}
+      {!loading && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {groups.length > 0 ? (
+            groups.map((group) => (
+              <div key={group.id} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-gray-900 truncate text-lg">{group.name || group.title}</h3>
+                    <p className="text-sm text-gray-500 mt-1">ID: {group.groupId}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {group.type === 'CHANNEL' ? (
+                      <div className="flex items-center gap-1 px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
+                        <MessageCircle size={12} />
+                        Canal
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
+                        <Users size={12} />
+                        Grupo
+                      </div>
+                    )}
               </div>
             </div>
             
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
+                <div className="space-y-3 mb-4">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-500">Membros:</span>
+                    <span className="font-medium">{group.participantCount || 0}</span>
+                  </div>
+
+                  {group.hasBot && (
+                    <div className="flex items-center gap-2 p-2 bg-green-50 rounded-lg">
+                      <CheckCircle size={16} className="text-green-600" />
+                      <span className="text-sm text-green-700">Bot ativo</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
               <button
-                onClick={() => setShowSyncModal(true)}
-                disabled={sessions.length === 0}
-                style={{ 
-                  background: sessions.length === 0 ? '#9ca3af' : 'linear-gradient(135deg, #10b981 0%, #059669 100%)', 
-                  color: 'white',
-                  padding: '0.75rem 1.5rem',
-                  borderRadius: '0.75rem',
-                  border: 'none',
-                  cursor: sessions.length === 0 ? 'not-allowed' : 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  fontSize: '0.875rem',
-                  fontWeight: '500',
-                  boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)'
-                }}
-                title={sessions.length === 0 ? 'Nenhuma sessão conectada' : 'Listar grupos/canais do Telegram'}
-              >
-                <Download style={{ width: '1.25rem', height: '1.25rem' }} />
-                Listar do Telegram
+                    onClick={() => openGroupDetails(group)}
+                    className="btn btn-secondary text-sm inline-flex items-center gap-2 justify-center"
+                  >
+                    <Eye size={14} />
+                    Detalhes
+                  </button>
+                  <button 
+                    onClick={() => {
+                      setSelectedGroup(group);
+                      setShowAddBotModal(true);
+                    }}
+                    className="btn btn-primary text-sm inline-flex items-center gap-2 justify-center"
+                  >
+                    <Bot size={14} />
+                    Add Bot
               </button>
-              
               <button
-                onClick={handleCreateGroup}
-                style={{ 
-                  background: 'linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)', 
-                  color: 'white',
-                  padding: '0.75rem 1.5rem',
-                  borderRadius: '0.75rem',
-                  border: 'none',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  fontSize: '0.875rem',
-                  fontWeight: '500',
-                  boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)'
-                }}
-              >
-                <Plus style={{ width: '1.25rem', height: '1.25rem' }} />
-                Adicionar Manual
+                    onClick={() => {
+                      setSelectedGroup(group);
+                      setShowAddMemberModal(true);
+                    }}
+                    className="btn btn-secondary text-sm inline-flex items-center gap-2 justify-center"
+                  >
+                    <UserPlus size={14} />
+                    Add Membro
+                  </button>
+                  <button className="btn btn-secondary text-sm inline-flex items-center gap-2 justify-center">
+                    <Settings size={14} />
+                    Config
               </button>
             </div>
           </div>
-
-          {/* Groups List */}
-          {!Array.isArray(groups) || groups.length === 0 ? (
-            <div style={{ background: 'white', borderRadius: '1rem', padding: '3rem', textAlign: 'center', boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)', border: '1px solid #f3f4f6' }}>
-              <Users size={64} style={{ color: '#d1d5db', margin: '0 auto 1rem' }} />
-              <h3 style={{ fontSize: '1.125rem', fontWeight: '600', color: '#111827', marginBottom: '0.5rem' }}>Nenhum grupo cadastrado</h3>
-              <p style={{ color: '#6b7280', marginBottom: '1.5rem' }}>
-                Adicione seus grupos e canais do Telegram para começar a usar.
+            ))
+          ) : (
+            <div className="col-span-full flex flex-col items-center justify-center py-12">
+              <Users size={48} className="text-gray-400 mb-4" />
+              <h3 className="text-lg font-medium text-gray-900 mb-2">Nenhum grupo encontrado</h3>
+              <p className="text-gray-500 text-center mb-4">
+                Esta instância ainda não está participando de grupos ou canais como administrador.
               </p>
               <button
-                onClick={handleCreateGroup}
-                style={{ 
-                  background: 'linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)', 
-                  color: 'white',
-                  padding: '0.75rem 1.5rem',
-                  borderRadius: '0.75rem',
-                  border: 'none',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  fontSize: '0.875rem',
-                  fontWeight: '500'
-                }}
+                onClick={() => setSyncing(true)}
+                className="btn btn-primary inline-flex items-center gap-2"
               >
-                <Plus style={{ width: '1.25rem', height: '1.25rem' }} />
-                Adicionar Primeiro Grupo
+                <Download size={16} />
+                Sincronizar do Telegram
               </button>
             </div>
-          ) : (
-            <div style={{ background: 'white', borderRadius: '1rem', padding: '1.5rem', boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)', border: '1px solid #f3f4f6' }}>
-              <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%' }}>
-                  <thead>
-                    <tr style={{ borderBottom: '1px solid #e5e7eb' }}>
-                      <th style={{ textAlign: 'left', padding: '0.75rem 1rem', fontWeight: '600', color: '#374151' }}>Nome</th>
-                      <th style={{ textAlign: 'left', padding: '0.75rem 1rem', fontWeight: '600', color: '#374151' }}>ID do Grupo</th>
-                      <th style={{ textAlign: 'left', padding: '0.75rem 1rem', fontWeight: '600', color: '#374151' }}>Tipo</th>
-                      <th style={{ textAlign: 'left', padding: '0.75rem 1rem', fontWeight: '600', color: '#374151' }}>Permissão</th>
-                      <th style={{ textAlign: 'left', padding: '0.75rem 1rem', fontWeight: '600', color: '#374151' }}>Participantes</th>
-                      <th style={{ textAlign: 'left', padding: '0.75rem 1rem', fontWeight: '600', color: '#374151' }}>Data de Criação</th>
-                      <th style={{ textAlign: 'center', padding: '0.75rem 1rem', fontWeight: '600', color: '#374151' }}>Ações</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {groups.map((group) => (
-                      <tr key={group.id} style={{ borderBottom: '1px solid #f3f4f6' }}>
-                        <td style={{ padding: '1rem' }}>
-                          <div style={{ fontWeight: '500', color: '#111827' }}>{group.name}</div>
-                        </td>
-                        <td style={{ padding: '1rem' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <Hash style={{ width: '1rem', height: '1rem', color: '#9ca3af' }} />
-                            <span style={{ fontFamily: 'monospace', fontSize: '0.875rem', color: '#6b7280' }}>{group.groupId}</span>
-                          </div>
-                        </td>
-                        <td style={{ padding: '1rem' }}>
-                          <span style={{ 
-                            padding: '0.25rem 0.5rem', 
-                            borderRadius: '9999px', 
-                            fontSize: '0.75rem', 
-                            fontWeight: '500',
-                            ...getGroupTypeColorInline(group.type)
-                          }}>
-                            {formatGroupType(group.type)}
-                          </span>
-                        </td>
-                        <td style={{ padding: '1rem' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                            {group.creator && (
-                              <span style={{ 
-                                padding: '0.125rem 0.375rem', 
-                                borderRadius: '9999px', 
-                                fontSize: '0.625rem', 
-                                fontWeight: '500',
-                                background: '#fef3c7',
-                                color: '#92400e'
-                              }}>
-                                Criador
-                              </span>
-                            )}
-                            {group.admin && !group.creator && (
-                              <span style={{ 
-                                padding: '0.125rem 0.375rem', 
-                                borderRadius: '9999px', 
-                                fontSize: '0.625rem', 
-                                fontWeight: '500',
-                                background: '#dbeafe',
-                                color: '#1e40af'
-                              }}>
-                                Admin
-                              </span>
-                            )}
-                            {!group.creator && !group.admin && (
-                              <span style={{ 
-                                padding: '0.125rem 0.375rem', 
-                                borderRadius: '9999px', 
-                                fontSize: '0.625rem', 
-                                fontWeight: '500',
-                                background: '#f3f4f6',
-                                color: '#6b7280'
-                              }}>
-                                Membro
-                              </span>
                             )}
                           </div>
-                        </td>
-                        <td style={{ padding: '1rem' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <Users style={{ width: '1rem', height: '1rem', color: '#9ca3af' }} />
-                            <span style={{ fontSize: '0.875rem', color: '#6b7280' }}>
-                              {group.participantCount || group.participantCount === 0 ? group.participantCount.toLocaleString() : '-'}
-                            </span>
-                          </div>
-                        </td>
-                        <td style={{ padding: '1rem', fontSize: '0.875rem', color: '#6b7280' }}>
-                          {new Date(group.createdAt).toLocaleDateString('pt-BR')}
-                        </td>
-                        <td style={{ padding: '1rem', textAlign: 'center' }}>
-                          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem' }}>
+      )}
+
+      {/* Modal de Sincronização */}
+      {syncing && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-xl p-6 w-full max-w-md">
+            <h3 className="text-lg font-semibold mb-4">Sincronizar Grupos</h3>
+            <p className="text-gray-600 mb-6">
+              Isso irá buscar todos os grupos e canais onde a instância "{selectedSession.sessionName}" é administrador no Telegram.
+            </p>
+            
+            <div className="flex justify-end gap-3">
                             <button
-                              onClick={() => handleEditGroup(group)}
-                              style={{ 
-                                padding: '0.5rem', 
-                                background: '#fbbf24', 
-                                color: 'white', 
-                                borderRadius: '0.5rem', 
-                                border: 'none', 
-                                cursor: 'pointer' 
-                              }}
-                            >
-                              <Edit style={{ width: '1rem', height: '1rem' }} />
+                onClick={() => setSyncing(false)}
+                className="btn btn-secondary"
+              >
+                Cancelar
                             </button>
                             <button
-                              onClick={() => handleDeleteGroup(group)}
-                              style={{ 
-                                padding: '0.5rem', 
-                                background: '#ef4444', 
-                                color: 'white', 
-                                borderRadius: '0.5rem', 
-                                border: 'none', 
-                                cursor: 'pointer' 
-                              }}
-                            >
-                              <Trash2 style={{ width: '1rem', height: '1rem' }} />
+                onClick={handleSyncGroups}
+                className="btn btn-primary inline-flex items-center gap-2"
+              >
+                <Loader size={16} className="animate-spin" />
+                Sincronizando...
                             </button>
                           </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
               </div>
             </div>
           )}
-        </div>
-      </div>
 
-      {/* Modal */}
-      {showModal && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'rgba(0, 0, 0, 0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 50
-        }}>
-          <div style={{
-            background: 'white',
-            borderRadius: '1rem',
-            padding: '2rem',
-            width: '100%',
-            maxWidth: '32rem',
-            margin: '1rem'
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-              <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#111827' }}>
-                {editingGroup ? 'Editar Grupo/Canal' : 'Novo Grupo/Canal'}
-              </h2>
-              <button
-                onClick={() => setShowModal(false)}
-                style={{ 
-                  padding: '0.5rem', 
-                  background: 'transparent', 
-                  border: 'none', 
-                  cursor: 'pointer',
-                  color: '#6b7280'
-                }}
-              >
-                <X style={{ width: '1.5rem', height: '1.5rem' }} />
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit}>
-              <div style={{ marginBottom: '1rem' }}>
-                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: '600', color: '#374151', marginBottom: '0.5rem' }}>
-                  Nome do Grupo/Canal
+      {/* Modal Adicionar Bot */}
+      {showAddBotModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-xl p-6 w-full max-w-md">
+            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              <Bot size={20} className="text-blue-600" />
+              Adicionar Bot como Admin
+            </h3>
+            <p className="text-gray-600 mb-4">
+              Grupo/Canal: <span className="font-medium">{selectedGroup?.name}</span>
+            </p>
+            
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Username do Bot
                 </label>
                 <input
                   type="text"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  style={{
-                    display: 'block',
-                    width: '100%',
-                    padding: '0.75rem 1rem',
-                    border: '1px solid #d1d5db',
-                    borderRadius: '0.75rem',
-                    fontSize: '0.875rem'
-                  }}
-                  placeholder="Ex: Meu Grupo de Vendas"
-                  required
-                />
+                value={botUsername}
+                onChange={(e) => setBotUsername(e.target.value)}
+                placeholder="@meubot ou meubot"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <p className="text-xs text-gray-500 mt-1">
+                O bot será adicionado com permissões totais de administrador
+              </p>
               </div>
 
-              <div style={{ marginBottom: '1rem' }}>
-                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: '600', color: '#374151', marginBottom: '0.5rem' }}>
-                  ID do Grupo/Canal
+            {/* Lista de bots disponíveis */}
+            {availableBots.length > 0 && (
+              <div className="mb-4">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Ou escolha um dos seus bots:
                 </label>
-                <input
-                  type="text"
-                  value={formData.groupId}
-                  onChange={(e) => setFormData({ ...formData, groupId: e.target.value })}
-                  style={{
-                    display: 'block',
-                    width: '100%',
-                    padding: '0.75rem 1rem',
-                    border: '1px solid #d1d5db',
-                    borderRadius: '0.75rem',
-                    fontSize: '0.875rem',
-                    fontFamily: 'monospace'
-                  }}
-                  placeholder="Ex: -1001234567890"
-                  required
-                />
+                <div className="border border-gray-200 rounded-lg max-h-32 overflow-y-auto">
+                  {availableBots.map((bot) => (
+                    <button
+                      key={bot.id}
+                      onClick={() => {
+                        if (bot.canBeUsed) {
+                          setBotUsername(bot.username);
+                        }
+                      }}
+                      disabled={!bot.canBeUsed}
+                      className={`w-full text-left px-3 py-2 border-b border-gray-100 last:border-b-0 flex items-center gap-2 transition-colors ${
+                        bot.canBeUsed 
+                          ? 'hover:bg-gray-50 cursor-pointer' 
+                          : 'opacity-60 cursor-not-allowed bg-gray-25'
+                      }`}
+                    >
+                      <Bot size={14} className={bot.canBeUsed ? 'text-blue-500' : 'text-gray-400'} />
+                      <div className="flex-1">
+                        <p className={`text-sm font-medium ${bot.canBeUsed ? 'text-gray-900' : 'text-gray-500'}`}>
+                          @{bot.username}
+                        </p>
+                        <p className="text-xs text-gray-500 truncate">{bot.name}</p>
               </div>
-
-              <div style={{ marginBottom: '1.5rem' }}>
-                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: '600', color: '#374151', marginBottom: '0.5rem' }}>
-                  Tipo
-                </label>
-                <select
-                  value={formData.type}
-                  onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                  style={{
-                    display: 'block',
-                    width: '100%',
-                    padding: '0.75rem 1rem',
-                    border: '1px solid #d1d5db',
-                    borderRadius: '0.75rem',
-                    fontSize: '0.875rem'
-                  }}
-                >
-                  <option value="GROUP">Grupo</option>
-                  <option value="CHANNEL">Canal</option>
-                </select>
+                      <div className="flex items-center gap-2">
+                        {bot.canBeUsed ? (
+                          <div className="flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">
+                            <CheckCircle size={10} />
+                            Pronto
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-1 px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs">
+                              <AlertCircle size={10} />
+                              Sem token
+                            </div>
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                fetchBotToken(bot.name);
+                              }}
+                              disabled={fetchingToken}
+                              className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs hover:bg-blue-200 transition-colors disabled:opacity-50"
+                            >
+                              {fetchingToken ? 'Buscando...' : 'Obter Token'}
+                            </button>
               </div>
-
-              <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+                        )}
+                        {bot.isActive && (
+                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                        )}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+                {availableBots.some(bot => !bot.canBeUsed) && (
+                  <p className="text-xs text-yellow-600 mt-2 flex items-center gap-1">
+                    <AlertCircle size={12} />
+                    Bots sem token precisam ser configurados na aba "Conectar" antes de serem usados
+                  </p>
+                )}
+              </div>
+            )}
+            
+            <div className="flex justify-end gap-3">
                 <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  style={{
-                    padding: '0.75rem 1.5rem',
-                    background: 'white',
-                    color: '#374151',
-                    border: '1px solid #d1d5db',
-                    borderRadius: '0.75rem',
-                    cursor: 'pointer',
-                    fontSize: '0.875rem',
-                    fontWeight: '500'
-                  }}
+                onClick={() => {
+                  setShowAddBotModal(false);
+                  setBotUsername('');
+                  setSelectedGroup(null);
+                }}
+                className="btn btn-secondary"
+                disabled={addingBot}
                 >
                   Cancelar
                 </button>
                 <button
-                  type="submit"
-                  style={{
-                    padding: '0.75rem 1.5rem',
-                    background: 'linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)',
-                    color: 'white',
-                    border: 'none',
-                    borderRadius: '0.75rem',
-                    cursor: 'pointer',
-                    fontSize: '0.875rem',
-                    fontWeight: '500',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.5rem'
-                  }}
-                >
-                  <Save style={{ width: '1rem', height: '1rem' }} />
-                  {editingGroup ? 'Atualizar' : 'Criar'}
+                onClick={handleAddBot}
+                disabled={addingBot || !botUsername.trim()}
+                className="btn btn-primary inline-flex items-center gap-2"
+              >
+                {addingBot ? (
+                  <>
+                    <Loader size={16} className="animate-spin" />
+                    Adicionando...
+                  </>
+                ) : (
+                  <>
+                    <Crown size={16} />
+                    Adicionar como Admin
+                  </>
+                )}
                 </button>
               </div>
-            </form>
           </div>
         </div>
       )}
 
-      {/* Modal de Sincronização */}
-      {showSyncModal && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'rgba(0, 0, 0, 0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 50
-        }}>
-          <div style={{
-            background: 'white',
-            borderRadius: '1rem',
-            padding: '2rem',
-            width: '100%',
-            maxWidth: '32rem',
-            margin: '1rem'
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-              <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#111827' }}>
-                Listar Grupos/Canais do Telegram
-              </h2>
-              <button
-                onClick={() => setShowSyncModal(false)}
-                style={{ 
-                  padding: '0.5rem', 
-                  background: 'transparent', 
-                  border: 'none', 
-                  cursor: 'pointer',
-                  color: '#6b7280'
-                }}
-              >
-                <X style={{ width: '1.5rem', height: '1.5rem' }} />
-              </button>
-            </div>
-
-            <div style={{ marginBottom: '1.5rem' }}>
-              <div style={{ background: '#fef3c7', border: '1px solid #fcd34d', borderRadius: '0.75rem', padding: '1rem', marginBottom: '1rem' }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                  <AlertCircle style={{ width: '1.25rem', height: '1.25rem', color: '#f59e0b', flexShrink: 0, marginTop: '0.125rem' }} />
-                  <div>
-                    <h4 style={{ fontWeight: '600', color: '#92400e', marginBottom: '0.25rem' }}>Como funciona</h4>
-                    <p style={{ color: '#92400e', fontSize: '0.875rem' }}>
-                      Esta função vai buscar todos os grupos e canais que você administra ou tem acesso no Telegram conectado e salvar/atualizar no banco de dados.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: '600', color: '#374151', marginBottom: '0.5rem' }}>
-                Selecione a sessão conectada
+      {/* Modal Adicionar Membro */}
+      {showAddMemberModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-xl p-6 w-full max-w-md">
+            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              <UserPlus size={20} className="text-green-600" />
+              Adicionar Membro
+            </h3>
+            <p className="text-gray-600 mb-4">
+              {selectedGroup?.type === 'CHANNEL' ? 'Canal' : 'Grupo'}: <span className="font-medium">{selectedGroup?.name}</span>
+            </p>
+            
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Username ou Telefone
               </label>
-              <select
-                value={selectedSessionId}
-                onChange={(e) => setSelectedSessionId(e.target.value)}
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  padding: '0.75rem 1rem',
-                  border: '1px solid #d1d5db',
-                  borderRadius: '0.75rem',
-                  fontSize: '0.875rem'
-                }}
-                required
-              >
-                <option value="">Escolha uma sessão...</option>
-                {sessions.map((session) => (
-                  <option key={session.id} value={session.id}>
-                    {session.sessionName} ({session.phoneNumber})
-                  </option>
-                ))}
-              </select>
+              <input
+                type="text"
+                value={memberUsernameOrPhone}
+                onChange={(e) => setMemberUsernameOrPhone(e.target.value)}
+                placeholder="@usuario, usuario ou +5511999999999"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+              <p className="text-xs text-gray-500 mt-1">
+                Digite o username (com ou sem @) ou número de telefone com código do país
+              </p>
             </div>
 
-            <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+            <div className="flex justify-end gap-3">
               <button
-                type="button"
-                onClick={() => setShowSyncModal(false)}
-                disabled={syncingGroups}
-                style={{
-                  padding: '0.75rem 1.5rem',
-                  background: 'white',
-                  color: '#374151',
-                  border: '1px solid #d1d5db',
-                  borderRadius: '0.75rem',
-                  cursor: syncingGroups ? 'not-allowed' : 'pointer',
-                  fontSize: '0.875rem',
-                  fontWeight: '500'
+                onClick={() => {
+                  setShowAddMemberModal(false);
+                  setMemberUsernameOrPhone('');
+                  setSelectedGroup(null);
                 }}
+                className="btn btn-secondary"
+                disabled={addingMember}
               >
                 Cancelar
               </button>
               <button
-                type="button"
-                onClick={handleSyncGroups}
-                disabled={syncingGroups || !selectedSessionId}
-                style={{
-                  padding: '0.75rem 1.5rem',
-                  background: syncingGroups || !selectedSessionId ? '#9ca3af' : 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '0.75rem',
-                  cursor: syncingGroups || !selectedSessionId ? 'not-allowed' : 'pointer',
-                  fontSize: '0.875rem',
-                  fontWeight: '500',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem'
-                }}
+                onClick={handleAddMember}
+                disabled={addingMember || !memberUsernameOrPhone.trim()}
+                className="btn btn-primary inline-flex items-center gap-2"
               >
-                {syncingGroups ? (
+                {addingMember ? (
                   <>
-                    <RefreshCw style={{ width: '1rem', height: '1rem', animation: 'spin 1s linear infinite' }} />
-                    Sincronizando...
+                    <Loader size={16} className="animate-spin" />
+                    Adicionando...
                   </>
                 ) : (
                   <>
-                    <Download style={{ width: '1rem', height: '1rem' }} />
-                    Listar e Salvar
+                    <UserPlus size={16} />
+                    Adicionar Membro
                   </>
                 )}
               </button>
@@ -771,21 +802,138 @@ function BotGroups() {
           </div>
         </div>
       )}
+
+      {/* Modal Detalhes do Grupo */}
+      {showGroupDetailsModal && selectedGroup && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-xl p-6 w-full max-w-2xl max-h-[80vh] overflow-y-auto">
+            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              {selectedGroup.type === 'CHANNEL' ? (
+                <MessageCircle size={20} className="text-blue-600" />
+              ) : (
+                <Users size={20} className="text-green-600" />
+              )}
+              Detalhes - {selectedGroup.name}
+            </h3>
+            
+            <div className="grid grid-cols-2 gap-4 mb-6">
+              <div className="bg-gray-50 p-3 rounded-lg">
+                <p className="text-xs text-gray-500 mb-1">Tipo</p>
+                <p className="font-medium">{selectedGroup.type === 'CHANNEL' ? 'Canal' : 'Supergrupo'}</p>
     </div>
-  )
-}
+              <div className="bg-gray-50 p-3 rounded-lg">
+                <p className="text-xs text-gray-500 mb-1">Membros</p>
+                <p className="font-medium">{selectedGroup.participantCount || 0}</p>
+              </div>
+              <div className="bg-gray-50 p-3 rounded-lg col-span-2">
+                <p className="text-xs text-gray-500 mb-1">ID do Grupo</p>
+                <p className="font-medium font-mono text-sm">{selectedGroup.groupId}</p>
+              </div>
+            </div>
 
-// Função auxiliar para cores inline
-function getGroupTypeColorInline(type) {
-  const colorMap = {
-    'GROUP': { background: '#dbeafe', color: '#1e40af' },
-    'group': { background: '#dbeafe', color: '#1e40af' },
-    'CHANNEL': { background: '#ede9fe', color: '#7c2d12' },
-    'channel': { background: '#ede9fe', color: '#7c2d12' },
-    'supergroup': { background: '#dcfce7', color: '#166534' },
-    'chat': { background: '#f3f4f6', color: '#374151' }
-  }
-  return colorMap[type] || { background: '#f3f4f6', color: '#374151' }
+            <div className="mb-6">
+              <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                <Crown size={16} className="text-yellow-600" />
+                Administradores
+              </h4>
+              
+              {loadingAdmins ? (
+                <div className="flex items-center gap-2 text-gray-500 py-4">
+                  <Loader size={16} className="animate-spin" />
+                  Carregando administradores...
+                </div>
+              ) : groupAdmins.length > 0 ? (
+                <div className="space-y-2">
+                  {groupAdmins.map((admin, index) => (
+                    <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                          {admin.isBot ? <Bot size={14} /> : <Users size={14} />}
+                        </div>
+                        <div>
+                          <p className="font-medium text-sm">
+                            {admin.firstName} {admin.lastName}
+                            {admin.username && ` (@${admin.username})`}
+                          </p>
+                          <p className="text-xs text-gray-500">
+                            {admin.isCreator ? 'Criador' : 'Administrador'}
+                            {admin.isBot && ' • Bot'}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {admin.isCreator && (
+                          <div className="flex items-center gap-1 px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs">
+                            <Crown size={10} />
+                            Criador
+                          </div>
+                        )}
+                        {/* Botões de ação apenas para admins que não são criadores */}
+                        {!admin.isCreator && (
+                          <div className="flex items-center gap-1">
+                            {/* Botão despromover */}
+                            <button
+                              onClick={() => removeAdmin(
+                                selectedGroup, 
+                                admin.id, 
+                                `${admin.firstName} ${admin.lastName}`.trim() || admin.username || admin.id,
+                                false
+                              )}
+                              disabled={removingAdmin === admin.id}
+                              className="p-1 text-orange-600 hover:bg-orange-100 rounded transition-colors"
+                              title="Despromover administrador"
+                            >
+                              {removingAdmin === admin.id ? (
+                                <Loader size={14} className="animate-spin" />
+                              ) : (
+                                <UserMinus size={14} />
+                              )}
+                            </button>
+                            
+                            {/* Botão remover do grupo */}
+                            <button
+                              onClick={() => removeAdmin(
+                                selectedGroup, 
+                                admin.id, 
+                                `${admin.firstName} ${admin.lastName}`.trim() || admin.username || admin.id,
+                                true
+                              )}
+                              disabled={removingAdmin === admin.id}
+                              className="p-1 text-red-600 hover:bg-red-100 rounded transition-colors"
+                              title="Remover do grupo/canal"
+                            >
+                              {removingAdmin === admin.id ? (
+                                <Loader size={14} className="animate-spin" />
+                              ) : (
+                                <Trash2 size={14} />
+                              )}
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-gray-500 text-sm py-4">Nenhum administrador encontrado</p>
+              )}
+            </div>
+            
+            <div className="flex justify-end">
+              <button
+                onClick={() => {
+                  setShowGroupDetailsModal(false);
+                  setSelectedGroup(null);
+                  setGroupAdmins([]);
+                }}
+                className="btn btn-secondary"
+              >
+                Fechar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
-
-export default BotGroups 
