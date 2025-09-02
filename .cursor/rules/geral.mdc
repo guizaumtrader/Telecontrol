@@ -1,0 +1,81 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+✅ Diretrizes Gerais (Obrigatórias)
+Não reinicie o servidor sem autorização explícita.
+
+Siga estritamente o prompt.
+
+Não altere funcionalidades fora do escopo solicitado.
+
+Não modifique layouts, estilos ou outras áreas do sistema sem ser instruído.
+
+Proibido usar dados mockados.
+
+Use apenas dados reais da aplicação ou conectados ao fluxo produtivo.
+
+Remova sempre a implementação antiga.
+
+Evite lógica duplicada no sistema.
+
+Evite duplicação de código.
+
+Reutilize abstrações existentes sempre que possível.
+
+🧱 Arquitetura Limpa
+Separação de domínios de negócio.
+
+Interfaces bem definidas entre camadas (ex: apresentação, domínio, infraestrutura).
+
+Uso consistente de injeção de dependências e inversão de controle.
+
+🛠 Manutenibilidade
+Código autoexplicativo e nomes descritivos.
+
+Componentes pequenos e com responsabilidade única (princípios SOLID).
+
+Estilo e convenções de código rigorosamente padronizados.
+
+Tipagem forte usada como forma de documentação embutida.
+
+📈 Escalabilidade
+Estruturas pensadas para crescimento sem grandes refatorações.
+
+Componentes com fronteiras bem definidas.
+
+Gerenciamento de estado previsível e fácil de rastrear.
+
+Performance considerada desde o início como um requisito não funcional.
+
+🗂 Organização do Projeto
+Estrutura de pastas organizada por domínio/feature, não por tipo técnico.
+
+Convenções consistentes:
+
+PascalCase para componentes
+
+camelCase para funções e variáveis
+
+Módulos coesos e com baixo acoplamento.
+
+Testes automatizados obrigatórios e tratados como documentação viva.
+
+⚙️ Padrões Avançados de Arquitetura
+Prefira composição em vez de herança (Composition over Inheritance).
+
+UI baseada em Design System (componentes reutilizáveis e temáticos).
+
+Tratamento robusto de erros e exceções.
+
+Adoção de lazy loading e code splitting sempre que viável.
+
+🧠 Postura Profissional Esperada
+Sempre pense em soluções escaláveis, mesmo para tarefas pequenas.
+
+Explique decisões arquiteturais críticas de forma clara e objetiva.
+
+Mantenha o código limpo, previsível e fácil de evoluir.
+
+Todas as respostas devem ser feitas em português (PT-BR).

@@ -29,6 +29,7 @@ import {
   Pause,
   MoreVertical
 } from 'lucide-react'
+import { useSessionContext } from '../../contexts/SessionContext'
 
 /**
  * SISTEMA DE ASSINATURAS - TELEGRAM SAAS
@@ -45,6 +46,9 @@ import {
  */
 
 function BotSubscriptions() {
+  // Contexto de sessão
+  const { selectedSession, selectedSessionId } = useSessionContext()
+
   // Estados principais
   const [subscriptions, setSubscriptions] = useState([])
   const [stats, setStats] = useState({
@@ -96,6 +100,13 @@ function BotSubscriptions() {
     loadOptions()
   }, [])
 
+  // Atualizar sessionId do formulário quando a sessão ativa mudar
+  useEffect(() => {
+    if (selectedSessionId) {
+      setFormData(prev => ({ ...prev, sessionId: selectedSessionId }))
+    }
+  }, [selectedSessionId])
+
   // Carregar assinaturas
   const loadSubscriptions = async () => {
     setLoading(true)
@@ -138,7 +149,7 @@ function BotSubscriptions() {
       
       if (response.ok) {
         const data = await response.json()
-        setOptions(data.data)
+        setOptions(data)
       }
     } catch (error) {
       console.error('Erro ao carregar opções:', error)
@@ -148,6 +159,13 @@ function BotSubscriptions() {
   // Criar assinatura
   const handleCreateSubscription = async (e) => {
     e.preventDefault()
+    
+    // Verificar se há sessão ativa
+    if (!selectedSessionId) {
+      alert('Nenhuma sessão ativa encontrada. Conecte um bot primeiro.')
+      return
+    }
+
     setLoadingAction('create')
 
     try {
@@ -157,7 +175,10 @@ function BotSubscriptions() {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${localStorage.getItem('token')}`
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          ...formData,
+          sessionId: selectedSessionId // Usar sempre a sessão ativa
+        })
       })
 
       if (response.ok) {
@@ -272,7 +293,7 @@ function BotSubscriptions() {
   // Funções auxiliares
   const resetForm = () => {
     setFormData({
-      sessionId: '',
+      sessionId: selectedSessionId || '',
       groupId: '',
       customerName: '',
       customerPhone: '',
@@ -283,6 +304,10 @@ function BotSubscriptions() {
   }
 
   const openCreateModal = () => {
+    if (!selectedSessionId) {
+      alert('Nenhuma sessão ativa encontrada. Conecte um bot primeiro.')
+      return
+    }
     resetForm()
     setShowCreateModal(true)
   }
@@ -489,7 +514,7 @@ function BotSubscriptions() {
                 className="input min-w-48"
               >
                 <option value="">Todos os Bots</option>
-                {options.sessions.map(session => (
+                {(options.sessions || []).map(session => (
                   <option key={session.id} value={session.id}>
                     {session.sessionName} ({session.phoneNumber})
                   </option>
@@ -502,7 +527,7 @@ function BotSubscriptions() {
                 className="input min-w-48"
               >
                 <option value="">Todos os Grupos</option>
-                {options.groups.map(group => (
+                {(options.groups || []).map(group => (
                   <option key={group.id} value={group.id}>
                     {group.name} ({group.type})
                   </option>
@@ -620,7 +645,7 @@ function BotSubscriptions() {
                         </td>
                         <td className="px-6 py-4">
                           <div className="text-sm font-medium text-gray-900">
-                            {options.planTypes[subscription.planType]?.label || subscription.planType}
+                            {(options.planTypes && options.planTypes[subscription.planType])?.label || subscription.planType}
                           </div>
                           <div className="text-xs text-gray-500">
                             {subscription.planDays} dias
@@ -695,52 +720,32 @@ function BotSubscriptions() {
           {showCreateModal && (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
               <div className="bg-white rounded-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
-                <h3 className="text-xl font-bold text-gray-900 mb-6">Nova Assinatura</h3>
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-xl font-bold text-gray-900">Nova Assinatura</h3>
+                  {selectedSession && (
+                    <div className="flex items-center gap-2 text-sm text-gray-600 bg-blue-50 px-3 py-1 rounded-full">
+                      <Bot className="w-4 h-4 text-blue-600" />
+                      <span>{selectedSession.sessionName} ({selectedSession.phoneNumber})</span>
+                    </div>
+                  )}
+                </div>
                 
                 <form onSubmit={handleCreateSubscription} className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="label">Bot Responsável</label>
-                      <select
-                        value={formData.sessionId}
-                        onChange={(e) => setFormData({ ...formData, sessionId: e.target.value })}
-                        className="input"
-                        required
-                      >
-                        <option value="">Selecione um bot</option>
-                        {options.bots.length > 0 ? (
-                          options.bots.map(bot => (
-                            <option key={bot.id} value={bot.id}>
-                              {bot.label}
-                            </option>
-                          ))
-                        ) : (
-                          <option disabled>Nenhum bot disponível</option>
-                        )}
-                      </select>
-                      {options.bots.length === 0 && (
-                        <p className="text-xs text-orange-600 mt-1">
-                          Configure um bot primeiro em "Conectar Bots"
-                        </p>
-                      )}
-                    </div>
-                    
-                    <div>
-                      <label className="label">Grupo/Canal *</label>
-                      <select
-                        value={formData.groupId}
-                        onChange={(e) => setFormData({ ...formData, groupId: e.target.value })}
-                        className="input"
-                        required
-                      >
-                        <option value="">Selecione um grupo...</option>
-                        {options.groups.map(group => (
-                          <option key={group.id} value={group.id}>
-                            {group.name} ({group.type})
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                  <div>
+                    <label className="label">Grupo/Canal *</label>
+                    <select
+                      value={formData.groupId}
+                      onChange={(e) => setFormData({ ...formData, groupId: e.target.value })}
+                      className="input"
+                      required
+                    >
+                      <option value="">Selecione um grupo...</option>
+                      {(options.groups || []).map(group => (
+                        <option key={group.id} value={group.id}>
+                          {group.name} ({group.type})
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   <div>
@@ -799,7 +804,7 @@ function BotSubscriptions() {
                         className="input"
                         required
                       >
-                        {Object.entries(options.planTypes).map(([key, plan]) => (
+                        {Object.entries(options.planTypes || {}).map(([key, plan]) => (
                           <option key={key} value={key}>
                             {plan.label}
                           </option>
@@ -892,7 +897,7 @@ function BotSubscriptions() {
                         className="input"
                         required
                       >
-                        {Object.entries(options.planTypes).map(([key, plan]) => (
+                        {Object.entries(options.planTypes || {}).map(([key, plan]) => (
                           <option key={key} value={key}>
                             {plan.label}
                           </option>
@@ -981,7 +986,7 @@ function BotSubscriptions() {
                       <div>
                         <label className="text-sm font-medium text-gray-600">Plano</label>
                         <p className="text-gray-900">
-                          {options.planTypes[selectedSubscription.planType]?.label || selectedSubscription.planType}
+                          {(options.planTypes && options.planTypes[selectedSubscription.planType])?.label || selectedSubscription.planType}
                         </p>
                       </div>
                       <div>

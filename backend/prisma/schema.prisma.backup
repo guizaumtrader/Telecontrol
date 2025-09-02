@@ -1,0 +1,264 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String            @id @default(cuid())
+  email            String            @unique
+  password         String
+  plano            String            @default("PLANO_1")
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  activities       Activity[]
+  bots             Bot[]
+  campaigns        Campaign[]
+  cloneRules       CloneRule[]
+  groups           Group[]
+  leads            Lead[]
+  subscriptions    Subscription[]
+  telegramSessions TelegramSession[]
+  webhooks         Webhook[]
+  uniqueLinks      UniqueLink[]
+
+  @@map("users")
+}
+
+model Group {
+  id               String           @id @default(cuid())
+  userId           String
+  name             String
+  groupId          String
+  type             String           @default("GROUP")
+  participantCount Int?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  sessionId        String?
+  session          TelegramSession? @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscriptions    Subscription[]
+
+  @@unique([userId, groupId])
+  @@map("groups")
+}
+
+model Subscription {
+  id                 String          @id @default(cuid())
+  userId             String
+  sessionId          String
+  groupId            String
+  customerName       String
+  customerEmail      String?
+  customerCPF        String?
+  customerPhone      String?
+  customerUsername   String?
+  customerTgId       String?
+  planType           String
+  planDays           Int
+  startDate          DateTime
+  endDate            DateTime
+  status             String          @default("ACTIVE")
+  webhookData        String?
+  externalProductId  String?
+  externalCustomerId String?
+  inviteLink         String?
+  inviteToken        String?         @unique
+  addedToGroup       Boolean         @default(false)
+  removedFromGroup   Boolean         @default(false)
+  lastVerification   DateTime?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  group              Group           @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  session            TelegramSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user               User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, customerTgId, groupId])
+  @@map("subscriptions")
+}
+
+model TelegramSession {
+  id               String            @id @default(cuid())
+  userId           String
+  sessionName      String
+  phoneNumber      String
+  isConnected      Boolean           @default(false)
+  sessionData      String?
+  lastActivity     DateTime?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  lastError        String?
+  bots             Bot[]
+  campaignSessions CampaignSession[]
+  sourceCloneRules CloneRule[]       @relation("SourceSession")
+  targetCloneRules CloneRule[]       @relation("TargetSession")
+  groups           Group[]
+  subscriptions    Subscription[]
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, phoneNumber])
+  @@map("telegram_sessions")
+}
+
+model CloneRule {
+  id              String          @id @default(cuid())
+  userId          String
+  name            String
+  sourceSessionId String
+  targetSessionId String
+  sourceGroupId   String
+  targetGroupId   String
+  isActive        Boolean         @default(true)
+  cloneMedia      Boolean         @default(true)
+  delaySeconds    Int             @default(0)
+  substitutions   String?
+  lastExecuted    DateTime?
+  messagesCloned  Int             @default(0)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  lastError       String?
+  sourceSession   TelegramSession @relation("SourceSession", fields: [sourceSessionId], references: [id], onDelete: Cascade)
+  targetSession   TelegramSession @relation("TargetSession", fields: [targetSessionId], references: [id], onDelete: Cascade)
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("clone_rules")
+}
+
+model Lead {
+  id           String    @id @default(cuid())
+  userId       String
+  telegramId   String
+  username     String?
+  firstName    String?
+  lastName     String?
+  phoneNumber  String?
+  sourceGroup  String
+  capturedAt   DateTime  @default(now())
+  lastActivity DateTime?
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, telegramId, sourceGroup])
+  @@map("leads")
+}
+
+model Campaign {
+  id           String            @id @default(cuid())
+  userId       String
+  title        String
+  content      String
+  mediaPath    String?
+  targetGroups String
+  status       String            @default("DRAFT")
+  scheduledFor DateTime?
+  sentCount    Int               @default(0)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  sessions     CampaignSession[]
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("campaigns")
+}
+
+model CampaignSession {
+  id         String          @id @default(cuid())
+  campaignId String
+  sessionId  String
+  campaign   Campaign        @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  session    TelegramSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, sessionId])
+  @@map("campaign_sessions")
+}
+
+model Activity {
+  id          String   @id @default(cuid())
+  userId      String
+  type        String
+  description String
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("activities")
+}
+
+model Webhook {
+  id          String           @id @default(cuid())
+  userId      String
+  webhookId   String           @unique
+  name        String
+  secretKey   String
+  status      String           @default("PENDING")
+  mappings    String?
+  totalEvents Int              @default(0)
+  lastEventAt DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  payloads    WebhookPayload[]
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("webhooks")
+}
+
+model WebhookPayload {
+  id          String   @id @default(cuid())
+  webhookId   String
+  headers     String
+  payloadData String
+  ipAddress   String?
+  receivedAt  DateTime @default(now())
+  webhook     Webhook  @relation(fields: [webhookId], references: [id], onDelete: Cascade)
+
+  @@map("webhook_payloads")
+}
+
+model Bot {
+  id            String           @id @default(cuid())
+  userId        String
+  sessionId     String?
+  name          String
+  token         String?          @unique
+  username      String
+  firstName     String?
+  description   String?
+  botLink       String?
+  source        String           @default("MANUAL")
+  status        String           @default("OFFLINE")
+  isActive      Boolean          @default(true)
+  hasToken      Boolean          @default(false)
+  canGetToken   Boolean          @default(false)
+  lastActivity  DateTime?
+  messagesCount Int              @default(0)
+  errorMessage  String?
+  callbackData  String?
+  messageId     String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  session       TelegramSession? @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, username])
+  @@map("bots")
+}
+
+model UniqueLink {
+  id              String   @id @default(cuid())
+  userId          String
+  name            String
+  linkToken       String   @unique
+  targetGroupId   String?
+  targetGroupName String?
+  targetType      String   @default("GROUP") // GROUP, CHANNEL, BOT
+  description     String?
+  isActive        Boolean  @default(true)
+  clickCount      Int      @default(0)
+  leadCount       Int      @default(0)
+  lastClicked     DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("unique_links")
+}

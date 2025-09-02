@@ -19,7 +19,13 @@ import {
   Database,
   Check,
   AlertCircle,
-  RefreshCw
+  RefreshCw,
+  Package,
+  Link2,
+  BarChart3,
+  User,
+  Menu,
+  X
 } from 'lucide-react';
 
 function Sidebar() {
@@ -66,12 +72,17 @@ function Sidebar() {
       subItems: [
         { to: '/bot/connect', icon: <Bot size={16} />, label: 'Bots' },
         { to: '/bot/leads', icon: <Users size={16} />, label: 'Leads' },
+        { to: '/bot/unique-links', icon: <Zap size={16} />, label: 'Link Únicos' },
+        { to: '/bot/products', icon: <Package size={16} />, label: 'Produtos' },
         { to: '/bot/welcome', icon: <MessageSquare size={16} />, label: 'Bem-vindo' },
+        { to: '/bot/welcome-config', icon: <Settings size={16} />, label: 'Config. Boas-vindas' },
         { to: '/bot/buttons', icon: <MousePointer size={16} />, label: 'Botões' },
         { to: '/bot/mass', icon: <Send size={16} />, label: 'Envio em Massa' },
         { to: '/bot/chatbot', icon: <Zap size={16} />, label: 'Chat Bot' },
         { to: '/bot/groups', icon: <Users size={16} />, label: 'Grupos/Canais' },
-        { to: '/bot/subscriptions', icon: <CreditCard size={16} />, label: 'Sistema de Assinaturas' }
+        { to: '/bot/subscriptions', icon: <CreditCard size={16} />, label: 'Sistema de Assinaturas' },
+        { to: '/bot/channel-links', icon: <Link2 size={16} />, label: 'Links dos Canais' },
+        { to: '/bot/assins', icon: <Users size={16} />, label: 'Assinantes' }
       ]
     },
     { to: '/sessions', icon: <MessageCircle size={20} />, label: 'Sessões Telegram' },
@@ -343,4 +354,4 @@ export default function Layout() {
       </main>
     </div>
   );
-} 
+}

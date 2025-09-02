@@ -496,7 +496,8 @@ class SubscriptionService {
               id: true,
               name: true,
               groupId: true,
-              type: true
+              type: true,
+              telegramLink: true
             }
           },
           user: {

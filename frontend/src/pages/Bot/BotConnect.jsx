@@ -695,65 +695,70 @@ function BotConnect() {
   }
 
   return (
+    <div className="bg-gradient-to-br from-gray-50 via-white to-gray-100 min-h-screen">
+      <div className="max-w-7xl mx-auto w-full px-6 py-8">
         <div className="space-y-6">
           {/* Header */}
-      <div className="flex justify-between items-center">
-                <div>
-          <h1 className="text-2xl font-bold text-gray-900">Gerenciar Bots</h1>
-          <p className="text-gray-600">Visualize bots da sua instância conectada e gerencie seus bots</p>
-                </div>
-                </div>
+          <div className="page-header">
+            <h1 className="page-title flex items-center gap-3">
+              <Bot className="w-10 h-10 text-primary-600" />
+              Gerenciar Bots
+            </h1>
+            <p className="page-subtitle">Visualize bots da sua instância conectada e gerencie seus bots</p>
+          </div>
 
-      {/* Tabs */}
-      <div className="border-b border-gray-200">
-        <nav className="-mb-px flex space-x-8">
-          <button
-            onClick={() => setActiveTab('botfather')}
-            className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
-              activeTab === 'botfather'
-                ? 'border-blue-500 text-blue-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-            }`}
-          >
-            <Bot className="inline h-4 w-4 mr-2" />
-            Bots do @BotFather ({bots.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('mybots')}
-            className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
-              activeTab === 'mybots'
-                ? 'border-blue-500 text-blue-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-            }`}
-          >
-            <Settings className="inline h-4 w-4 mr-2" />
-            Meus Bots ({myBots.length}) ({myBots.filter(bot => bot.isActive).length} ativos)
-          </button>
-          <button
-            onClick={() => setActiveTab('thirdparty')}
-            className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
-              activeTab === 'thirdparty'
-                ? 'border-blue-500 text-blue-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-            }`}
-          >
-            <Bot className="inline h-4 w-4 mr-2" />
-            Bots Terceiros ({thirdPartyBots.length})
-          </button>
-        </nav>
-              </div>
+          {/* Tabs */}
+          <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
+            <button
+              onClick={() => setActiveTab('botfather')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium text-sm transition-all ${
+                activeTab === 'botfather'
+                  ? 'bg-white text-primary-600 shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+              }`}
+            >
+              <Bot className="w-4 h-4" />
+              Bots do @BotFather ({bots.length})
+            </button>
+            <button
+              onClick={() => setActiveTab('mybots')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium text-sm transition-all ${
+                activeTab === 'mybots'
+                  ? 'bg-white text-primary-600 shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+              }`}
+            >
+              <Settings className="w-4 h-4" />
+              Meus Bots ({myBots.length}) ({myBots.filter(bot => bot.isActive).length} ativos)
+            </button>
+            <button
+              onClick={() => setActiveTab('thirdparty')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium text-sm transition-all ${
+                activeTab === 'thirdparty'
+                  ? 'bg-white text-primary-600 shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+              }`}
+            >
+              <Bot className="w-4 h-4" />
+              Bots Terceiros ({thirdPartyBots.length})
+            </button>
+          </div>
 
       {/* Content based on active tab */}
       {activeTab === 'botfather' ? (
         // BotFather Bots
         <div>
           {/* Header com controles */}
-          <div className="flex justify-between items-center mb-4">
+          <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+            <div className="flex justify-between items-center">
               <div>
-              <h2 className="text-lg font-semibold text-gray-900">Bots do @BotFather</h2>
-              <p className="text-sm text-gray-600">Bots criados por você no @BotFather</p>
-            </div>
-            <div className="flex items-center space-x-3">
+                <h2 className="text-xl font-semibold text-gray-900 flex items-center gap-2">
+                  <Bot className="w-6 h-6 text-primary-600" />
+                  Bots do @BotFather
+                </h2>
+                <p className="text-gray-600 mt-1">Bots criados por você no @BotFather</p>
+              </div>
+              <div className="flex items-center space-x-3">
               {/* Controles de visualização */}
               <div className="flex items-center bg-gray-100 rounded-lg p-1">
                 <button
@@ -780,26 +785,27 @@ function BotConnect() {
                 </button>
           </div>
 
-              {/* Botão Criar Bot */}
-              <button
-                onClick={() => setShowCreateModal(true)}
-                className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
-              >
-                <Zap className="h-4 w-4 mr-2" />
-                Criar Bot
-              </button>
-              
-              {/* Botão Atualizar */}
-              <button
-                onClick={bots.length > 0 ? () => loadBotFatherBots(true) : () => loadBotFatherBots(false)}
-                disabled={loading}
-                className="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
-              >
-                <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
-                {loading ? 'Carregando...' : (bots.length > 0 ? 'Atualizar do @BotFather' : 'Buscar Meus Bots')}
-              </button>
+                {/* Botão Criar Bot */}
+                <button
+                  onClick={() => setShowCreateModal(true)}
+                  className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors shadow-sm"
+                >
+                  <Zap className="w-4 h-4 mr-2" />
+                  Criar Bot
+                </button>
+                
+                {/* Botão Atualizar */}
+                <button
+                  onClick={bots.length > 0 ? () => loadBotFatherBots(true) : () => loadBotFatherBots(false)}
+                  disabled={loading}
+                  className="inline-flex items-center px-4 py-2 bg-white border border-gray-300 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50 transition-colors shadow-sm disabled:opacity-50"
+                >
+                  <RefreshCw className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
+                  {loading ? 'Carregando...' : (bots.length > 0 ? 'Atualizar do @BotFather' : 'Buscar Meus Bots')}
+                </button>
+              </div>
             </div>
-            </div>
+          </div>
             
           {/* Informação educativa */}
           {bots.length === 0 && (
@@ -844,10 +850,10 @@ function BotConnect() {
               {bots.map(renderBotFatherCard)}
             </div>
           ) : !loading && (
-            <div className="text-center py-12">
-              <Bot className="mx-auto h-12 w-12 text-gray-400" />
-              <h3 className="mt-2 text-sm font-medium text-gray-900">Nenhum bot encontrado</h3>
-              <p className="mt-1 text-sm text-gray-500">
+            <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
+              <Bot className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+              <h3 className="text-lg font-medium text-gray-900 mb-2">Nenhum bot encontrado</h3>
+              <p className="text-gray-500">
                 Clique em "Buscar Meus Bots" para carregar seus bots do @BotFather
               </p>
             </div>
@@ -855,131 +861,150 @@ function BotConnect() {
         </div>
       ) : activeTab === 'thirdparty' ? (
         // Third Party Bots
-                <div>
+        <div>
+          {/* Header */}
+          <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+            <div className="flex items-center gap-2">
+              <Bot className="w-6 h-6 text-primary-600" />
+              <h2 className="text-xl font-semibold text-gray-900">Bots Terceiros</h2>
+            </div>
+            <p className="text-gray-600 mt-1">Bots de terceiros detectados na sua instância</p>
+          </div>
+          
           {thirdPartyBots.length === 0 ? (
-            <div className="text-center py-12">
-              <Bot className="mx-auto h-12 w-12 text-gray-400" />
-              <h3 className="mt-2 text-sm font-medium text-gray-900">Nenhum bot de terceiros encontrado</h3>
-              <p className="mt-1 text-sm text-gray-500">
+            <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
+              <Bot className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+              <h3 className="text-lg font-medium text-gray-900 mb-2">Nenhum bot de terceiros encontrado</h3>
+              <p className="text-gray-500">
                 Não há bots de terceiros na sua instância conectada do Telegram
-                  </p>
-              </div>
-            ) : (
+              </p>
+            </div>
+          ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {thirdPartyBots.map((bot) => renderThirdPartyBotCard(bot))}
-                            </div>
+            </div>
           )}
         </div>
       ) : (
         // My Bots
-                            <div>
+        <div>
           {/* Header com controles */}
-          <div className="flex justify-between items-center mb-4">
-            <div>
-              <h2 className="text-lg font-semibold text-gray-900">Meus Bots</h2>
-              <p className="text-sm text-gray-600">Gerencie seus bots e ative/desative o uso na plataforma</p>
+          <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+            <div className="flex justify-between items-center">
+              <div>
+                <h2 className="text-xl font-semibold text-gray-900 flex items-center gap-2">
+                  <Settings className="w-6 h-6 text-primary-600" />
+                  Meus Bots
+                </h2>
+                <p className="text-gray-600 mt-1">Gerencie seus bots e ative/desative o uso na plataforma</p>
+              </div>
+              <div className="flex items-center space-x-3">
+                {/* Botão Atualizar */}
+                <button
+                  onClick={() => loadBotFatherBots(true)} // Forçar refresh
+                  disabled={loading}
+                  className="inline-flex items-center px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {loading ? (
+                    <>
+                      <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
+                      Atualizando...
+                    </>
+                  ) : (
+                    <>
+                      <RefreshCw className="w-4 h-4 mr-2" />
+                      Atualizar do @BotFather
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
-            <div className="flex items-center space-x-3">
-              {/* Botão Atualizar */}
-              <button
-                onClick={() => loadBotFatherBots(true)} // Forçar refresh
-                disabled={loading}
-                className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {loading ? (
-                  <>
-                    <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
-                    Atualizando...
-                  </>
-                ) : (
-                  <>
-                    <RefreshCw className="w-4 h-4 mr-2" />
-                    Atualizar do @BotFather
-                  </>
-                )}
-              </button>
-                            </div>
-                          </div>
+          </div>
 
           {/* Lista de bots */}
           {myBots.length > 0 ? (
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {myBots.map((bot) => (
-                <div key={bot.id} className="bg-white rounded-lg shadow-md border border-gray-200 p-6">
-                  <div className="flex items-center justify-between">
+                <div key={bot.id} className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+                  <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                        <Bot className="w-6 h-6 text-blue-600" />
+                      <div className="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center shadow-sm">
+                        <Bot className="w-7 h-7 text-white" />
                       </div>
                       <div>
                         <h3 className="text-lg font-semibold text-gray-900">
                           {bot.name}
                         </h3>
-                        <p className="text-sm text-gray-600">@{bot.username}</p>
-                        <div className="flex items-center space-x-2 mt-1">
-                          <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        <p className="text-gray-600">@{bot.username}</p>
+                        <div className="flex items-center space-x-2 mt-2">
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
                             <CheckCircle className="w-3 h-3 mr-1" />
                             Meu Bot
                           </span>
                           {bot.hasToken && (
-                            <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">
                               Token Disponível
                             </span>
                           )}
-                          <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
-                            bot.isActive 
-                              ? 'bg-green-100 text-green-800' 
-                              : 'bg-gray-100 text-gray-800'
-                          }`}>
-                            {bot.isActive ? (
-                              <>
-                                <Power className="w-3 h-3 mr-1" />
-                                Ativo na Plataforma
-                              </>
-                            ) : (
-                              <>
-                                <PowerOff className="w-3 h-3 mr-1" />
-                                Inativo na Plataforma
-                              </>
-                            )}
-                          </span>
-                </div>
-              </div>
-            </div>
-
-                          <div className="flex items-center space-x-2">
-                      {/* Botão Ativar/Desativar */}
-                            <button
-                        onClick={() => toggleBotActive(bot.id)}
-                        className={`px-3 py-1.5 text-sm rounded-md font-medium flex items-center space-x-1 ${
-                          bot.isActive
-                            ? 'bg-red-600 text-white hover:bg-red-700'
-                            : 'bg-green-600 text-white hover:bg-green-700'
-                        }`}
-                        title={bot.isActive ? 'Desativar bot na plataforma' : 'Ativar bot na plataforma'}
-                      >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <span className={`inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium ${
+                        bot.isActive 
+                          ? 'bg-green-100 text-green-700' 
+                          : 'bg-gray-100 text-gray-700'
+                      }`}>
                         {bot.isActive ? (
                           <>
-                            <PowerOff className="w-3 h-3" />
-                            <span>Desativar</span>
+                            <Power className="w-4 h-4 mr-1.5" />
+                            Ativo na Plataforma
                           </>
                         ) : (
-                          <>
-                            <Power className="w-3 h-3" />
-                            <span>Ativar</span>
-                          </>
-                        )}
-                            </button>
-                      
-                      {/* Botão Link */}
-                      {bot.botLink && (
-                            <button
-                          onClick={() => window.open(bot.botLink, '_blank')}
-                          className="p-2 text-gray-400 hover:text-blue-600 transition-colors"
-                          title="Abrir bot no Telegram"
-                        >
-                          <ExternalLink className="w-4 h-4" />
-                            </button>
+                           <>
+                             <PowerOff className="w-4 h-4 mr-1.5" />
+                             Inativo na Plataforma
+                           </>
+                         )}
+                       </span>
+                     </div>
+                     
+                     <div className="flex items-center space-x-2">
+                       {/* Botão Ativar/Desativar */}
+                       <button
+                         onClick={() => toggleBotActive(bot.id)}
+                         className={`px-4 py-2 text-sm rounded-lg font-medium flex items-center space-x-2 transition-colors ${
+                           bot.isActive
+                             ? 'bg-red-100 text-red-700 hover:bg-red-200'
+                             : 'bg-green-100 text-green-700 hover:bg-green-200'
+                         }`}
+                         title={bot.isActive ? 'Desativar bot na plataforma' : 'Ativar bot na plataforma'}
+                       >
+                         {bot.isActive ? (
+                           <>
+                             <PowerOff className="w-4 h-4" />
+                             <span>Desativar</span>
+                           </>
+                         ) : (
+                           <>
+                             <Power className="w-4 h-4" />
+                             <span>Ativar</span>
+                           </>
+                         )}
+                       </button>
+                       
+                       {/* Botão Link */}
+                       {bot.botLink && (
+                         <button
+                           onClick={() => window.open(bot.botLink, '_blank')}
+                           className="p-2 text-gray-400 hover:text-primary-600 transition-colors rounded-lg hover:bg-gray-50"
+                           title="Abrir bot no Telegram"
+                         >
+                           <ExternalLink className="w-4 h-4" />
+                         </button>
                       )}
                       
                       {/* Botão Token */}
@@ -1078,14 +1103,14 @@ function BotConnect() {
               ))}
             </div>
           ) : !loading && (
-            <div className="text-center py-12">
-              <Bot className="mx-auto h-12 w-12 text-gray-400" />
-              <h3 className="mt-2 text-sm font-medium text-gray-900">Nenhum bot encontrado</h3>
-              <p className="mt-1 text-sm text-gray-500">
+            <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
+              <Bot className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+              <h3 className="text-lg font-medium text-gray-900 mb-2">Nenhum bot encontrado</h3>
+              <p className="text-gray-500">
                 Clique em "Atualizar do @BotFather" para carregar seus bots
               </p>
-              </div>
-            )}
+            </div>
+          )}
           </div>
       )}
 
@@ -1440,8 +1465,10 @@ function BotConnect() {
           </div>
         </div>
       )}
+        </div>
+      </div>
     </div>
   )
 }
 
-export default BotConnect 
+export default BotConnect

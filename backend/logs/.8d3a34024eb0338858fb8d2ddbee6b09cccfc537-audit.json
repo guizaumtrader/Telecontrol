@@ -1,0 +1,50 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 90
+    },
+    "auditLog": "C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\.8d3a34024eb0338858fb8d2ddbee6b09cccfc537-audit.json",
+    "files": [
+        {
+            "date": 1753899173907,
+            "name": "C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-07-30.log",
+            "hash": "7fc50c695bede6e19818c999e6ab5f4036244b51ef083971f7bb561605f2bd86"
+        },
+        {
+            "date": 1753931834368,
+            "name": "C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-07-31.log",
+            "hash": "47f68dedcd87308a7bc59c2fd985b73390fe59628b9b30db3e495ed31a4510c8"
+        },
+        {
+            "date": 1754018163988,
+            "name": "C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-08-01.log",
+            "hash": "99b157903ca21499488f0c78fafe5a69cbd28d3c8d6ba71da6aba23ca4cda0d9"
+        },
+        {
+            "date": 1754439949387,
+            "name": "C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-08-05.log",
+            "hash": "c97077d3c9577072fee16e8f259e91e0dd6260b1cd1494478cebc1886348c244"
+        },
+        {
+            "date": 1754498799192,
+            "name": "C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-08-06.log",
+            "hash": "cc84427ad1cf58fa648c70f5d3fcb63cbc622236095bcd86a6b2fdfea7a14dfa"
+        },
+        {
+            "date": 1756691580153,
+            "name": "C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-08-31.log",
+            "hash": "e8fd099266e4601fc6912b33524431d28ca97e46835e89a93755c286438f8894"
+        },
+        {
+            "date": 1756698282959,
+            "name": "C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-09-01.log",
+            "hash": "3f55afcaf87367088da9fac8c4242f35375172fadcd75dce9e046ecc7b7aa3f4"
+        },
+        {
+            "date": 1756782222666,
+            "name": "C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-09-02.log",
+            "hash": "0b4bf2323496ed099d05af43e3c6a3ea183dd99e13b69a3b40960aae4457bb2d"
+        }
+    ],
+    "hashType": "sha256"
+}

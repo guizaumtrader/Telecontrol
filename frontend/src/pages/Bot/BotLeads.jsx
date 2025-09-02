@@ -79,35 +79,31 @@ function BotLeads() {
   const applyFilters = () => {
     let filtered = [...leads]
 
-    // Filtro por texto de pesquisa (busca em qualquer campo)
-    if (searchTerm.trim()) {
-      const search = searchTerm.toLowerCase().trim()
-      filtered = filtered.filter(lead => {
-        const searchableText = [
-          lead.firstName || '',
-          lead.lastName || '',
-          lead.username || '',
-          lead.phoneNumber || '',
-          lead.telegramId || '',
-          lead.formattedSource || '',
-          lead.sourceGroup || ''
-        ].join(' ').toLowerCase()
-        
-        return searchableText.includes(search)
-      })
+    // Filtro por termo de busca
+    if (searchTerm) {
+      filtered = filtered.filter(lead => 
+        lead.firstName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        lead.lastName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        lead.username?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        lead.phoneNumber?.includes(searchTerm) ||
+        lead.telegramId?.includes(searchTerm)
+      )
     }
 
-    // Filtro por tipo de origem
+    // Filtro por tipo
     if (typeFilter !== 'Todos') {
       filtered = filtered.filter(lead => {
-        const source = lead.formattedSource || ''
+        const sourceGroup = lead.sourceGroup || ''
+        
         switch (typeFilter) {
-          case 'Grupos':
-            return source.includes('👥') || source.includes('Grupo')
-          case 'Canais':
-            return source.includes('📢') || source.includes('Canal')
           case 'Bots':
-            return source.includes('🤖') || source.includes('🔘') || source.includes('🔍')
+            return sourceGroup.includes('bot_') && !sourceGroup.includes('channel_') && !sourceGroup.includes('group_') && !sourceGroup.includes('unique_link_')
+          case 'Grupos':
+            return sourceGroup.includes('group_')
+          case 'Canais':
+            return sourceGroup.includes('channel_')
+          case 'Links':
+            return sourceGroup.includes('unique_link_')
           default:
             return true
         }
@@ -499,12 +495,13 @@ function BotLeads() {
                     <select
                       value={typeFilter}
                       onChange={(e) => setTypeFilter(e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
-                      <option value="Todos">Todos os tipos</option>
-                      <option value="Grupos">👥 Grupos</option>
-                      <option value="Canais">📢 Canais</option>
-                      <option value="Bots">🤖 Bots (Privado/Botões)</option>
+                      <option value="Todos">Todos os Tipos</option>
+                      <option value="Bots">Bots</option>
+                      <option value="Grupos">Grupos</option>
+                      <option value="Canais">Canais</option>
+                      <option value="Links">Por Link</option>
                     </select>
                   </div>
 

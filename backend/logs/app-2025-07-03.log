@@ -1,0 +1,2388 @@
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:08:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:08:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 00:08:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:18:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:18:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 00:18:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:28:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:28:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 00:28:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:38:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:38:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 00:38:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:48:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:48:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 00:48:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:58:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 00:58:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 00:58:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:08:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:08:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 01:08:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:18:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:18:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 01:18:09'
+}
+{"level":"info","message":"::ffff:80.82.70.133 - - [03/Jul/2025:04:23:58 +0000] \"GET / HTTP/1.0\" 200 736 \"-\" \"Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.92 Safari/537.36\"","timestamp":"2025-07-03 01:23:58"}
+{"level":"info","message":"::ffff:94.102.49.155 - - [03/Jul/2025:04:24:12 +0000] \"GET /api/v1/users/search HTTP/1.1\" 404 158 \"-\" \"Go-http-client/1.1\"","timestamp":"2025-07-03 01:24:12"}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:28:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:28:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 01:28:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:38:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:38:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 01:38:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:48:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:48:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 01:48:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:58:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 01:58:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 01:58:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:08:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:08:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 02:08:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:18:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:18:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 02:18:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:28:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:28:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 02:28:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:38:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:38:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 02:38:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:48:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:48:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 02:48:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:58:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 02:58:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 02:58:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:08:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:08:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 03:08:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:18:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:18:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 03:18:09'
+}
+{"level":"info","message":"::ffff:44.220.188.214 - - [03/Jul/2025:06:24:45 +0000] \"GET / HTTP/1.1\" 200 736 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 03:24:45"}
+{"level":"info","message":"::ffff:44.220.188.214 - - [03/Jul/2025:06:24:45 +0000] \"GET / HTTP/1.1\" 200 736 \"-\" \"Mozilla/5.0 (Windows NT 6.2;en-US) AppleWebKit/537.32.36 (KHTML, live Gecko) Chrome/51.0.3091.53 Safari/537.32\"","timestamp":"2025-07-03 03:24:45"}
+{"level":"info","message":"::ffff:44.220.188.214 - - [03/Jul/2025:06:24:45 +0000] \"GET /vite.svg HTTP/1.1\" 200 736 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 03:24:45"}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:28:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:28:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 03:28:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:38:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:38:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 03:38:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:48:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:48:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 03:48:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:58:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 03:58:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 03:58:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:08:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:08:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 04:08:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:18:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:18:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 04:18:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:28:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:28:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 04:28:09'
+}
+{"level":"info","message":"::ffff:159.203.122.23 - - [03/Jul/2025:07:38:02 +0000] \"GET / HTTP/1.1\" 200 736 \"-\" \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 04:38:02"}
+{"level":"info","message":"::ffff:159.203.122.23 - - [03/Jul/2025:07:38:02 +0000] \"GET /vite.svg HTTP/1.1\" 200 736 \"http://177.62.4.34:3000/\" \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 04:38:02"}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:38:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:38:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 04:38:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:48:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:48:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 04:48:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:58:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 04:58:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 04:58:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:08:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:08:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 05:08:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:18:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:18:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 05:18:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:28:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:28:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 05:28:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:38:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:38:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 05:38:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:48:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:48:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 05:48:09'
+}
+{"level":"info","message":"::ffff:198.235.24.186 - - [03/Jul/2025:08:49:37 +0000] \"GET / HTTP/1.1\" 200 736 \"-\" \"Expanse, a Palo Alto Networks company, searches across the global IPv4 space multiple times per day to identify customers&#39; presences on the Internet. If you would like to be excluded from our scans, please send IP addresses/domains to: scaninfo@paloaltonetworks.com\"","timestamp":"2025-07-03 05:49:37"}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:58:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 05:58:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 05:58:09'
+}
+{"level":"info","message":"::ffff:3.131.215.38 - - [03/Jul/2025:09:02:15 +0000] \"GET / HTTP/1.1\" 200 736 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/126.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 06:02:15"}
+{"level":"info","message":"::ffff:3.131.215.38 - - [03/Jul/2025:09:02:16 +0000] \"GET / HTTP/1.1\" 200 736 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/126.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 06:02:16"}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:08:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:08:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 06:08:09'
+}
+{"level":"info","message":"::ffff:172.233.29.203 - - [03/Jul/2025:09:11:23 +0000] \"GET / HTTP/1.0\" 200 736 \"-\" \"-\"","timestamp":"2025-07-03 06:11:23"}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:18:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:18:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 06:18:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:28:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:28:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 06:28:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:38:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:38:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 06:38:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:48:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:48:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 06:48:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:58:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 06:58:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 06:58:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:08:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:08:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 07:08:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:18:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:18:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 07:18:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:28:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:28:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 07:28:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:38:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:38:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 07:38:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:48:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:48:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 07:48:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:58:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 07:58:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 07:58:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:08:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:08:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 08:08:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:18:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:18:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 08:18:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:28:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:28:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 08:28:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:38:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:38:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 08:38:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:48:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:48:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 08:48:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:58:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 08:58:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 08:58:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 09:08:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 09:08:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 09:08:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 09:18:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 09:18:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 09:18:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 09:28:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 09:28:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 09:28:09'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 09:38:09'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 09:38:09'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 09:38:09'
+}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 09:41:01"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 09:41:01"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 09:41:01"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 09:41:01"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 09:41:01"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 09:41:01"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 09:41:01"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 09:41:01"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 09:41:01'
+}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-07-03 09:41:06"}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 09:51:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 09:51:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 09:51:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:01:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:01:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 10:01:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:11:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:11:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 10:11:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:21:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:21:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 10:21:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:31:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:31:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 10:31:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:41:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:41:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 10:41:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:51:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 10:51:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 10:51:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:01:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:01:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 11:01:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:11:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:11:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 11:11:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:21:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:21:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 11:21:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:31:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:31:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 11:31:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:41:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:41:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 11:41:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:51:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 11:51:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 11:51:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:01:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:01:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 12:01:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:11:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:11:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 12:11:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:21:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:21:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 12:21:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:31:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:31:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 12:31:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:41:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:41:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 12:41:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:51:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 12:51:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 12:51:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:01:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:01:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 13:01:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:11:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:11:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 13:11:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:21:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:21:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 13:21:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:31:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:31:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 13:31:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:41:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:41:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 13:41:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:51:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 13:51:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 13:51:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:01:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:01:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 14:01:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:11:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:11:02'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 14:11:02'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:21:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:21:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 14:21:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:31:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:31:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 14:31:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:41:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:41:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 14:41:01'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:51:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 14:51:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 14:51:01'
+}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:30 +0000] \"GET /api/bots/my-bots HTTP/1.1\" 200 79 \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:30"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:30 +0000] \"GET /api/bots/my-bots HTTP/1.1\" 304 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:30"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:32 +0000] \"GET /api/bots/from-session HTTP/1.1\" 200 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:32"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:33 +0000] \"GET /api/bots/from-session HTTP/1.1\" 304 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:33"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:39 +0000] \"GET /api/bots/from-botfather HTTP/1.1\" 200 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:39"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:39 +0000] \"GET /api/bots/my-bots HTTP/1.1\" 200 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:39"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:42 +0000] \"GET /api/groups HTTP/1.1\" 200 - \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:42"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:42 +0000] \"GET /api/groups HTTP/1.1\" 304 - \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:42"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:42 +0000] \"GET /api/groups/available-bots?sessionId=cmcmmhb1m0001csuybnd5kfgh HTTP/1.1\" 200 - \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:42"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:42 +0000] \"GET /api/groups/available-bots?sessionId=cmcmmhb1m0001csuybnd5kfgh HTTP/1.1\" 304 - \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:42"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:44 +0000] \"GET /api/subscriptions/options HTTP/1.1\" 304 - \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:44"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:44 +0000] \"GET /api/subscriptions/options HTTP/1.1\" 304 - \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:44"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:44 +0000] \"GET /api/subscriptions? HTTP/1.1\" 304 - \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:44"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:44 +0000] \"GET /api/subscriptions? HTTP/1.1\" 304 - \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:44"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:54 +0000] \"GET /invite/d04431739c5c674b36814ab0b17efd8025b1d74d7b263afe42536d7805deb73c HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:54"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:55 +0000] \"GET /favicon.ico HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:55"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:55 +0000] \"GET /invite/d04431739c5c674b36814ab0b17efd8025b1d74d7b263afe42536d7805deb73c HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:55"}
+{"level":"info","message":"::1 - - [03/Jul/2025:17:59:55 +0000] \"GET /favicon.ico HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 14:59:55"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:00:07 +0000] \"DELETE /api/subscriptions/cmcmmo0h00001q66azy25y6cx HTTP/1.1\" 200 45 \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:00:07"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:00:07 +0000] \"GET /api/subscriptions? HTTP/1.1\" 200 311 \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:00:07"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:00:19 +0000] \"POST /api/subscriptions HTTP/1.1\" 201 - \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:00:19"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:00:19 +0000] \"GET /api/subscriptions? HTTP/1.1\" 200 - \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:00:19"}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:01:01'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:01:01'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 15:01:01'
+}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:01:08 +0000] \"GET /invite/ca33aac1b7355696891e487a5298578fa2c5a08e94dec21f5262bd47a759e007 HTTP/1.1\" 200 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:01:08"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:01:08 +0000] \"GET /favicon.ico HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:01:08"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:02:47 +0000] \"GET /api/bots/my-bots HTTP/1.1\" 304 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:02:47"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:02:47 +0000] \"GET /api/bots/my-bots HTTP/1.1\" 304 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:02:47"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:02:49 +0000] \"GET /api/bots/from-session HTTP/1.1\" 200 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:02:49"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:02:50 +0000] \"GET /api/bots/from-session HTTP/1.1\" 304 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:02:50"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:07 +0000] \"GET /invite/ca33aac1b7355696891e487a5298578fa2c5a08e94dec21f5262bd47a759e007 HTTP/1.1\" 200 - \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-07-03 15:03:07"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:16 +0000] \"GET /invite/ca33aac1b7355696891e487a5298578fa2c5a08e94dec21f5262bd47a759e007 HTTP/1.1\" 200 - \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-07-03 15:03:16"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:22 +0000] \"PUT /api/bots/cmcnox6qi000bwbnh97qassu0/toggle-active HTTP/1.1\" 200 270 \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:22"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:22 +0000] \"GET /api/bots/my-bots HTTP/1.1\" 200 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:22"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:35 +0000] \"GET /api/bots/my-bots?activeOnly=true HTTP/1.1\" 200 627 \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:35"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:35 +0000] \"GET /invite/ca33aac1b7355696891e487a5298578fa2c5a08e94dec21f5262bd47a759e007 HTTP/1.1\" 200 - \"-\" \"-\"","timestamp":"2025-07-03 15:03:35"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:35 +0000] \"GET /api/bots/my-bots?activeOnly=true HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:35"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:36 +0000] \"GET /api/leads HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:36"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:36 +0000] \"GET /api/bot-webhook/leads-stats HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:36"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:36 +0000] \"GET /api/leads HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:36"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:36 +0000] \"GET /api/bot-webhook/leads-stats HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:36"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:37 +0000] \"GET /api/bot-webhook/info/cmcnox6qi000bwbnh97qassu0 HTTP/1.1\" 200 636 \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:37"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:37 +0000] \"GET /api/bot-webhook/info/cmcnox6qi000bwbnh97qassu0 HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:37"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:47 +0000] \"GET /api/bots/my-bots HTTP/1.1\" 304 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:47"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:47 +0000] \"GET /api/bots/my-bots HTTP/1.1\" 304 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:47"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:49 +0000] \"GET /api/bots/from-session HTTP/1.1\" 200 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:49"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:50 +0000] \"GET /api/bots/from-session HTTP/1.1\" 304 - \"http://localhost:5173/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:03:50"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:03:57 +0000] \"POST /api/bot-webhook/webhook/8039588524:AAF6A2_gl9Ki3lAyTK2nx2wPUITWcxklAY8 HTTP/1.1\" 200 11 \"-\" \"-\"","timestamp":"2025-07-03 15:03:57"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:01 +0000] \"GET /api/bot-webhook/leads-stats HTTP/1.1\" 200 191 \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:01"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:01 +0000] \"GET /api/bots/my-bots?activeOnly=true HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:01"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:01 +0000] \"GET /api/leads HTTP/1.1\" 200 606 \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:01"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:01 +0000] \"GET /api/bot-webhook/leads-stats HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:01"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:01 +0000] \"GET /api/bots/my-bots?activeOnly=true HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:01"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:01 +0000] \"GET /api/leads HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:01"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:02 +0000] \"GET /api/bot-webhook/info/cmcnox6qi000bwbnh97qassu0 HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:02"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:02 +0000] \"GET /api/bot-webhook/info/cmcnox6qi000bwbnh97qassu0 HTTP/1.1\" 304 - \"http://localhost:5173/bot/leads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:02"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:13 +0000] \"GET /api/groups HTTP/1.1\" 304 - \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:13"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:14 +0000] \"GET /api/groups HTTP/1.1\" 304 - \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:14"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:14 +0000] \"GET /api/groups/available-bots?sessionId=cmcmmhb1m0001csuybnd5kfgh HTTP/1.1\" 200 - \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:14"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:14 +0000] \"GET /api/groups/available-bots?sessionId=cmcmmhb1m0001csuybnd5kfgh HTTP/1.1\" 304 - \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:14"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:43 +0000] \"GET /api/groups/cmcmmict6000fcsuyj6p7z2b7/admins?sessionId=cmcmmhb1m0001csuybnd5kfgh HTTP/1.1\" 200 - \"http://localhost:5173/bot/groups\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:43"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:52 +0000] \"GET /api/subscriptions/options HTTP/1.1\" 304 - \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:52"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:52 +0000] \"GET /api/subscriptions? HTTP/1.1\" 304 - \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:52"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:52 +0000] \"GET /api/subscriptions/options HTTP/1.1\" 304 - \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:52"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:04:52 +0000] \"GET /api/subscriptions? HTTP/1.1\" 304 - \"http://localhost:5173/bot/subscriptions\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:04:52"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:05:03"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:05:03"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:05:03"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:05:03"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:05:03"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:05:03"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:05:03"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:05:03"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:05:03'
+}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:05:05 +0000] \"GET /invite/ca33aac1b7355696891e487a5298578fa2c5a08e94dec21f5262bd47a759e007 HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:05:05"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:05:05 +0000] \"GET /favicon.ico HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"","timestamp":"2025-07-03 15:05:05"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:05:05 +0000] \"GET /invite/ca33aac1b7355696891e487a5298578fa2c5a08e94dec21f5262bd47a759e007 HTTP/1.1\" 200 - \"-\" \"-\"","timestamp":"2025-07-03 15:05:05"}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-07-03 15:05:08"}
+{"level":"info","message":"🛑 Recebido sinal SIGINT - iniciando shutdown graceful...","timestamp":"2025-07-03 15:05:57"}
+{"level":"info","message":"🔌 Servidor HTTP fechado","timestamp":"2025-07-03 15:05:57"}
+{"level":"info","message":"Cache desconectado","timestamp":"2025-07-03 15:05:57"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:06:04"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:06:04"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:06:04"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:06:04"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:06:04"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:06:04"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:06:04"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:06:04"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:06:04'
+}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-07-03 15:06:09"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:07:39"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:07:39"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:07:39"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:07:39"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:07:39"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:07:39"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:07:39"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:07:39"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:07:39'
+}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-07-03 15:07:44"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:08:11 +0000] \"GET /api/health HTTP/1.1\" 200 92 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-07-03 15:08:11"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:08:20 +0000] \"GET /invite/d04431739c5c674b36814ab0b17efd8025b1d74d7b263afe42536d7805deb73c HTTP/1.1\" 404 912 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-07-03 15:08:20"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:08:33 +0000] \"GET /api/products/webhook/1/test HTTP/1.1\" 401 51 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-07-03 15:08:33"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:08:43 +0000] \"POST /api/products/webhook/1 HTTP/1.1\" 401 37 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-07-03 15:08:43"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:08:50 +0000] \"POST /api/products/webhook/1 HTTP/1.1\" 401 37 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-07-03 15:08:50"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:09:17"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:09:17"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:09:17"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:09:17"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:09:17"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:09:17"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:09:17"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:09:17"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:09:16'
+}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:09:19"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:09:19"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:09:19"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:09:19"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:09:19"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:09:19"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:09:19"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:09:19"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:09:19'
+}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-07-03 15:09:24"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:09:35"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:09:35"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:09:35"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:09:35"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:09:35"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:09:35"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:09:35"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:09:35"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:09:35'
+}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-07-03 15:09:40"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:09:55"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:09:55"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:09:55"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:09:55"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:09:55"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:09:55"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:09:55"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:09:55"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:09:55'
+}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:09:57"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:09:57"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:09:57"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:09:57"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:09:57"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:09:57"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:09:57"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:09:57"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:09:56'
+}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-07-03 15:10:02"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:10:09 +0000] \"POST /api/products/webhook/cmcnpaikm00011y8uozgbs5x5 HTTP/1.1\" 401 37 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-07-03 15:10:09"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:12:03"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:12:03"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:12:03"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:12:03"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:12:03"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:12:03"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:12:03"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:12:03"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:12:03'
+}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-07-03 15:12:08"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:12:21 +0000] \"POST /api/products/webhook/cmcnpaikm00011y8uozgbs5x5 HTTP/1.1\" 200 258 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-07-03 15:12:21"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:14:24 +0000] \"GET /invite/f2383c7b HTTP/1.1\" 404 912 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-07-03 15:14:24"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:14:38"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:14:38"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:14:38"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:14:38"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:14:38"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:14:38"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:14:38"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:14:38"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:14:37'
+}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:14:40"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:14:40"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:14:40"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:14:40"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:14:40"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:14:40"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:14:40"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:14:40"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:14:40'
+}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-07-03 15:14:45"}
+{"level":"info","message":"::1 - - [03/Jul/2025:18:15:44 +0000] \"GET /invite/f2383c7b77c7651268a6f450c4ee11b4122f6db4da5334f223aaf349ba176181 HTTP/1.1\" 200 3051 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell/5.1.26100.4202\"","timestamp":"2025-07-03 15:15:44"}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:15:57"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:15:57"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:15:57"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:15:57"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:15:57"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:15:57"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:15:57"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:15:57"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:15:57'
+}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:16:03"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:16:03"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:16:03"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:16:03"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:16:03"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:16:03"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:16:03"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:16:03"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:16:03'
+}
+{"level":"info","message":"🚀 Easy-Telegram Server rodando na porta 3000","timestamp":"2025-07-03 15:16:07"}
+{"level":"info","message":"📊 Dashboard: http://localhost:3000","timestamp":"2025-07-03 15:16:07"}
+{"level":"info","message":"🔧 Environment: development","timestamp":"2025-07-03 15:16:07"}
+{"level":"info","message":"🏥 Health Check: http://localhost:3000/api/health/detailed","timestamp":"2025-07-03 15:16:07"}
+{"level":"info","message":"📈 Metrics: http://localhost:3000/metrics","timestamp":"2025-07-03 15:16:07"}
+{"level":"info","message":"⚙️ Inicializando serviços de produção...","timestamp":"2025-07-03 15:16:07"}
+{"level":"info","message":"Coleta de métricas iniciada","timestamp":"2025-07-03 15:16:07"}
+{"level":"info","message":"✅ Servidor inicializado com sucesso","timestamp":"2025-07-03 15:16:07"}
+{
+  message: '🔄 Verificação periódica iniciada (10 minutos)',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:16:07'
+}
+{"level":"info","message":"🔍 Iniciando monitor do sistema...","timestamp":"2025-07-03 15:16:12"}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:26:07'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:26:07'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 15:26:07'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:36:07'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:36:07'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 15:36:07'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:46:07'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:46:07'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 15:46:07'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:56:07'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 15:56:07'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 15:56:07'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 16:06:07'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 16:06:07'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 16:06:07'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 16:16:07'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 16:16:07'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 16:16:07'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 16:26:07'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 16:26:07'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 16:26:07'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 16:36:07'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 16:36:07'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 16:36:07'
+}
+{
+  message: '🔍 Iniciando verificação periódica de membros',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 16:46:07'
+}
+{
+  message: '📊 Verificando 0 assinaturas ativas',
+  level: 'info',
+  service: 'easy-telegram',
+  timestamp: '2025-07-03 16:46:07'
+}
+{
+  service: 'easy-telegram',
+  verified: 0,
+  removed: 0,
+  errors: 0,
+  level: 'info',
+  message: '✅ Verificação concluída',
+  timestamp: '2025-07-03 16:46:07'
+}

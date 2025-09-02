@@ -1,6 +1,7 @@
 const express = require('express')
 const { PrismaClient } = require('@prisma/client')
 const authMiddleware = require('../middleware/auth')
+const crypto = require('crypto')
 
 const router = express.Router()
 const prisma = new PrismaClient()
@@ -83,56 +84,37 @@ router.post('/', async (req, res) => {
       customerPhone,
       customerUsername,
       customerTgId,
-      planType
+      planType = 'MENSAL'
     } = req.body
 
     // Validações
-    if (!sessionId) {
-      return res.status(400).json({ error: 'Bot é obrigatório' })
+    if (!sessionId || !groupId || !customerName) {
+      return res.status(400).json({ error: 'Campos obrigatórios: sessionId, groupId, customerName' })
     }
 
-    if (!groupId) {
-      return res.status(400).json({ error: 'Grupo/Canal é obrigatório' })
-    }
-
-    if (!customerName || !customerName.trim()) {
-      return res.status(400).json({ error: 'Nome do cliente é obrigatório' })
-    }
-
-    if (!planType || !PLAN_TYPES[planType]) {
-      return res.status(400).json({ error: 'Tipo de plano inválido' })
-    }
-
-    // Verificar se o bot existe e pertence ao usuário
-    const session = await prisma.telegramSession.findFirst({
-      where: {
-        id: sessionId,
-        userId: req.user.id
-      }
-    })
+    // Verificar se sessão e grupo pertencem ao usuário
+    const [session, group] = await Promise.all([
+      prisma.telegramSession.findFirst({
+        where: { id: sessionId, userId: req.user.id }
+      }),
+      prisma.group.findFirst({
+        where: { id: groupId, userId: req.user.id }
+      })
+    ])
 
     if (!session) {
-      return res.status(404).json({ error: 'Bot não encontrado' })
+      return res.status(404).json({ error: 'Sessão não encontrada' })
     }
-
-    // Verificar se o grupo existe e pertence ao usuário
-    const group = await prisma.group.findFirst({
-      where: {
-        id: groupId,
-        userId: req.user.id
-      }
-    })
 
     if (!group) {
       return res.status(404).json({ error: 'Grupo/Canal não encontrado' })
     }
 
-    // Verificar se já existe assinatura ativa para este cliente neste grupo
-    if (customerTgId) {
+    // Verificar se já existe assinatura ativa (se não permitir múltiplas)
+    if (!group.allowMultiple) {
       const existingSubscription = await prisma.subscription.findFirst({
         where: {
           userId: req.user.id,
-          customerTgId,
           groupId,
           status: 'ACTIVE'
         }
@@ -147,6 +129,11 @@ router.post('/', async (req, res) => {
     const startDate = new Date()
     const endDate = new Date(startDate.getTime() + (planConfig.days * 24 * 60 * 60 * 1000))
 
+    // Gerar token único para o link de convite
+    const inviteToken = crypto.randomBytes(32).toString('hex')
+    const baseUrl = process.env.WEBHOOK_BASE_URL || 'http://localhost:3000'
+    const inviteLink = `${baseUrl}/invite/${inviteToken}`
+
     const subscription = await prisma.subscription.create({
       data: {
         userId: req.user.id,
@@ -160,7 +147,9 @@ router.post('/', async (req, res) => {
         planDays: planConfig.days,
         startDate,
         endDate,
-        status: 'ACTIVE'
+        status: 'ACTIVE',
+        inviteToken,
+        inviteLink
       },
       include: {
         session: {

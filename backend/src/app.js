@@ -23,10 +23,18 @@ const groupRoutes = require('./routes/groups');
 const subscriptionRoutes = require('./routes/subscriptions');
 const botRoutes = require('./routes/bot.routes');
 const botWebhookRoutes = require('./routes/bot-webhook.routes');
+const productsRoutes = require('./routes/products.routes');
+const productWebhookRoutes = require('./routes/product-webhook.routes');
+const flowRoutes = require('./routes/flows');
+// const welcomeRoutes = require('./routes/welcome.routes');
+
 
 // Inicializar serviços
 const cloneService = require('./services/cloneService');
 const systemMonitor = require('./utils/systemMonitor');
+
+// 🚀 NOVO: Serviço de polling (substitui webhooks)
+const telegramPollingService = require('./services/telegramPolling.service');
 
 const app = express();
 
@@ -69,7 +77,10 @@ app.use(cors({
     ? ['https://app.easy-telegram.com'] 
     : function(origin, callback) {
         // Em desenvolvimento, permitir localhost em qualquer porta
-        if (!origin || origin.startsWith('http://localhost') || origin.startsWith('http://127.0.0.1')) {
+        if (!origin || 
+            origin.startsWith('http://localhost') || 
+            origin.startsWith('http://127.0.0.1') ||
+            origin.includes('ngrok-free.app')) {
           callback(null, true)
         } else {
           callback(new Error('Não permitido pelo CORS'))
@@ -137,6 +148,11 @@ app.use('/uploads', express.static(path.join(__dirname, '../uploads'), {
 // ===============================
 // ROUTES
 // ===============================
+
+// Rotas públicas (webhooks) - SEM AUTENTICAÇÃO
+app.use('/api/products', productWebhookRoutes); // Webhook público primeiro
+
+// Rotas protegidas - COM AUTENTICAÇÃO
 app.use('/api/auth', authRoutes);
 app.use('/api/sessions', sessionRoutes);
 app.use('/api/clone', cloneRoutes);
@@ -148,7 +164,26 @@ app.use('/api/groups', groupRoutes);
 app.use('/api/subscriptions', subscriptionRoutes);
 app.use('/api/bots', botRoutes);
 app.use('/api/bot-webhook', botWebhookRoutes);
+app.use('/api/products', productsRoutes); // Rotas protegidas de produtos
+app.use('/api/flows', flowRoutes); // Rotas para gerenciamento de fluxos
+app.use('/api/welcome', welcomeRoutes); // Rotas para sistema de boas-vindas
+
+// 🚀 NOVO: Rota para status do polling
+app.get('/api/polling/status', (req, res) => {
+  const status = telegramPollingService.getStatus();
+  res.json({
+    success: true,
+    polling: status,
+    message: status.isRunning ? 
+      `✅ Polling ativo para ${status.totalBots} bot(s)` : 
+      '❌ Polling inativo'
+  });
+});
+
 app.use('/api/invite', require('./routes/invite.routes'));
+
+// Rota especial para acesso aos links únicos (sem autenticação) - DEVE VIR ANTES DO FRONTEND
+app.use('/invite', require('./routes/invite.routes'));
 
 // ===============================
 // MONITORING ENDPOINTS
@@ -177,6 +212,19 @@ if (process.env.NODE_ENV !== 'production') {
       res.sendFile(testPath);
     } else {
       res.status(404).send('Arquivo de teste não encontrado');
+    }
+  });
+
+  // Rota de teste para links únicos
+  app.get('/test-link', (req, res) => {
+    const fs = require('fs');
+    const path = require('path');
+    const testPath = path.join(__dirname, '../test-link.html');
+    
+    if (fs.existsSync(testPath)) {
+      res.sendFile(testPath);
+    } else {
+      res.status(404).send('Arquivo de teste de link não encontrado');
     }
   });
 }
@@ -270,7 +318,7 @@ app.use(express.static(frontendPath, {
 // SPA fallback - todas as rotas não-API devem servir o index.html
 app.get('*', (req, res, next) => {
   // Se for uma rota de API que não existe, deixar o 404 handler tratar
-  if (req.path.startsWith('/api/')) {
+  if (req.path.startsWith('/api/') || req.path.startsWith('/u/')) {
     return next();
   }
   
@@ -454,4 +502,4 @@ process.on('unhandledRejection', (reason, promise) => {
 // Inicializar o servidor
 startServer();
 
-module.exports = app; 
+module.exports = app;

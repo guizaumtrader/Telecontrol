@@ -1,6 +1,8 @@
 const express = require('express');
 const authMiddleware = require('../middleware/auth');
 const leadCaptureService = require('../services/leadCapture.service');
+const flowExecutionService = require('../services/flowExecution.service');
+const welcomeService = require('../services/welcome.service');
 const { PrismaClient } = require('@prisma/client');
 
 const router = express.Router();
@@ -66,6 +68,167 @@ router.post('/webhook/:botToken', webhookLogger, async (req, res) => {
       console.log(`✅ Lead ${result.isNew ? 'capturado' : 'atualizado'}: ${result.lead.telegramId}`);
     } else {
       console.log(`ℹ️ Update processado mas sem captura de lead`);
+    }
+
+    // NOVO: Processar mensagem para execução de fluxos
+    try {
+      console.log(`🎯 Verificando se há fluxos para executar...`);
+      
+      let flowResult = null;
+      
+      // Processar callback de botões
+      if (update.callback_query) {
+        console.log(`🔘 === CALLBACK DETECTADO NO WEBHOOK ===`);
+        console.log(`🔘 Bot Token: ${botToken.substring(0, 10)}...`);
+        console.log(`🔘 Callback Data: ${update.callback_query.data}`);
+        console.log(`🔘 User ID: ${update.callback_query.from.id}`);
+        console.log(`🔘 Chat ID: ${update.callback_query.message.chat.id}`);
+        flowResult = await flowExecutionService.processCallbackQuery(botToken, update.callback_query);
+      }
+      // Processar mensagens normais
+      else if (update.message || update.edited_message) {
+        console.log(`💬 Processando mensagem para fluxo`);
+        flowResult = await flowExecutionService.processMessageForFlow(botToken, update);
+      }
+      
+      if (flowResult) {
+        console.log(`✅ Fluxo executado com sucesso:`, {
+          type: flowResult.type,
+          messageId: flowResult.messageId
+        });
+      } else {
+        console.log(`ℹ️ Nenhum fluxo executado para esta mensagem`);
+      }
+    } catch (flowError) {
+      console.error('❌ Erro ao executar fluxo:', flowError);
+      // Não falhar o webhook por erro de fluxo
+    }
+
+    // NOVO: Processar pedidos de entrada (chat_join_request)
+    try {
+      if (update.chat_join_request) {
+        console.log(`🚪 === PEDIDO DE ENTRADA DETECTADO ===`);
+        console.log(`🚪 Bot Token: ${botToken.substring(0, 10)}...`);
+        console.log(`🚪 Chat ID: ${update.chat_join_request.chat.id}`);
+        console.log(`🚪 User ID: ${update.chat_join_request.from.id}`);
+        console.log(`🚪 Username: @${update.chat_join_request.from.username}`);
+        console.log(`🚪 Invite Link: ${update.chat_join_request.invite_link?.invite_link || 'N/A'}`);
+
+        // Buscar bot pelo token
+        const bot = await prisma.bot.findFirst({
+          where: {
+            token: botToken
+          }
+        });
+
+        if (!bot) {
+          console.log(`⚠️ Bot não encontrado para token: ${botToken.substring(0, 10)}...`);
+          return;
+        }
+
+        // Buscar configuração de boas-vindas para este bot e grupo
+        const config = await prisma.welcomeConfig.findFirst({
+          where: {
+            botId: bot.id,
+            groupId: update.chat_join_request.chat.id.toString(),
+            isActive: true
+          },
+          include: {
+            bot: {
+              select: {
+                id: true,
+                name: true,
+                username: true,
+                token: true
+              }
+            }
+          }
+        });
+
+        if (config) {
+          console.log(`✅ Configuração de boas-vindas encontrada: ${config.name}`);
+          
+          // Se veio de um link de convite, verificar se é um dos nossos
+          if (update.chat_join_request.invite_link?.invite_link) {
+            const inviteId = update.chat_join_request.invite_link.invite_link.split('/').pop();
+            
+            const invite = await prisma.welcomeInvite.findFirst({
+              where: {
+                token: inviteId,
+                configId: config.id,
+                isUsed: false,
+                expiresAt: {
+                  gt: new Date()
+                }
+              }
+            });
+
+            if (invite) {
+              // Marcar como usado
+              await prisma.welcomeInvite.update({
+                where: { id: invite.id },
+                data: { 
+                  isUsed: true,
+                  usedAt: new Date(),
+                  usedBy: update.chat_join_request.from.id.toString()
+                }
+              });
+
+              console.log(`✅ Convite do Telegram usado: ${inviteId} por usuário ${update.chat_join_request.from.id}`);
+            } else {
+              console.log(`⚠️ Convite do Telegram inválido ou expirado: ${inviteId}`);
+            }
+          }
+
+          // Usar o novo método que integra aceitação automática e execução de fluxo
+          if (config.autoAccept) {
+            const result = await welcomeService.processMemberJoinWithFlow(
+              config,
+              update.chat_join_request.from.id,
+              update.chat_join_request.from.username,
+              update.chat_join_request.from.first_name,
+              update.chat_join_request.from.last_name
+            );
+            
+            if (result.success) {
+              console.log(`✅ Processamento de boas-vindas concluído para usuário ${update.chat_join_request.from.id}`);
+              if (result.flowExecuted) {
+                console.log(`🚀 Fluxo executado com sucesso`);
+              } else if (result.welcomeMessageSent) {
+                console.log(`📤 Mensagem de boas-vindas enviada`);
+              }
+            } else {
+              console.log(`❌ Erro no processamento: ${result.error}`);
+            }
+          } else {
+            console.log(`⚠️ Aceitação automática desabilitada para o grupo`);
+          }
+        } else if (config.welcomeMessage) {
+                // Se não há fluxo configurado, enviar mensagem de boas-vindas tradicional
+                const welcomeResult = await welcomeService.sendWelcomeMessage(
+                  config, 
+                  update.chat_join_request.from.id,
+                  update.chat_join_request.from.username,
+                  update.chat_join_request.from.first_name,
+                  update.chat_join_request.from.last_name
+                );
+                
+                if (welcomeResult.success) {
+                  console.log(`✅ Mensagem de boas-vindas enviada para ${update.chat_join_request.from.id}`);
+                } else {
+                  console.log(`⚠️ Falha ao enviar boas-vindas: ${welcomeResult.error}`);
+                }
+              }
+          } else {
+            console.log(`⚠️ Aceitação automática desabilitada para o grupo ${config.groupName}`);
+          }
+        } else {
+          console.log(`⚠️ Nenhuma configuração de boas-vindas encontrada para bot ${bot.id} e grupo ${update.chat_join_request.chat.id}`);
+        }
+      }
+    } catch (welcomeError) {
+      console.error('❌ Erro ao processar pedido de entrada:', welcomeError);
+      // Não falhar o webhook por erro de boas-vindas
     }
 
     // Sempre responder com OK para o Telegram
@@ -467,4 +630,4 @@ router.get('/diagnose/:botId', async (req, res) => {
   }
 });
 
-module.exports = router; 
+module.exports = router;

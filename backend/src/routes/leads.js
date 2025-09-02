@@ -84,47 +84,56 @@ router.get('/', async (req, res) => {
       }
     });
 
-    // Função para formatar origem de forma legível e concisa
-    const formatSourceGroup = (sourceGroup) => {
-      try {
-        // Padrão: bot_USERNAME_TYPE_IDENTIFIER
+    // Função para formatar nome do grupo de origem
+    function formatSourceGroup(sourceGroup) {
+      if (!sourceGroup) return 'Origem desconhecida';
+      
+      // Formato para links únicos: unique_link_{token}_{nome}
+      if (sourceGroup.startsWith('unique_link_')) {
         const parts = sourceGroup.split('_');
-        if (parts.length < 2) return sourceGroup;
-
-        const botUsername = parts[1];
-        const botName = botNameMap[botUsername] || `@${botUsername}`;
-        
-        // Identificar tipo de origem
-        if (sourceGroup.includes('_private')) {
-          // Para conversa privada, mostrar apenas o bot
-          return `🤖 ${botName}`;
-        } else if (sourceGroup.includes('_group_')) {
-          // Para grupos, mostrar apenas o nome do grupo
-          const groupIdentifier = parts.slice(3).join('_'); // Pode ter underscore no nome
-          // Se é número, mostrar como "Grupo ID", senão usar o nome limpo
-          const groupDisplay = /^\d+$/.test(groupIdentifier) ? `Grupo ${groupIdentifier}` : groupIdentifier.replace(/_/g, ' ');
-          return `👥 ${groupDisplay}`;
-        } else if (sourceGroup.includes('_channel_')) {
-          // Para canais, mostrar apenas o nome do canal
-          const channelIdentifier = parts.slice(3).join('_'); // Pode ter underscore no nome
-          // Se é número, mostrar como "Canal ID", senão usar o nome limpo
-          const channelDisplay = /^\d+$/.test(channelIdentifier) ? `Canal ${channelIdentifier}` : channelIdentifier.replace(/_/g, ' ');
-          return `📢 ${channelDisplay}`;
-        } else if (sourceGroup.includes('_callback')) {
-          // Para botões, mostrar apenas o bot
-          return `🔘 ${botName}`;
-        } else if (sourceGroup.includes('_inline')) {
-          // Para inline, mostrar apenas o bot
-          return `🔍 ${botName}`;
-        } else {
-          // Fallback para bot
-          return `🤖 ${botName}`;
+        if (parts.length >= 4) {
+          // Extrair nome do link (remover unique_link_ e token)
+          const linkName = parts.slice(3).join('_').replace(/_/g, ' ');
+          return `🔗 Link: ${linkName}`;
         }
-      } catch (error) {
-        console.error('Erro ao formatar sourceGroup:', error);
-        return sourceGroup;
+        return '🔗 Link Único';
       }
-    };
+      
+      // Formato para bot: bot_{username}_group_{groupname} ou bot_{username}_channel_{channelname}
+      if (sourceGroup.startsWith('bot_')) {
+        const parts = sourceGroup.split('_');
+        
+        if (parts.length >= 4) {
+          const botUsername = parts[1];
+          const type = parts[2]; // 'group' ou 'channel'
+          const groupName = parts.slice(3).join('_').replace(/_/g, ' ');
+          
+          if (type === 'channel') {
+            return `📢 Canal: ${groupName}`;
+          } else if (type === 'group') {
+            return `👥 Grupo: ${groupName}`;
+          } else {
+            return `🤖 Bot: @${botUsername}`;
+          }
+        }
+        
+        // Fallback para formatos mais simples
+        const botUsername = parts[1] || 'bot';
+        return `🤖 Bot: @${botUsername}`;
+      }
+      
+      // Outros formatos
+      if (sourceGroup === 'manual') {
+        return '📝 Manual';
+      }
+      
+      if (sourceGroup.includes('webhook')) {
+        return '🔗 Webhook';
+      }
+      
+      // Formato padrão
+      return sourceGroup.replace(/_/g, ' ');
+    }
 
     // Formatar leads para o frontend
     const formattedLeads = leads.map(lead => ({

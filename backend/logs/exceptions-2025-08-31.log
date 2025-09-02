@@ -1,0 +1,1372 @@
+{
+  error: C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\routes\bot-webhook.routes.js:204
+                    } else {
+                      ^^^^
+  
+  SyntaxError: Unexpected token 'else'
+      at wrapSafe (node:internal/modules/cjs/loader:1486:18)
+      at Module._compile (node:internal/modules/cjs/loader:1528:20)
+      at Object..js (node:internal/modules/cjs/loader:1706:10)
+      at Module.load (node:internal/modules/cjs/loader:1289:32)
+      at Function._load (node:internal/modules/cjs/loader:1108:12)
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+      at Module.require (node:internal/modules/cjs/loader:1311:12)
+      at require (node:internal/modules/helpers:136:16)
+      at Object.<anonymous> (C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\app.js:25:26),
+  level: 'error',
+  message: "uncaughtException: Unexpected token 'else'\n" +
+    'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:204\n' +
+    '                  } else {\n' +
+    '                    ^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'else'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  stack: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:204\n' +
+    '                  } else {\n' +
+    '                    ^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'else'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  exception: true,
+  date: 'Sun Aug 31 2025 22:59:57 GMT-0300 (Horário Padrão de Brasília)',
+  process: {
+    pid: 2992,
+    uid: null,
+    gid: null,
+    cwd: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend',
+    execPath: 'C:\\Program Files\\nodejs\\node.exe',
+    version: 'v22.14.0',
+    argv: [
+      'C:\\Program Files\\nodejs\\node.exe',
+      'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js'
+    ],
+    memoryUsage: {
+      rss: 115273728,
+      heapTotal: 68624384,
+      heapUsed: 45896928,
+      external: 3500951,
+      arrayBuffers: 133510
+    }
+  },
+  os: { loadavg: [ 0, 0, 0 ], uptime: 344636.906 },
+  trace: [
+    {
+      column: 18,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapSafe',
+      line: 1486,
+      method: null,
+      native: false
+    },
+    {
+      column: 20,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module._compile',
+      line: 1528,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 10,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Object..js',
+      line: 1706,
+      method: '.js',
+      native: false
+    },
+    {
+      column: 32,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.load',
+      line: 1289,
+      method: 'load',
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Function._load',
+      line: 1108,
+      method: '_load',
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:diagnostics_channel',
+      function: 'TracingChannel.traceSync',
+      line: 322,
+      method: 'traceSync',
+      native: false
+    },
+    {
+      column: 24,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapModuleLoad',
+      line: 220,
+      method: null,
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.require',
+      line: 1311,
+      method: 'require',
+      native: false
+    },
+    {
+      column: 16,
+      file: 'node:internal/modules/helpers',
+      function: 'require',
+      line: 136,
+      method: null,
+      native: false
+    },
+    {
+      column: 26,
+      file: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js',
+      function: null,
+      line: 25,
+      method: null,
+      native: false
+    }
+  ],
+  service: 'easy-telegram',
+  timestamp: '2025-08-31 22:59:57'
+}
+{
+  error: C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\routes\bot-webhook.routes.js:204
+                    } else {
+                      ^^^^
+  
+  SyntaxError: Unexpected token 'else'
+      at wrapSafe (node:internal/modules/cjs/loader:1486:18)
+      at Module._compile (node:internal/modules/cjs/loader:1528:20)
+      at Object..js (node:internal/modules/cjs/loader:1706:10)
+      at Module.load (node:internal/modules/cjs/loader:1289:32)
+      at Function._load (node:internal/modules/cjs/loader:1108:12)
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+      at Module.require (node:internal/modules/cjs/loader:1311:12)
+      at require (node:internal/modules/helpers:136:16)
+      at Object.<anonymous> (C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\app.js:25:26),
+  level: 'error',
+  message: "uncaughtException: Unexpected token 'else'\n" +
+    'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:204\n' +
+    '                  } else {\n' +
+    '                    ^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'else'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  stack: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:204\n' +
+    '                  } else {\n' +
+    '                    ^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'else'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  exception: true,
+  date: 'Sun Aug 31 2025 23:03:57 GMT-0300 (Horário Padrão de Brasília)',
+  process: {
+    pid: 12280,
+    uid: null,
+    gid: null,
+    cwd: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend',
+    execPath: 'C:\\Program Files\\nodejs\\node.exe',
+    version: 'v22.14.0',
+    argv: [
+      'C:\\Program Files\\nodejs\\node.exe',
+      'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js'
+    ],
+    memoryUsage: {
+      rss: 116248576,
+      heapTotal: 69672960,
+      heapUsed: 43660448,
+      external: 3486966,
+      arrayBuffers: 125318
+    }
+  },
+  os: { loadavg: [ 0, 0, 0 ], uptime: 344877.296 },
+  trace: [
+    {
+      column: 18,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapSafe',
+      line: 1486,
+      method: null,
+      native: false
+    },
+    {
+      column: 20,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module._compile',
+      line: 1528,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 10,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Object..js',
+      line: 1706,
+      method: '.js',
+      native: false
+    },
+    {
+      column: 32,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.load',
+      line: 1289,
+      method: 'load',
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Function._load',
+      line: 1108,
+      method: '_load',
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:diagnostics_channel',
+      function: 'TracingChannel.traceSync',
+      line: 322,
+      method: 'traceSync',
+      native: false
+    },
+    {
+      column: 24,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapModuleLoad',
+      line: 220,
+      method: null,
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.require',
+      line: 1311,
+      method: 'require',
+      native: false
+    },
+    {
+      column: 16,
+      file: 'node:internal/modules/helpers',
+      function: 'require',
+      line: 136,
+      method: null,
+      native: false
+    },
+    {
+      column: 26,
+      file: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js',
+      function: null,
+      line: 25,
+      method: null,
+      native: false
+    }
+  ],
+  service: 'easy-telegram',
+  timestamp: '2025-08-31 23:03:57'
+}
+{
+  error: C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\routes\bot-webhook.routes.js:204
+                    } else {
+                      ^^^^
+  
+  SyntaxError: Unexpected token 'else'
+      at wrapSafe (node:internal/modules/cjs/loader:1486:18)
+      at Module._compile (node:internal/modules/cjs/loader:1528:20)
+      at Object..js (node:internal/modules/cjs/loader:1706:10)
+      at Module.load (node:internal/modules/cjs/loader:1289:32)
+      at Function._load (node:internal/modules/cjs/loader:1108:12)
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+      at Module.require (node:internal/modules/cjs/loader:1311:12)
+      at require (node:internal/modules/helpers:136:16)
+      at Object.<anonymous> (C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\app.js:25:26),
+  level: 'error',
+  message: "uncaughtException: Unexpected token 'else'\n" +
+    'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:204\n' +
+    '                  } else {\n' +
+    '                    ^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'else'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  stack: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:204\n' +
+    '                  } else {\n' +
+    '                    ^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'else'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  exception: true,
+  date: 'Sun Aug 31 2025 23:04:32 GMT-0300 (Horário Padrão de Brasília)',
+  process: {
+    pid: 1072,
+    uid: null,
+    gid: null,
+    cwd: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend',
+    execPath: 'C:\\Program Files\\nodejs\\node.exe',
+    version: 'v22.14.0',
+    argv: [
+      'C:\\Program Files\\nodejs\\node.exe',
+      'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js'
+    ],
+    memoryUsage: {
+      rss: 116539392,
+      heapTotal: 69410816,
+      heapUsed: 43886520,
+      external: 3486966,
+      arrayBuffers: 125318
+    }
+  },
+  os: { loadavg: [ 0, 0, 0 ], uptime: 344912.343 },
+  trace: [
+    {
+      column: 18,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapSafe',
+      line: 1486,
+      method: null,
+      native: false
+    },
+    {
+      column: 20,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module._compile',
+      line: 1528,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 10,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Object..js',
+      line: 1706,
+      method: '.js',
+      native: false
+    },
+    {
+      column: 32,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.load',
+      line: 1289,
+      method: 'load',
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Function._load',
+      line: 1108,
+      method: '_load',
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:diagnostics_channel',
+      function: 'TracingChannel.traceSync',
+      line: 322,
+      method: 'traceSync',
+      native: false
+    },
+    {
+      column: 24,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapModuleLoad',
+      line: 220,
+      method: null,
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.require',
+      line: 1311,
+      method: 'require',
+      native: false
+    },
+    {
+      column: 16,
+      file: 'node:internal/modules/helpers',
+      function: 'require',
+      line: 136,
+      method: null,
+      native: false
+    },
+    {
+      column: 26,
+      file: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js',
+      function: null,
+      line: 25,
+      method: null,
+      native: false
+    }
+  ],
+  service: 'easy-telegram',
+  timestamp: '2025-08-31 23:04:32'
+}
+{
+  error: C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\routes\bot-webhook.routes.js:204
+                    } else {
+                      ^^^^
+  
+  SyntaxError: Unexpected token 'else'
+      at wrapSafe (node:internal/modules/cjs/loader:1486:18)
+      at Module._compile (node:internal/modules/cjs/loader:1528:20)
+      at Object..js (node:internal/modules/cjs/loader:1706:10)
+      at Module.load (node:internal/modules/cjs/loader:1289:32)
+      at Function._load (node:internal/modules/cjs/loader:1108:12)
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+      at Module.require (node:internal/modules/cjs/loader:1311:12)
+      at require (node:internal/modules/helpers:136:16)
+      at Object.<anonymous> (C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\app.js:25:26),
+  level: 'error',
+  message: "uncaughtException: Unexpected token 'else'\n" +
+    'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:204\n' +
+    '                  } else {\n' +
+    '                    ^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'else'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  stack: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:204\n' +
+    '                  } else {\n' +
+    '                    ^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'else'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  exception: true,
+  date: 'Sun Aug 31 2025 23:04:51 GMT-0300 (Horário Padrão de Brasília)',
+  process: {
+    pid: 12584,
+    uid: null,
+    gid: null,
+    cwd: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend',
+    execPath: 'C:\\Program Files\\nodejs\\node.exe',
+    version: 'v22.14.0',
+    argv: [
+      'C:\\Program Files\\nodejs\\node.exe',
+      'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js'
+    ],
+    memoryUsage: {
+      rss: 116162560,
+      heapTotal: 69410816,
+      heapUsed: 43886792,
+      external: 3500951,
+      arrayBuffers: 133510
+    }
+  },
+  os: { loadavg: [ 0, 0, 0 ], uptime: 344931.156 },
+  trace: [
+    {
+      column: 18,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapSafe',
+      line: 1486,
+      method: null,
+      native: false
+    },
+    {
+      column: 20,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module._compile',
+      line: 1528,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 10,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Object..js',
+      line: 1706,
+      method: '.js',
+      native: false
+    },
+    {
+      column: 32,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.load',
+      line: 1289,
+      method: 'load',
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Function._load',
+      line: 1108,
+      method: '_load',
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:diagnostics_channel',
+      function: 'TracingChannel.traceSync',
+      line: 322,
+      method: 'traceSync',
+      native: false
+    },
+    {
+      column: 24,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapModuleLoad',
+      line: 220,
+      method: null,
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.require',
+      line: 1311,
+      method: 'require',
+      native: false
+    },
+    {
+      column: 16,
+      file: 'node:internal/modules/helpers',
+      function: 'require',
+      line: 136,
+      method: null,
+      native: false
+    },
+    {
+      column: 26,
+      file: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js',
+      function: null,
+      line: 25,
+      method: null,
+      native: false
+    }
+  ],
+  service: 'easy-telegram',
+  timestamp: '2025-08-31 23:04:51'
+}
+{
+  error: C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\routes\bot-webhook.routes.js:204
+                    } else {
+                      ^^^^
+  
+  SyntaxError: Unexpected token 'else'
+      at wrapSafe (node:internal/modules/cjs/loader:1486:18)
+      at Module._compile (node:internal/modules/cjs/loader:1528:20)
+      at Object..js (node:internal/modules/cjs/loader:1706:10)
+      at Module.load (node:internal/modules/cjs/loader:1289:32)
+      at Function._load (node:internal/modules/cjs/loader:1108:12)
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+      at Module.require (node:internal/modules/cjs/loader:1311:12)
+      at require (node:internal/modules/helpers:136:16)
+      at Object.<anonymous> (C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\app.js:25:26),
+  level: 'error',
+  message: "uncaughtException: Unexpected token 'else'\n" +
+    'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:204\n' +
+    '                  } else {\n' +
+    '                    ^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'else'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  stack: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:204\n' +
+    '                  } else {\n' +
+    '                    ^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'else'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  exception: true,
+  date: 'Sun Aug 31 2025 23:04:58 GMT-0300 (Horário Padrão de Brasília)',
+  process: {
+    pid: 4796,
+    uid: null,
+    gid: null,
+    cwd: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend',
+    execPath: 'C:\\Program Files\\nodejs\\node.exe',
+    version: 'v22.14.0',
+    argv: [
+      'C:\\Program Files\\nodejs\\node.exe',
+      'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js'
+    ],
+    memoryUsage: {
+      rss: 116527104,
+      heapTotal: 69410816,
+      heapUsed: 43879696,
+      external: 3486966,
+      arrayBuffers: 125318
+    }
+  },
+  os: { loadavg: [ 0, 0, 0 ], uptime: 344938.39 },
+  trace: [
+    {
+      column: 18,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapSafe',
+      line: 1486,
+      method: null,
+      native: false
+    },
+    {
+      column: 20,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module._compile',
+      line: 1528,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 10,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Object..js',
+      line: 1706,
+      method: '.js',
+      native: false
+    },
+    {
+      column: 32,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.load',
+      line: 1289,
+      method: 'load',
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Function._load',
+      line: 1108,
+      method: '_load',
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:diagnostics_channel',
+      function: 'TracingChannel.traceSync',
+      line: 322,
+      method: 'traceSync',
+      native: false
+    },
+    {
+      column: 24,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapModuleLoad',
+      line: 220,
+      method: null,
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.require',
+      line: 1311,
+      method: 'require',
+      native: false
+    },
+    {
+      column: 16,
+      file: 'node:internal/modules/helpers',
+      function: 'require',
+      line: 136,
+      method: null,
+      native: false
+    },
+    {
+      column: 26,
+      file: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js',
+      function: null,
+      line: 25,
+      method: null,
+      native: false
+    }
+  ],
+  service: 'easy-telegram',
+  timestamp: '2025-08-31 23:04:58'
+}
+{
+  error: C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\routes\bot-webhook.routes.js:206
+          } catch (flowError) {
+            ^^^^^
+  
+  SyntaxError: Unexpected token 'catch'
+      at wrapSafe (node:internal/modules/cjs/loader:1486:18)
+      at Module._compile (node:internal/modules/cjs/loader:1528:20)
+      at Object..js (node:internal/modules/cjs/loader:1706:10)
+      at Module.load (node:internal/modules/cjs/loader:1289:32)
+      at Function._load (node:internal/modules/cjs/loader:1108:12)
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+      at Module.require (node:internal/modules/cjs/loader:1311:12)
+      at require (node:internal/modules/helpers:136:16)
+      at Object.<anonymous> (C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\app.js:25:26),
+  level: 'error',
+  message: "uncaughtException: Unexpected token 'catch'\n" +
+    'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:206\n' +
+    '        } catch (flowError) {\n' +
+    '          ^^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'catch'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  stack: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:206\n' +
+    '        } catch (flowError) {\n' +
+    '          ^^^^^\n' +
+    '\n' +
+    "SyntaxError: Unexpected token 'catch'\n" +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  exception: true,
+  date: 'Sun Aug 31 2025 23:05:33 GMT-0300 (Horário Padrão de Brasília)',
+  process: {
+    pid: 9984,
+    uid: null,
+    gid: null,
+    cwd: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend',
+    execPath: 'C:\\Program Files\\nodejs\\node.exe',
+    version: 'v22.14.0',
+    argv: [
+      'C:\\Program Files\\nodejs\\node.exe',
+      'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js'
+    ],
+    memoryUsage: {
+      rss: 116686848,
+      heapTotal: 69410816,
+      heapUsed: 44030344,
+      external: 3500951,
+      arrayBuffers: 133510
+    }
+  },
+  os: { loadavg: [ 0, 0, 0 ], uptime: 344972.75 },
+  trace: [
+    {
+      column: 18,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapSafe',
+      line: 1486,
+      method: null,
+      native: false
+    },
+    {
+      column: 20,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module._compile',
+      line: 1528,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 10,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Object..js',
+      line: 1706,
+      method: '.js',
+      native: false
+    },
+    {
+      column: 32,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.load',
+      line: 1289,
+      method: 'load',
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Function._load',
+      line: 1108,
+      method: '_load',
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:diagnostics_channel',
+      function: 'TracingChannel.traceSync',
+      line: 322,
+      method: 'traceSync',
+      native: false
+    },
+    {
+      column: 24,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapModuleLoad',
+      line: 220,
+      method: null,
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.require',
+      line: 1311,
+      method: 'require',
+      native: false
+    },
+    {
+      column: 16,
+      file: 'node:internal/modules/helpers',
+      function: 'require',
+      line: 136,
+      method: null,
+      native: false
+    },
+    {
+      column: 26,
+      file: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js',
+      function: null,
+      line: 25,
+      method: null,
+      native: false
+    }
+  ],
+  service: 'easy-telegram',
+  timestamp: '2025-08-31 23:05:33'
+}
+{
+  error: C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\routes\bot-webhook.routes.js:225
+            } else {
+            ^
+  
+  SyntaxError: Missing catch or finally after try
+      at wrapSafe (node:internal/modules/cjs/loader:1486:18)
+      at Module._compile (node:internal/modules/cjs/loader:1528:20)
+      at Object..js (node:internal/modules/cjs/loader:1706:10)
+      at Module.load (node:internal/modules/cjs/loader:1289:32)
+      at Function._load (node:internal/modules/cjs/loader:1108:12)
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+      at Module.require (node:internal/modules/cjs/loader:1311:12)
+      at require (node:internal/modules/helpers:136:16)
+      at Object.<anonymous> (C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\app.js:25:26),
+  level: 'error',
+  message: 'uncaughtException: Missing catch or finally after try\n' +
+    'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:225\n' +
+    '          } else {\n' +
+    '          ^\n' +
+    '\n' +
+    'SyntaxError: Missing catch or finally after try\n' +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  stack: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:225\n' +
+    '          } else {\n' +
+    '          ^\n' +
+    '\n' +
+    'SyntaxError: Missing catch or finally after try\n' +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  exception: true,
+  date: 'Sun Aug 31 2025 23:06:02 GMT-0300 (Horário Padrão de Brasília)',
+  process: {
+    pid: 6204,
+    uid: null,
+    gid: null,
+    cwd: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend',
+    execPath: 'C:\\Program Files\\nodejs\\node.exe',
+    version: 'v22.14.0',
+    argv: [
+      'C:\\Program Files\\nodejs\\node.exe',
+      'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js'
+    ],
+    memoryUsage: {
+      rss: 116637696,
+      heapTotal: 69410816,
+      heapUsed: 44050328,
+      external: 3500951,
+      arrayBuffers: 133510
+    }
+  },
+  os: { loadavg: [ 0, 0, 0 ], uptime: 345001.718 },
+  trace: [
+    {
+      column: 18,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapSafe',
+      line: 1486,
+      method: null,
+      native: false
+    },
+    {
+      column: 20,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module._compile',
+      line: 1528,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 10,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Object..js',
+      line: 1706,
+      method: '.js',
+      native: false
+    },
+    {
+      column: 32,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.load',
+      line: 1289,
+      method: 'load',
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Function._load',
+      line: 1108,
+      method: '_load',
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:diagnostics_channel',
+      function: 'TracingChannel.traceSync',
+      line: 322,
+      method: 'traceSync',
+      native: false
+    },
+    {
+      column: 24,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapModuleLoad',
+      line: 220,
+      method: null,
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.require',
+      line: 1311,
+      method: 'require',
+      native: false
+    },
+    {
+      column: 16,
+      file: 'node:internal/modules/helpers',
+      function: 'require',
+      line: 136,
+      method: null,
+      native: false
+    },
+    {
+      column: 26,
+      file: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js',
+      function: null,
+      line: 25,
+      method: null,
+      native: false
+    }
+  ],
+  service: 'easy-telegram',
+  timestamp: '2025-08-31 23:06:02'
+}
+{
+  error: C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\routes\bot-webhook.routes.js:225
+          } else {
+          ^
+  
+  SyntaxError: Missing catch or finally after try
+      at wrapSafe (node:internal/modules/cjs/loader:1486:18)
+      at Module._compile (node:internal/modules/cjs/loader:1528:20)
+      at Object..js (node:internal/modules/cjs/loader:1706:10)
+      at Module.load (node:internal/modules/cjs/loader:1289:32)
+      at Function._load (node:internal/modules/cjs/loader:1108:12)
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+      at Module.require (node:internal/modules/cjs/loader:1311:12)
+      at require (node:internal/modules/helpers:136:16)
+      at Object.<anonymous> (C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\app.js:25:26),
+  level: 'error',
+  message: 'uncaughtException: Missing catch or finally after try\n' +
+    'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:225\n' +
+    '        } else {\n' +
+    '        ^\n' +
+    '\n' +
+    'SyntaxError: Missing catch or finally after try\n' +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  stack: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\routes\\bot-webhook.routes.js:225\n' +
+    '        } else {\n' +
+    '        ^\n' +
+    '\n' +
+    'SyntaxError: Missing catch or finally after try\n' +
+    '    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1311:12)\n' +
+    '    at require (node:internal/modules/helpers:136:16)\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:25:26)',
+  exception: true,
+  date: 'Sun Aug 31 2025 23:06:41 GMT-0300 (Horário Padrão de Brasília)',
+  process: {
+    pid: 11224,
+    uid: null,
+    gid: null,
+    cwd: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend',
+    execPath: 'C:\\Program Files\\nodejs\\node.exe',
+    version: 'v22.14.0',
+    argv: [
+      'C:\\Program Files\\nodejs\\node.exe',
+      'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js'
+    ],
+    memoryUsage: {
+      rss: 116494336,
+      heapTotal: 69410816,
+      heapUsed: 44051128,
+      external: 3500951,
+      arrayBuffers: 133510
+    }
+  },
+  os: { loadavg: [ 0, 0, 0 ], uptime: 345041.031 },
+  trace: [
+    {
+      column: 18,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapSafe',
+      line: 1486,
+      method: null,
+      native: false
+    },
+    {
+      column: 20,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module._compile',
+      line: 1528,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 10,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Object..js',
+      line: 1706,
+      method: '.js',
+      native: false
+    },
+    {
+      column: 32,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.load',
+      line: 1289,
+      method: 'load',
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Function._load',
+      line: 1108,
+      method: '_load',
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:diagnostics_channel',
+      function: 'TracingChannel.traceSync',
+      line: 322,
+      method: 'traceSync',
+      native: false
+    },
+    {
+      column: 24,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapModuleLoad',
+      line: 220,
+      method: null,
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.require',
+      line: 1311,
+      method: 'require',
+      native: false
+    },
+    {
+      column: 16,
+      file: 'node:internal/modules/helpers',
+      function: 'require',
+      line: 136,
+      method: null,
+      native: false
+    },
+    {
+      column: 26,
+      file: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js',
+      function: null,
+      line: 25,
+      method: null,
+      native: false
+    }
+  ],
+  service: 'easy-telegram',
+  timestamp: '2025-08-31 23:06:41'
+}
+{
+  error: ReferenceError: welcomeRoutes is not defined
+      at Object.<anonymous> (C:\Users\Pc\Desktop\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\backend\src\app.js:169:25)
+      at Module._compile (node:internal/modules/cjs/loader:1554:14)
+      at Object..js (node:internal/modules/cjs/loader:1706:10)
+      at Module.load (node:internal/modules/cjs/loader:1289:32)
+      at Function._load (node:internal/modules/cjs/loader:1108:12)
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+      at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5)
+      at node:internal/main/run_main_module:36:49,
+  level: 'error',
+  message: 'uncaughtException: welcomeRoutes is not defined\n' +
+    'ReferenceError: welcomeRoutes is not defined\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:169:25)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5)\n' +
+    '    at node:internal/main/run_main_module:36:49',
+  stack: 'ReferenceError: welcomeRoutes is not defined\n' +
+    '    at Object.<anonymous> (C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js:169:25)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1706:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1289:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1108:12)\n' +
+    '    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n' +
+    '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5)\n' +
+    '    at node:internal/main/run_main_module:36:49',
+  exception: true,
+  date: 'Sun Aug 31 2025 23:11:50 GMT-0300 (Horário Padrão de Brasília)',
+  process: {
+    pid: 7392,
+    uid: null,
+    gid: null,
+    cwd: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend',
+    execPath: 'C:\\Program Files\\nodejs\\node.exe',
+    version: 'v22.14.0',
+    argv: [
+      'C:\\Program Files\\nodejs\\node.exe',
+      'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js'
+    ],
+    memoryUsage: {
+      rss: 116662272,
+      heapTotal: 69672960,
+      heapUsed: 45772064,
+      external: 3500951,
+      arrayBuffers: 133510
+    }
+  },
+  os: { loadavg: [ 0, 0, 0 ], uptime: 345349.843 },
+  trace: [
+    {
+      column: 25,
+      file: 'C:\\Users\\Pc\\Desktop\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\src\\app.js',
+      function: null,
+      line: 169,
+      method: null,
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module._compile',
+      line: 1554,
+      method: '_compile',
+      native: false
+    },
+    {
+      column: 10,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Object..js',
+      line: 1706,
+      method: '.js',
+      native: false
+    },
+    {
+      column: 32,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Module.load',
+      line: 1289,
+      method: 'load',
+      native: false
+    },
+    {
+      column: 12,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'Function._load',
+      line: 1108,
+      method: '_load',
+      native: false
+    },
+    {
+      column: 14,
+      file: 'node:diagnostics_channel',
+      function: 'TracingChannel.traceSync',
+      line: 322,
+      method: 'traceSync',
+      native: false
+    },
+    {
+      column: 24,
+      file: 'node:internal/modules/cjs/loader',
+      function: 'wrapModuleLoad',
+      line: 220,
+      method: null,
+      native: false
+    },
+    {
+      column: 5,
+      file: 'node:internal/modules/run_main',
+      function: 'Function.executeUserEntryPoint [as runMain]',
+      line: 170,
+      method: 'executeUserEntryPoint [as runMain]',
+      native: false
+    },
+    {
+      column: 49,
+      file: 'node:internal/main/run_main_module',
+      function: null,
+      line: 36,
+      method: null,
+      native: false
+    }
+  ],
+  service: 'easy-telegram',
+  timestamp: '2025-08-31 23:11:50'
+}

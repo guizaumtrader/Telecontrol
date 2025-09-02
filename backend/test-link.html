@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Link Único</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        pre {
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Teste de Link Único</h1>
+        <p>Esta página testa a funcionalidade de links únicos.</p>
+        
+        <div>
+            <h3>Token de Teste:</h3>
+            <input type="text" id="tokenInput" value="i8QBpNbg9PW9_mcmcs7j0" style="width: 300px; padding: 8px;">
+        </div>
+
+        <div>
+            <button class="btn" onclick="testAccess()">🔍 Testar Acesso</button>
+            <button class="btn" onclick="testCapture()">📝 Testar Captura de Lead</button>
+            <button class="btn" onclick="clearResults()">🗑️ Limpar</button>
+        </div>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+
+        async function testAccess() {
+            const token = document.getElementById('tokenInput').value;
+            if (!token) {
+                showResult('❌ Token é obrigatório', 'error');
+                return;
+            }
+
+            try {
+                showResult('🔄 Testando acesso ao link...', 'info');
+                
+                const response = await fetch(`${API_BASE}/u/access/${token}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(`✅ Link encontrado!\n${JSON.stringify(data, null, 2)}`, 'success');
+                } else {
+                    showResult(`❌ Erro: ${data.message}\n${JSON.stringify(data, null, 2)}`, 'error');
+                }
+            } catch (error) {
+                showResult(`💥 Erro de conexão: ${error.message}`, 'error');
+            }
+        }
+
+        async function testCapture() {
+            const token = document.getElementById('tokenInput').value;
+            if (!token) {
+                showResult('❌ Token é obrigatório', 'error');
+                return;
+            }
+
+            const leadData = {
+                telegramId: '123456789',
+                username: 'teste_usuario',
+                firstName: 'João',
+                lastName: 'Silva',
+                phoneNumber: '+5511999999999'
+            };
+
+            try {
+                showResult('🔄 Testando captura de lead...', 'info');
+                
+                const response = await fetch(`${API_BASE}/u/access/${token}/capture`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(leadData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(`✅ Lead capturado!\n${JSON.stringify(data, null, 2)}`, 'success');
+                } else {
+                    showResult(`❌ Erro: ${data.message}\n${JSON.stringify(data, null, 2)}`, 'error');
+                }
+            } catch (error) {
+                showResult(`💥 Erro de conexão: ${error.message}`, 'error');
+            }
+        }
+
+        function showResult(message, type = 'info') {
+            const resultsDiv = document.getElementById('results');
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `result ${type}`;
+            resultDiv.innerHTML = `<pre>${message}</pre>`;
+            resultsDiv.appendChild(resultDiv);
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+
+        // Testar automaticamente ao carregar
+        window.onload = function() {
+            showResult('🚀 Página de teste carregada. Use os botões para testar a funcionalidade.', 'info');
+        };
+    </script>
+</body>
+</html> 

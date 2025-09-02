@@ -14,6 +14,11 @@
             "date": 1751425373325,
             "name": "C:\\SGC\\Projetos\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-07-02.log",
             "hash": "3a933cfa03551e9f8a05f79a32ff9989dc3ed05031b5812da950d76884b40f4a"
+        },
+        {
+            "date": 1751546460060,
+            "name": "C:\\SGC\\Projetos\\BOT-REPLICAR-MSG-TELEGRAM-att-01-07\\backend\\logs\\security-2025-07-03.log",
+            "hash": "33fd58355d2faab929422777fc7a31208f49f83703b229e49035e9e29c8c2caf"
         }
     ],
     "hashType": "sha256"

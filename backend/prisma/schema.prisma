@@ -23,6 +23,10 @@ model User {
   subscriptions    Subscription[]
   telegramSessions TelegramSession[]
   webhooks         Webhook[]
+  products         Product[]
+  flows            Flow[]
+  welcomeConfigs   WelcomeConfig[]
+  welcomeInvites   WelcomeInvite[]
 
   @@map("users")
 }
@@ -34,12 +38,14 @@ model Group {
   groupId          String
   type             String           @default("GROUP")
   participantCount Int?
+  telegramLink     String?          // Link correto do canal/grupo (ex: https://t.me/meucanal ou https://t.me/joinchat/HASH)
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
   sessionId        String?
   session          TelegramSession? @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   subscriptions    Subscription[]
+  products         Product[]
 
   @@unique([userId, groupId])
   @@map("groups")
@@ -50,30 +56,36 @@ model Subscription {
   userId             String
   sessionId          String
   groupId            String
+  productId          String?
   customerName       String
   customerEmail      String?
   customerCPF        String?
   customerPhone      String?
   customerUsername   String?
   customerTgId       String?
-  planType           String
-  planDays           Int
-  startDate          DateTime
+  planType           String          @default("MENSAL")
+  planDays           Int             @default(30)
+  startDate          DateTime        @default(now())
   endDate            DateTime
   status             String          @default("ACTIVE")
-  webhookData        String?
+  webhookData        Json?
   externalProductId  String?
   externalCustomerId String?
-  inviteLink         String?
-  inviteToken        String?         @unique
+  externalTransactionId String?
+  externalStatus     String?
+  inviteLink         String
+  inviteToken        String          @unique
+  lastVerification   DateTime?
+  accessCount        Int             @default(0)
+  lastAccess         DateTime?
   addedToGroup       Boolean         @default(false)
   removedFromGroup   Boolean         @default(false)
-  lastVerification   DateTime?
   createdAt          DateTime        @default(now())
   updatedAt          DateTime        @updatedAt
   group              Group           @relation(fields: [groupId], references: [id], onDelete: Cascade)
   session            TelegramSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   user               User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product            Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
 
   @@unique([userId, customerTgId, groupId])
   @@map("subscriptions")
@@ -96,6 +108,7 @@ model TelegramSession {
   targetCloneRules CloneRule[]       @relation("TargetSession")
   groups           Group[]
   subscriptions    Subscription[]
+  products         Product[]
   user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, phoneNumber])
@@ -237,7 +250,107 @@ model Bot {
   updatedAt     DateTime         @updatedAt
   session       TelegramSession? @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  welcomeConfigs WelcomeConfig[]
 
   @@unique([userId, username])
   @@map("bots")
 }
+
+model Product {
+  id                String   @id @default(cuid())
+  userId            String
+  sessionId         String
+  groupId           String
+  
+  name              String
+  description       String?
+  price             Float?
+  currency          String   @default("BRL")
+  
+  planType          String   @default("MENSAL")
+  planDays          Int      @default(30)
+  
+  externalProductId String?
+  externalOfferId   String?
+  platformName      String?
+  
+  isActive          Boolean  @default(true)
+  allowMultiple     Boolean  @default(true)
+  maxSubscriptions  Int?
+  
+  webhookSecret     String?
+  webhookEvents     Json?
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  session           TelegramSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  group             Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  subscriptions     Subscription[]
+  
+  @@map("products")
+}
+
+model Flow {
+  id           String   @id @default(cuid())
+  userId       String
+  name         String
+  description  String?
+  isActive     Boolean  @default(false)
+  nodes        Json     // Array de nós do fluxo
+  connections  Json     // Array de conexões entre nós
+  selectedBots String[] // Array de IDs dos bots conectados ao fluxo
+  triggers     Json?    // Array de gatilhos (palavras-chave) para iniciar o fluxo
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  welcomeConfigs WelcomeConfig[]
+  
+  @@map("flows")
+}
+
+model WelcomeConfig {
+  id                  String   @id @default(cuid())
+  userId              String
+  botId               String
+  name                String
+  groupId             String
+  groupName           String
+  groupType           String   @default("GROUP") // GROUP ou CHANNEL
+  autoAccept          Boolean  @default(true)
+  welcomeMessage      String
+  welcomeButtonText   String   @default("Começar Agora")
+  welcomeButtonUrl    String?
+  flowId              String?  // ID do fluxo para executar após boas-vindas
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bot                 Bot      @relation(fields: [botId], references: [id], onDelete: Cascade)
+  flow                Flow?    @relation(fields: [flowId], references: [id], onDelete: SetNull)
+  invites             WelcomeInvite[]
+
+  @@unique([userId, botId, groupId])
+  @@map("welcome_configs")
+}
+
+model WelcomeInvite {
+  id                 String        @id @default(cuid())
+  token              String        @unique
+  configId           String
+  userId             String
+  expiresAt          DateTime
+  isUsed             Boolean       @default(false)
+  usedAt             DateTime?
+  usedBy             String?       // ID do usuário que usou o convite
+  telegramInviteLink String?       // Link original do Telegram
+  createdAt          DateTime      @default(now())
+  config             WelcomeConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+  user               User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("welcome_invites")
+}
+
+
